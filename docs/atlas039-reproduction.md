@@ -11,23 +11,23 @@ The [public quickstart](../README.md#quickstart) installs the authored RILLE sce
 
 ## Get and unpack the exact bundle
 
-Put `Atlas-039-RC3-transfer-inventory.json`, `archive-receipt.json` and the eight ZIPs in one directory. Seven ZIPs carry the frozen Atlas and its original manifest. The eighth carries the additional append inputs. Allow about 25 GB of free disk space for the downloads and extracted tree.
+Put `Atlas-039-RC3-transfer-inventory.json`, `archive-receipt.json` and the seven `atlas039-frozen-*.zip` archives in one directory. Supply `--runtime-only` to install the frozen Atlas. Allow about 25 GB of free disk space for the downloads and extracted tree. For a historical rebuild, add `atlas039-append-inputs-01.zip` and omit `--runtime-only`.
 
 Ubuntu (from the RILLE checkout):
 
 ```bash
-python3.12 scripts/atlas039_bundle.py --downloads "$HOME/Downloads/atlas039" --output "$HOME/atlas039"
+python3.12 scripts/atlas039_bundle.py --downloads "$HOME/Downloads/atlas039" --output "$HOME/atlas039" --runtime-only
 ```
 
 Windows PowerShell (from the RILLE checkout):
 
 ```powershell
-py -3.12 scripts/atlas039_bundle.py --downloads "$HOME/Downloads/atlas039" --output "$HOME/atlas039"
+py -3.12 scripts/atlas039_bundle.py --downloads "$HOME/Downloads/atlas039" --output "$HOME/atlas039" --runtime-only
 ```
 
 The command checks the inventory against the release digest, checks each archive, and checks each member before installing the tree at the new output path. Omit `--output` to verify downloads without unpacking. If the handoff supplies numbered transfer volumes, keep their names and the corresponding receipt. The same command joins and verifies them.
 
-Expect **8 archives, 6,838 extracted files and 14,197,148,934 extracted bytes**. The original freeze within that tree seals **4,089 payload files**. Its SHA-256 is `ea5ebf10d0eb274394450b0c1d3cdd2d11b03b1bb9665e3528753c7f8a2646f8`.
+Expect **7 archives and 4,090 files** with `--runtime-only`. The original freeze seals **4,089 payload files** and has SHA-256 `ea5ebf10d0eb274394450b0c1d3cdd2d11b03b1bb9665e3528753c7f8a2646f8`. With the rebuild archive, expect **8 archives, 6,838 files and 14,197,148,934 extracted bytes**. Add the separately checked tile sample for the native route and calibration inputs.
 
 ## Open, drive or rebuild
 
