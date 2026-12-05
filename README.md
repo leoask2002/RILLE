@@ -12,7 +12,7 @@ RILLE (Reproducible Illumination and Locomotion in Lunar Environments) brings a 
 
 ## Quickstart
 
-Start on CPU with Python 3.12. The bootstrap creates a dedicated environment and uses uv if available, or pip. Use fresh output directories for each run.
+Choose [portable dynamics, the native tile sample, or the full Atlas-039 map](docs/start-here.md). For your first drive, use Python 3.12 and the portable package on Windows or Ubuntu. It uses CPU physics and an included terrain and rover.
 
 <details open>
 <summary><strong>Ubuntu and other POSIX shells</strong></summary>
@@ -20,9 +20,7 @@ Start on CPU with Python 3.12. The bootstrap creates a dedicated environment and
 ```bash
 git clone https://github.com/leoask2002/RILLE.git
 cd RILLE
-python3.12 scripts/bootstrap.py core
-.venv-core/bin/python -m rille --example --output out/demo
-.venv-core/bin/python -m rille --replay out/demo/fixture.json --output out/replay
+python3.12 scripts/first_run.py
 ```
 
 </details>
@@ -33,20 +31,20 @@ python3.12 scripts/bootstrap.py core
 ```powershell
 git clone https://github.com/leoask2002/RILLE.git
 Set-Location RILLE
-py -3.12 scripts/bootstrap.py core
-.\.venv-core\Scripts\python.exe -m rille --example --output out/demo
-.\.venv-core\Scripts\python.exe -m rille --replay out/demo/fixture.json --output out/replay
+py -3.12 scripts/first_run.py
 ```
 
 </details>
 
-Open `out/demo` for RGB, optical depth, solar visibility, sky/terrain validity, surface normals, terrain meshes and a synthetic sky fixture. `out/replay/replay.json` reports the matched artifacts. For the uv fast path and optional backends, see the [setup guide](docs/setup.md). For a source-tree run with Python 3.11–3.13, use `python -I -S src/rille/companion.py --example --output out/standalone`.
+Look for `RILLE FIRST DRIVE PASS`. Open `out/first-drive/first-run.json` for the checked IMU samples and `drive.json` for the trajectory, contact and braking results. The command creates an isolated environment inside its output folder. Use `--output out/another-drive` for another attempt.
+
+The [static scene and replay quick start](docs/setup.md#install-from-a-clean-clone) generates RGB, optical depth, visibility and a synthetic sky without running dynamics. Use the [setup guide](docs/setup.md) for CUDA, stereo and other optional backends.
 
 ## Choose an experiment
 
 | I want to… | Start here | Runtime |
 | --- | --- | --- |
-| Generate and replay the same camera case | [Quickstart](#quickstart) | Python, CPU |
+| Generate and replay the same camera case | [Static scene setup](docs/setup.md#install-from-a-clean-clone) | Python, CPU |
 | Change the camera and Sun, then compare depth and visibility | [Terrain and camera guide](docs/terrain-and-rovers.md#camera-and-sun) | Python or optional Warp CPU/CUDA |
 | Drive a stock rover or port a custom wheeled rover | [Rover migration guide](docs/terrain-and-rovers.md#bring-your-rover) | MuJoCo CPU |
 | Export an inspectable scene for another simulator | [OpenUSD setup](docs/setup.md) | OpenUSD |

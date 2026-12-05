@@ -4,6 +4,8 @@ Start with [the public project](https://github.com/leoask2002/RILLE). RILLE runs
 
 ## Install from a clean clone
 
+For a real rover drive, the [one-command first run](start-here.md#portable-dynamics) installs the drive lock, crosses the authored seam, and writes the drive and IMU receipts. The commands below run the separate static render and replay example.
+
 Ubuntu 24.04 and other Linux distributions with Python 3.12:
 
 ```bash

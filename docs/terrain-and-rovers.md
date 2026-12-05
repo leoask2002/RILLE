@@ -4,7 +4,7 @@ RILLE’s starter terrain uses a right-handed east, north, up frame in metres. I
 
 ## Camera and Sun
 
-Run the [CPU example](../README.md#quickstart) to create `out/demo/cases.json`. Make a copy, edit the camera pose, resolution, or Sun angles, and render it in the [Warp environment](setup.md).
+Run the [static CPU example](setup.md#install-from-a-clean-clone) to create `out/demo/cases.json`. Make a copy, edit the camera pose, resolution, or Sun angles, and render it in the [Warp environment](setup.md).
 
 ```bash
 rille-render --cases out/custom-cases.json --backend cpu --output out/custom-view

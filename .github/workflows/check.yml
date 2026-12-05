@@ -36,10 +36,10 @@ jobs:
         include:
           - os: ubuntu-latest
             installer: uv
-            python: ./.venv-drive/bin/python
+            python: ./out/first-drive-ci/.venv/bin/python
           - os: windows-latest
             installer: pip
-            python: ./.venv-drive/Scripts/python.exe
+            python: ./out/first-drive-ci/.venv/Scripts/python.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -48,7 +48,8 @@ jobs:
           python-version: "3.12"
       - if: matrix.installer == 'uv'
         run: "python -m pip install --only-binary=:all: uv==0.9.17"
-      - run: python scripts/bootstrap.py drive --installer ${{ matrix.installer }}
+      - name: Run the documented first drive from a clean environment
+        run: python scripts/first_run.py --installer ${{ matrix.installer }} --output out/first-drive-ci
       - run: ${{ matrix.python }} -m unittest discover -s tests -v
       - run: ${{ matrix.python }} -m rille.scene_cli export out/scene
       - run: ${{ matrix.python }} -m rille.scene_cli run out/scene --rover compact-four --output out/drive.json
