@@ -16,7 +16,7 @@ A small, redistributable example with a complete receipt is the easiest way to r
 ## Run the checks
 
 1. In a Python environment from the repository root, run `python -m pip install .` followed by `python -m unittest discover -s tests -v`.
-2. For a backend or geometry change, also run the relevant [replay, drive or renderer check](docs/benchmarks.md) using its pinned lock. Preserve both the passing and refused receipts when they describe the change.
+2. Run the [one-command first drive](docs/start-here.md#portable-dynamics) for installer or onboarding changes. For a backend or geometry change, also run the relevant [replay, drive or renderer check](docs/benchmarks.md) using its pinned lock. Preserve both the passing and refused receipts when they describe the change.
 3. For a new profile or experiment, include an authored input and the expected output, numerical tolerance, or failure boundary. Include the command and operating system.
 
 ## Open an issue or pull request
@@ -24,3 +24,5 @@ A small, redistributable example with a complete receipt is the easiest way to r
 Record the commit, OS, Python and backend versions, exact command, expected behavior, observed output, and relevant fixture or receipt digest. Use a small example with documented redistribution rights. Scene data, outputs, images, and third-party code each carry their own license.
 
 When changing an interface, preserve physical units, coordinate frames, sensor clocks, output fields, and applicable fixture hashes. For changed benchmark numbers, state which workload, precision, power profile, renderer, and delivery point produced them. See the [reproducibility issue template](.github/ISSUE_TEMPLATE/reproducibility.md) for the input format.
+
+Use the [release checks](docs/release.md) when preparing a tagged artifact or changing what a published package claims to reproduce.

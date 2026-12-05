@@ -1,6 +1,6 @@
 # Reproduce the Atlas-039 RC3 scene
 
-The [public quickstart](../README.md#quickstart) installs the authored RILLE scene and rover experiments on Ubuntu and Windows. For the Atlas-039 scene used for the native results, obtain the frozen bundle through the project’s private handoff. Access is required for its terrain and imagery.
+The [public quickstart](../README.md#quickstart) installs the authored RILLE scene and runs a rover on Ubuntu and Windows. Exact native Atlas-039 downloads are pending redistribution clearance. Project users with access can follow the current private handoff. See [Run RILLE](start-here.md) for the supported options.
 
 | Workload | What to install | What to verify |
 | --- | --- | --- |
@@ -41,6 +41,6 @@ In OpenUSD, open the stage with `Usd.Stage.LoadNone` and load selected payloads 
 
 The private [Atlas-039 RC3 source pin and build runbook](https://github.com/leoask2002/LODESTAR/blob/2e3f8c8dcbec52f3037e3301508bc7e44a7e0100/docs/team/07-atlas039-and-rover-handoff.md) records the seed 2404, eight-worker bake from Atlas-038, locked tools and stage checks. Use an isolated checkout, preserve the specified relative asset paths and create a new output directory for the bake. The lineage from original flight imagery includes earlier reconstruction stages and separately held inputs.
 
-For the native drive, start with the tile 11/14 sample and the project's pinned platform launch recipe. Keep the recorded rover, calibration, route, time step, lighting and camera settings when reproducing an archived measurement. Qualify collision, wheel contact, braking and sensor clocks before running a different route or chassis. Native reproduction requires the receiver’s approved NVIDIA runtime and local GPU admission. [Windows launch recipe](https://github.com/leoask2002/LODESTAR/blob/41e5a57b3d4574bd0cfcd84c22ca3771d835fded/docs/runbooks/overlays/atlas039-a3/README.md) · [Linux runtime recipe](https://github.com/leoask2002/LODESTAR/blob/3100ea31275bb72e93597908e0e667b414deece2/docs/runbooks/ce4-atlas039-yoda.md)
+For the native drive, start with the tile 11/14 sample and the project's pinned Windows launch recipe. Keep the recorded rover, calibration, route, time step, lighting and camera settings when reproducing an archived measurement. Qualify collision, wheel contact, braking and sensor clocks before running a different route or chassis. Native reproduction requires the receiver’s approved NVIDIA runtime and local GPU admission. Native Linux RTX qualification is pending. [Windows launch recipe for project users](https://github.com/leoask2002/LODESTAR/blob/0b47ad65e91d86aa6ac3c5309da9af6e9b0937fc/docs/runbooks/atlas039-workstation-reproduction.md#start-on-windows-from-github)
 
 For a custom rover, use the [portable rover geometry and calibration examples](terrain-and-rovers.md#bring-your-rover). Keep recorded observations and evaluator truth in separate stores when replaying navigation results.

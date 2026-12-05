@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a first-drive command that installs the locked CPU environment and verifies seam crossing, braking, contact, and timestamped IMU samples.
+- Added a start page and release checks for portable dynamics, the native tile sample, and the full atlas.
+
 ## 0.1.0rc1
 
 - Added an installable CLI for the authored two-tile scene, direct-light camera outputs, and content-hashed replay.
