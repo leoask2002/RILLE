@@ -62,6 +62,29 @@ class AtlasBundleTest(unittest.TestCase):
         self.assertEqual(count, {"archives": 1, "files": 1, "uncompressed_bytes": len(self.payload)})
         self.assertEqual((output / self.path).read_bytes(), self.payload)
 
+    def test_runtime_only_does_not_require_the_rebuild_archive(self):
+        self.package()
+        inventory_path = self.root / "Atlas-039-RC3-transfer-inventory.json"
+        inventory = json.loads(inventory_path.read_bytes())
+        append_name = "atlas039-append-inputs-01.zip"
+        member = describe("unused", b"parent-input")
+        member["path"] = "rebuild/source.dat"
+        inventory["additional_append_inputs"] = [{"planned_name": append_name, "members": [member]}]
+        raw = json.dumps(inventory).encode()
+        inventory_path.write_bytes(raw)
+        expected = sha256(raw).hexdigest()
+        self.receipt["inventory_sha256"] = expected
+        self.receipt["verified_archives"].append(describe(append_name, b"absent archive"))
+        (self.root / "archive-receipt.json").write_text(json.dumps(self.receipt), encoding="utf-8")
+
+        result = verify_bundle(self.root, expected_inventory=expected, runtime_only=True)
+        self.assertEqual(result["archives"], 1)
+        with self.assertRaisesRegex(ValueError, "Incomplete archive volume roster"):
+            verify_bundle(self.root, expected_inventory=expected)
+        (self.root / self.name).unlink()
+        with self.assertRaisesRegex(ValueError, self.name):
+            verify_bundle(self.root, expected_inventory=expected, runtime_only=True)
+
     def test_corrupt_volume_leaves_no_output(self):
         self.package(split=True)
         (self.root / f"{self.name}.002").write_bytes(b"bad")

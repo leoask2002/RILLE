@@ -46,7 +46,7 @@ def copy_checked(source, spec, target=None, combined=None):
         raise ValueError("Size or SHA-256 differs")
 
 
-def read_bundle(downloads, expected_inventory):
+def read_bundle(downloads, expected_inventory, *, runtime_only=False):
     path = downloads / "Atlas-039-RC3-transfer-inventory.json"
     raw = path.read_bytes()
     if sha256(raw).hexdigest() != expected_inventory:
@@ -70,7 +70,8 @@ def read_bundle(downloads, expected_inventory):
             if name in seen:
                 raise ValueError(f"Repeated member path: {name}")
             seen.add(name)
-    return zip(groups, archive_specs, strict=True)
+    pairs = list(zip(groups, archive_specs, strict=True))
+    return pairs[:len(inventory["frozen_atlas"])] if runtime_only else pairs
 
 
 def verified_archive(downloads, scratch, spec):
@@ -97,8 +98,8 @@ def verified_archive(downloads, scratch, spec):
     return rebuilt
 
 
-def verify_bundle(downloads, output=None, *, expected_inventory=INVENTORY_SHA256):
-    groups = read_bundle(downloads, expected_inventory)
+def verify_bundle(downloads, output=None, *, expected_inventory=INVENTORY_SHA256, runtime_only=False):
+    groups = read_bundle(downloads, expected_inventory, runtime_only=runtime_only)
     if output is not None and output.exists():
         raise ValueError(f"Choose a new output directory: {output}")
     parent = output.parent.resolve(strict=True) if output is not None else None
@@ -147,9 +148,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--downloads", type=Path, required=True, help="Folder containing the shared inventory, receipt and ZIPs or numbered pieces")
     parser.add_argument("--output", type=Path, help="Extract to this new directory. Omit to verify only.")
+    parser.add_argument(
+        "--runtime-only", action="store_true",
+        help="Check and extract the frozen atlas. The separate Atlas-038 rebuild inputs are optional.",
+    )
     args = parser.parse_args()
     try:
-        result = verify_bundle(args.downloads.resolve(strict=True), args.output)
+        result = verify_bundle(args.downloads.resolve(strict=True), args.output, runtime_only=args.runtime_only)
     except (KeyError, OSError, ValueError) as exc:
         parser.exit(2, f"Atlas bundle refused: {exc}\n")
     print(json.dumps(result, sort_keys=True))
