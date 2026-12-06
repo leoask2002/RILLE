@@ -1,25 +1,27 @@
 # RILLE
 
-**Run, change, and reproduce lunar rover experiments on Ubuntu and Windows.**
+### Lunar rover simulation for reproducible research
 
-RILLE (Reproducible Illumination and Locomotion in Lunar Environments) brings a runnable two-tile terrain, configurable wheeled rovers, direct solar views, and sealed replay into one Python package. The accompanying GPU benchmark asks which batches still pass contact, braking, reference trajectory, and independent reset checks at speed.
+Drive a rover, change the terrain or Sun, and replay the resulting observations. RILLE provides an authored scene that runs on CPU, optional CUDA rendering and batched physics, and a separate Isaac Sim workflow for Chang’e‑4 terrain.
 
-[Quickstart](#quickstart) · [Rover gallery](docs/gallery.md) · [Bring your rover](docs/terrain-and-rovers.md#bring-your-rover) · [Python API](docs/python-api.md) · [Benchmark](benchmarks/README.md) · [Atlas-039 reproduction](docs/atlas039-reproduction.md) · [Cite](CITATION.cff)
+[**Run your first drive**](#quickstart) · [**Preprint**](https://arxiv.org/abs/2612.01146v1) · [**Download v0.1.0rc1**](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1) · [**Reproduce the benchmarks**](benchmarks/REPRODUCE.md) · [**Rover and sensor gallery**](docs/gallery.md)
 
-[![Replay of the four-wheel, six-wheel, and guest rovers crossing the authored tile seam](media/authored-rover-replay-preview.gif)](docs/gallery.md)
+[![Three MuJoCo rover models settled on the public authored terrain, showing four-wheel, six-wheel and custom profiles](media/authored-rover-profiles.png)](docs/gallery.md#rover-profiles)
 
-*Three separate MuJoCo CPU drives replayed from recorded pose traces. [Full-resolution poster, video, and rebuild instructions](docs/gallery.md).*
+*Compact four-wheel, survey six-wheel, and editable guest rover, left to right. Each image shows the public MuJoCo fixture after a separate settle. Follow the logged motion across the seam in the [replay video](media/authored-rover-replay.mp4).*
+
+**4,096 independent rover worlds at 20 Hz** in the qualified CUDA run. On one RTX 5090 Laptop GPU, the batch delivered **94,538 control transitions/s at 49.14 ms P95**, or **3.15×** the throughput of the matched 24-worker MuJoCo CPU run. [Measurement and workload](#measured-performance)
 
 ## Quickstart
 
-Choose [portable dynamics, the native tile sample, or the full Atlas-039 map](docs/start-here.md). For your first drive, use Python 3.12 and the portable package on Windows or Ubuntu. It uses CPU physics and an included terrain and rover.
+Use x86‑64 CPython 3.12 on Ubuntu or Windows. The first drive uses CPU physics with the included terrain and rover. Start in a short directory path on Windows.
 
 <details open>
-<summary><strong>Ubuntu and other POSIX shells</strong></summary>
+<summary><strong>Ubuntu</strong></summary>
 
 ```bash
-git clone https://github.com/leoask2002/RILLE.git
-cd RILLE
+git clone --branch v0.1.0rc1 --depth 1 https://github.com/leoask2002/RILLE.git rille-rc1
+cd rille-rc1
 python3.12 scripts/first_run.py
 ```
 
@@ -29,56 +31,64 @@ python3.12 scripts/first_run.py
 <summary><strong>Windows PowerShell</strong></summary>
 
 ```powershell
-git clone https://github.com/leoask2002/RILLE.git
-Set-Location RILLE
-py -3.12 scripts/first_run.py
+git clone --branch v0.1.0rc1 --depth 1 https://github.com/leoask2002/RILLE.git rille-rc1
+Set-Location rille-rc1
+py -3.12 scripts/first_run.py --installer pip
 ```
 
 </details>
 
-Look for `RILLE FIRST DRIVE PASS`. Open `out/first-drive/first-run.json` for the checked IMU samples and `drive.json` for the trajectory, contact and braking results. The command creates an isolated environment inside its output folder. Use `--output out/another-drive` for another attempt.
-
-The [static scene and replay quick start](docs/setup.md#install-from-a-clean-clone) generates RGB, optical depth, visibility and a synthetic sky without running dynamics. Use the [setup guide](docs/setup.md) for CUDA, stereo and other optional backends.
+Look for `RILLE FIRST DRIVE PASS`. Open `out/first-drive/first-run.json` for the backend and timestamped IMU checks, and `out/first-drive/drive.json` for motion, wheel contact, seam crossing, and braking. The installer creates an isolated environment. Use a fresh `--output` path for another run. Fresh public tag installs passed on Windows 11 and Ubuntu 22.04.5. [Recorded checks and exact commands](docs/start-here.md#verified-release-checks)
 
 ## Choose an experiment
 
-| I want to… | Start here | Runtime |
+| What you can run | Where to start | Runtime |
 | --- | --- | --- |
-| Generate and replay the same camera case | [Static scene setup](docs/setup.md#install-from-a-clean-clone) | Python, CPU |
-| Change the camera and Sun, then compare depth and visibility | [Terrain and camera guide](docs/terrain-and-rovers.md#camera-and-sun) | Python or optional Warp CPU/CUDA |
-| Drive a stock rover or port a custom wheeled rover | [Rover migration guide](docs/terrain-and-rovers.md#bring-your-rover) | MuJoCo CPU |
-| Export an inspectable scene for another simulator | [OpenUSD setup](docs/setup.md) | OpenUSD |
-| Call RILLE from my own harness | [Python API](docs/python-api.md) | Python, with the selected backend installed |
-| Compare physics throughput under matched outputs | [Pinned scaling guide](benchmarks/REPRODUCE.md) | MuJoCo CPU or the qualified MJWarp CUDA configuration |
+| Drive a stock rover or bring your own wheeled robot | [Rover profiles, sensor mounts, and migration](docs/terrain-and-rovers.md#bring-your-rover) | MuJoCo CPU |
+| Change camera, Sun, or terrain and regenerate RGB, optical depth, and visibility | [Static scene and replay](docs/setup.md#install-from-a-clean-clone) · [CPU/CUDA checks](docs/setup.md#confirm-cpu-or-cuda-execution) | Python or Warp |
+| Generate stereo pairs and check sensor delivery | [Stereo smoke and pinned benchmark](benchmarks/REPRODUCE.md) | CPU physics, optional CUDA rays |
+| Export a scene, build a harness, or scale rollouts | [OpenUSD setup](docs/setup.md#choose-a-workload) · [Python API](docs/python-api.md) · [Benchmark recipe](benchmarks/REPRODUCE.md) | Backend-specific |
 
-The [setup and dependency map](docs/setup.md) covers backend locks, platform support, and how to verify the device. The [research workload guide](docs/experiments.md) gives inputs and metrics for perception, rover contact, sensor delivery, parallel rollouts, and policy tests.
+[![Direct light, solar visibility, and valid terrain hits from the same public camera case](docs/media/authored-scene.png)](docs/gallery.md#camera-evidence)
 
-![Three renders of the authored scene showing direct light, solar visibility, and valid terrain hits](docs/media/authored-scene.png)
+*One authored camera case with matching direct-light RGB, solar visibility, and terrain-hit masks. [Generate and replay the case](docs/setup.md#install-from-a-clean-clone).*
 
-## How fast is qualified rover physics?
+## Measured performance
 
-At **4,096 independent rover worlds**, RILLE measured **94,538 vs 30,045 control transitions/s**, a **3.15× CUDA advantage** over stock MuJoCo CPU with equivalent host-delivered state. CUDA met the 20 Hz control deadline at **49.14 ms P95**. The same comparison favors CPU at 256 worlds.
+[![Measured CPU and CUDA host throughput and P95 control latency. CUDA meets 50 ms at 4,096 worlds and has peak throughput at 12,288 worlds.](media/qualified-scaling.png)](benchmarks/README.md)
 
-| Measured CUDA operating point | Independent worlds | Result |
-| --- | ---: | --- |
-| Largest tested 50 ms P95 pass | 4,096 | 49.14 ms P95 |
-| Peak sustained delivery | 12,288 | 117,627 transitions/s, about 2.35 million world physics ticks/s |
-| Largest qualified batch | 17,920 | 107,468 transitions/s with 194.59 ms P95 |
-| First retained capacity stop above it | 18,432 | Windows host commit guard |
+| Authored physics workload | Stock CPU | Qualified CUDA |
+| --- | ---: | ---: |
+| 256 worlds, host transitions/s | 27,534 | 7,049 |
+| 4,096 worlds, host transitions/s | 30,045 | 94,538 |
+| 4,096 worlds, batch latency P95 | 158.95 ms | 49.14 ms |
+| 12,288 worlds, sustained peak transitions/s | — | 117,627 |
 
-<details>
-<summary><strong>Throughput, latency, and crossover plot</strong></summary>
+The timed job delivers the same packed position and velocity fields to the host at 20 Hz control, with 400 Hz physics, rigid contact, and one authored rover per independent world. At 4,096 worlds the repaired CUDA route measured **9.30 mm worst-world trajectory P95 difference** against stock CPU and passed braking and independent reset. The 4,352-world batch passed the physics checks at 57.05 ms P95. The 17,920-world batch was the largest qualified at 194.59 ms P95, and the Windows host commit guard stopped 18,432. [Data and hardware](benchmarks/README.md) · [Fixed paper snapshot](https://github.com/leoask2002/RILLE/tree/dee1724084bebaa57b39bf7c33625b955ab5e867/benchmarks)
 
-[![Stock CPU and qualified CUDA throughput and P95 latency by independent rover count](media/portable-envelope.svg)](benchmarks/README.md)
+| Separate sensor and rendering workloads | Measured comparison |
+| --- | --- |
+| 160 worlds, 96 × 60 per eye, 5 Hz stereo with CPU dynamics | CUDA ray generation raised delivery from 1,641 to 2,297 valid stereo pairs/s versus uploading full ray bundles. |
+| Two authored 192 × 120 direct-light views per batch | Warp delivered 28.41 images/s on CPU and 1,306.51 on CUDA with synchronization and readback. |
 
-</details>
+Each row uses its own output and timing boundary. Native Isaac RTX driving, absolute localization, and third-party simulator performance require separate measurements. [Sensor protocol and results](https://arxiv.org/html/2612.01146v1#S4.SS3)
 
-These results use one RTX 5090 Laptop with a 150 W GPU ceiling, one authored rigid-contact rover per world, 400 Hz solver ticks, and 20 Hz control output. Each transition advances 20 solver ticks. Scene construction, standalone rendering, onboard sensing, optimizer time, and native Atlas runs have separate measurement boundaries. [Reference CSV, qualification details, and sample-budget calculator](benchmarks/README.md).
+## Chang’e‑4 terrain and native workflows
 
-## Use or extend the software
+[![Released Chang’e-4 S1 elevations and provisional orthomosaic coverage in local east and north coordinates](media/ce4-s1-terrain.png)](docs/gallery.md#change-4-s1-terrain)
 
-- **Fork and run.** [Setup](docs/setup.md) shows the CPU-first path and optional environments. [Repository map and contributor checks](CONTRIBUTING.md) show where to add a scene, adapter, or experiment.
-- **Move a rover over.** Copy the guest profile, map chassis and wheel parameters, bind the camera or IMU, reseal the bundle, and check the drive receipt. [Runnable recipe](docs/terrain-and-rovers.md#bring-your-rover).
-- **Cite and redistribute.** Use [CITATION.cff](CITATION.cff) and record the commit, lock, fixture manifest, and receipt. RILLE code, authored examples, and generated gallery assets use the [MIT license](LICENSE). The bundled upstream solver patch has its own [Apache-2.0 notice and license](benchmarks/patches/README.md).
+*The public S1 scene pairs a cropped Yue Zongyu DEM with a cropped and translated orthomosaic from Yueyang Li, Wenzhe Fa, and Bojun Jia. The empty regions on the right show where the texture has no support. [Rebuild this figure and credit the data](docs/gallery.md#change-4-s1-terrain).*
 
-The distributed terrain is a project-authored synthetic scene. The [terrain evidence guide](docs/terrain.md) describes the separate Chang’e-4 work and the limits of each observation.
+| Artifact | Availability and scope |
+| --- | --- |
+| Authored scene, configurable rovers, and benchmark fixture | Included with the public source. The CPU drive and benchmark smoke use this terrain. |
+| Chang’e‑4 S1 terrain and MIT native receiver source | [Versioned public downloads with SHA‑256 checksums](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1). S1 is a separate CC BY 4.0 scene. |
+| Full Atlas‑039 RC3 | Controlled data access pending redistribution coverage for the exact payload. [Manifest verification and Isaac Sim launch](docs/atlas039-reproduction.md). |
+
+Atlas‑039 has **441 tiles, 7,056 windows and 840 audited shared edges**. Its **5 cm grid spacing** describes the bake. Independent 5 cm physical qualification covers zero atlas cells. The preprint reports flight-view depth support and native two-rover driving separately from authored throughput. [Terrain validation](docs/terrain.md) · [Native and flight evidence](https://arxiv.org/html/2612.01146v1#S5)
+
+## Reproduce and cite
+
+- Record the source commit or release tag, scene manifest digest, backend lock, device, full command and result receipt. Use the [reproducibility issue template](.github/ISSUE_TEMPLATE/reproducibility.md) to share a run.
+- Use the [experiment guide](docs/experiments.md) to hold the route, camera, frame, timing, and output contract fixed when comparing methods. Retain failures and numerical tolerances alongside performance measurements.
+- Cite the [software](CITATION.cff) and [preprint](https://arxiv.org/abs/2612.01146v1). See the [MIT license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) for the solver patch and terrain credits. [Contribute](CONTRIBUTING.md).
