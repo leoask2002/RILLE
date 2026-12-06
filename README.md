@@ -1,4 +1,4 @@
-# RILLE · Lunar rover simulation
+# RILLE · Reproducible Illumination and Locomotion in Lunar Environments
 
 [![Two RILLE rovers, their stereo camera masts and wheel shadows seen against the low ridges of the Chang’e‑4 S1 terrain](media/showcase/s1-surface-portrait.jpg)](docs/gallery.md#surface-portrait)
 
