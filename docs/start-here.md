@@ -26,6 +26,6 @@ The console prints `RILLE FIRST DRIVE PASS` after movement, contact, braking, an
 
 ## Native Atlas-039
 
-The tile sample and full atlas require separate asset downloads, an RTX GPU, and a local installation of Isaac Sim 5.1. Run NVIDIA's compatibility checker before bringing up the scene. Use the reproduction guide to select the launcher for your platform and check the input hashes. [Atlas-039 reproduction guide](atlas039-reproduction.md) · [Isaac Sim installation guide](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_workstation.html)
+The tile sample and full atlas require Atlas assets, the native receiver source, an RTX GPU, and a local installation of Isaac Sim 5.1. Run NVIDIA's compatibility checker before bringing up the scene. Use the reproduction guide to select the launcher for your platform and check the input hashes. [Native receiver source](../downloads/RILLE-Atlas039-RC3-native-receiver.zip) · [Atlas-039 reproduction guide](atlas039-reproduction.md) · [Isaac Sim installation guide](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_workstation.html)
 
 The full map is intended to launch from prebuilt terrain. The optional terrain reconstruction workflow uses its own inputs and is documented separately.
