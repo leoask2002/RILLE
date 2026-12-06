@@ -1,5 +1,13 @@
 # Rover replay and sensor gallery
 
+## Rover profiles
+
+![The compact four-wheel, survey six-wheel, and custom guest MuJoCo models on the authored fixture](../media/authored-rover-profiles.png)
+
+Each model is rendered separately after 1.5 seconds of CPU settling on the public fixture. The inspection perspective uses MuJoCo display lighting. The camera evidence below uses RILLE's finite-Sun direct-light renderer.
+
+## Seam-crossing replay
+
 [![Inline preview of three independently recorded rover paths and their forward progress](../media/authored-rover-replay-preview.gif)](../media/authored-rover-replay.mp4)
 
 [Full MP4](../media/authored-rover-replay.mp4) · [High-resolution poster](../media/authored-rover-replay.png) · [Scaling plots](../benchmarks/README.md)
@@ -19,6 +27,38 @@ All three passed the seam, clearance and braking criteria. The guest drive also 
 ![Direct-light render and the matching solar-visibility and valid-hit masks](media/authored-scene.png)
 
 The matching masks separate dark terrain from sky and record the fraction of visible solar rays. [Render a new camera or Sun](terrain-and-rovers.md#camera-and-sun) and save the case file alongside the outputs.
+
+## Chang'e-4 S1 terrain
+
+![Local elevation and available orthomosaic texture for the released 20 m by 20 m S1 scene](../media/ce4-s1-terrain.png)
+
+The elevation grid uses local metres with 5 cm source posts. Contours are spaced at 10 cm in elevation. The second panel samples the released texture on supported mesh vertices and leaves unsupported areas pale. The bundle labels the texture registration as provisional. The two panels visualize the released terrain and recorded appearance support. They provide no radiometric or absolute position qualification.
+
+The two source datasets use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). RILLE crops and transforms the elevation grid into the local frame, crops and translates the orthomosaic, and masks areas without texture support. This figure is also available under CC BY 4.0 with these credits.
+
+- Yue Zongyu, *CE-4 PanCam DEM*. [DOI 10.5281/zenodo.3389792](https://doi.org/10.5281/zenodo.3389792)
+- Yueyang Li, Wenzhe Fa, and Bojun Jia, *Morphological Characterization of Decimeter- to Hectometer-Scale Impact Craters at the Chang’E-3/4/5 Landing Sites*. [DOI 10.5281/zenodo.7645560](https://doi.org/10.5281/zenodo.7645560)
+
+Download `RILLE-CE4-S1-terrain-cc-by-4.0.zip` from the [v0.1.0rc1 release](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1). From the current source checkout, use the plotting environment below. The figure script verifies the archive SHA-256.
+
+```bash
+python -m pip install matplotlib==3.10.3 numpy==1.26.0 Pillow==11.3.0
+python examples/plot_s1_terrain.py RILLE-CE4-S1-terrain-cc-by-4.0.zip out/gallery/ce4-s1-terrain.png
+```
+
+## Benchmark and native evidence
+
+[![CPU and CUDA throughput and 50 ms control deadline across independent rover worlds](../media/qualified-scaling.png)](../benchmarks/README.md)
+
+The revised scaling plot uses the public [portable-state data](../benchmarks/portable-state.csv). Run `python benchmarks/project.py --figure out/portable-envelope.svg` to regenerate the SVG version from the same rows. The [benchmark reference](../benchmarks/README.md) explains the control deadline, packed-state timing, and contact checks. The [preprint's native section](https://arxiv.org/html/2612.01146v1#S5) presents the flight-view evidence and the separate Atlas-039 rover and sensor results. [Native entry points and data access](atlas039-reproduction.md).
+
+| Atlas-039 study | Result and scope |
+| --- | --- |
+| Shared Isaac Sim scene | Two rovers drove 10.0242 m and 10.0246 m. Each produced 13,280 simulated IMU samples. |
+| Portable CUDA long drive | Two independent worlds reached 200.064 m and 200.016 m. A separate replay produced the synchronized rover and sensor views. |
+| Opposite-Sun shadow check | Inferred rock closure improved balanced accuracy from 87.15% to 95.34% in one flight view and reduced it from 85.33% to 75.29% under the opposite Sun. |
+
+These studies use controlled Atlas inputs. The route distances describe simulated motion, and the shadow measurements describe local held shadow evidence on fixed receiver masks. [Native and flight protocols](https://arxiv.org/html/2612.01146v1#S5).
 
 ## Rebuild the gallery
 
@@ -44,4 +84,12 @@ ffmpeg -i out/gallery/media/authored-rover-replay.mp4 \
   -loop 0 out/gallery/media/authored-rover-replay-preview.gif
 ```
 
-`python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"` prints the FFmpeg executable path if it is absent from PATH. Keep the receipts with visualizations from modified scenes. The gallery uses the project-authored terrain and retains its [MIT license](../LICENSE).
+`python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"` prints the FFmpeg executable path if it is absent from PATH.
+
+From the current source checkout, generate the three profile stills from the exported bundles. This uses a working MuJoCo OpenGL context, including for offscreen rendering. The drive itself can run headless without creating this context.
+
+```bash
+python examples/render_rover_profiles.py out/gallery out/gallery/media/authored-rover-profiles.png
+```
+
+Keep the receipts with visualizations from modified scenes. The rover profiles and replay use the project-authored terrain and retain the [MIT license](../LICENSE).
