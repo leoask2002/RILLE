@@ -6,9 +6,9 @@ Drive a rover, change the terrain or Sun, and replay the resulting observations.
 
 [**Run your first drive**](#quickstart) · [**Preprint**](https://arxiv.org/abs/2612.01146v1) · [**Download v0.1.0rc1**](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1) · [**Reproduce the benchmarks**](benchmarks/REPRODUCE.md) · [**Rover and sensor gallery**](docs/gallery.md)
 
-[![Three MuJoCo rover models settled on the public authored terrain, showing four-wheel, six-wheel and custom profiles](media/authored-rover-profiles.png)](docs/gallery.md#rover-profiles)
+[![Two detailed RILLE rovers with instrument masts, solar panels, and lugged wheels on the Chang’e-4 S1 surface](media/showcase/s1-rover-flyby.jpg)](docs/gallery.md#change-4-rover-flyby)
 
-*Compact four-wheel, survey six-wheel, and editable guest rover, left to right. Each image shows the public MuJoCo fixture after a separate settle. Follow the logged motion across the seam in the [replay video](media/authored-rover-replay.mp4).*
+**Chang’e‑4 rover flyby.** The original VIPER-inspired RILLE exteriors on the public S1 terrain, reconstructed from a measured lunar elevation grid. The camera moves around two parked models. [Watch the flyby](media/showcase/s1-rover-flyby.mp4) · [Scene sources and rendering recipe](docs/gallery.md#change-4-rover-flyby)
 
 **4,096 independent rover worlds at 20 Hz** in the qualified CUDA run. On one RTX 5090 Laptop GPU, the batch delivered **94,538 control transitions/s at 49.14 ms P95**, or **3.15×** the throughput of the matched 24-worker MuJoCo CPU run. [Measurement and workload](#measured-performance)
 
@@ -66,6 +66,8 @@ Look for `RILLE FIRST DRIVE PASS`. Open `out/first-drive/first-run.json` for the
 
 The timed job delivers the same packed position and velocity fields to the host at 20 Hz control, with 400 Hz physics, rigid contact, and one authored rover per independent world. At 4,096 worlds the repaired CUDA route measured **9.30 mm worst-world trajectory P95 difference** against stock CPU and passed braking and independent reset. The 4,352-world batch passed the physics checks at 57.05 ms P95. The 17,920-world batch was the largest qualified at 194.59 ms P95, and the Windows host commit guard stopped 18,432. [Data and hardware](benchmarks/README.md) · [Fixed paper snapshot](https://github.com/leoask2002/RILLE/tree/dee1724084bebaa57b39bf7c33625b955ab5e867/benchmarks)
 
+The paper records both the contact discrepancy that motivated the repair and the route, braking, and independent-reset checks that follow it. [Contact and qualification results](https://arxiv.org/html/2612.01146v1#S4).
+
 | Separate sensor and rendering workloads | Measured comparison |
 | --- | --- |
 | 160 worlds, 96 × 60 per eye, 5 Hz stereo with CPU dynamics | CUDA ray generation raised delivery from 1,641 to 2,297 valid stereo pairs/s versus uploading full ray bundles. |
@@ -85,7 +87,9 @@ Each row uses its own output and timing boundary. Native Isaac RTX driving, abso
 | Chang’e‑4 S1 terrain and MIT native receiver source | [Versioned public downloads with SHA‑256 checksums](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1). S1 is a separate CC BY 4.0 scene. |
 | Full Atlas‑039 RC3 | Controlled data access pending redistribution coverage for the exact payload. [Manifest verification and Isaac Sim launch](docs/atlas039-reproduction.md). |
 
-Atlas‑039 has **441 tiles, 7,056 windows and 840 audited shared edges**. Its **5 cm grid spacing** describes the bake. Independent 5 cm physical qualification covers zero atlas cells. The preprint reports flight-view depth support and native two-rover driving separately from authored throughput. [Terrain validation](docs/terrain.md) · [Native and flight evidence](https://arxiv.org/html/2612.01146v1#S5)
+Atlas‑039 has **441 tiles, 7,056 windows and 840 audited shared edges**. Its **5 cm grid spacing** describes the bake. Independent 5 cm physical qualification covers zero atlas cells. [Terrain validation](docs/terrain.md) · [Native and flight evidence](https://arxiv.org/html/2612.01146v1#S5)
+
+The published native evidence includes 1,328 control windows per rover from a 66.4 s shared-scene drive. The local shadow analysis found a gain in agreement under one Sun and a regression under the other. [Native and shadow results](docs/gallery.md#measured-paper-figures).
 
 ## Reproduce and cite
 

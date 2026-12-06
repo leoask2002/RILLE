@@ -1,5 +1,34 @@
 # Rover replay and sensor gallery
 
+## Chang'e-4 rover flyby
+
+[![The detailed VIPER-inspired RILLE rover exteriors above real Chang'e-4 terrain](../media/showcase/s1-rover-flyby.jpg)](../media/showcase/s1-rover-flyby.mp4)
+
+[Watch the MP4](../media/showcase/s1-rover-flyby.mp4) · [Second camera angle](../media/showcase/s1-rover-wide.jpg) · [Terrain inputs and credits](#change-4-s1-terrain)
+
+<details>
+<summary>Play the inline camera preview</summary>
+
+![The camera orbits two parked rovers on the public S1 terrain](../media/showcase/s1-flyby-preview.gif)
+
+</details>
+
+This inspection flyby reuses the detailed rover exterior geometry from the paper work. The ground is the public S1 scene's 5 cm elevation mesh. The released orthomosaic supplies a bounded tint on supported faces. Procedural grain and a fixed display light give the surface context. The rovers are parked for this camera move, and the renderer settings are for visualization.
+
+The full Atlas-039 experiments use different terrain and motion. The paper describes the archived 200 m portable drives and their synchronized replay. The closed-loop shared scene and its 10 m per-rover telemetry are documented below. [Native and portable experiments](https://arxiv.org/html/2612.01146v1#S5.SS3)
+
+### Rebuild the flyby
+
+Download the RC1 S1 ZIP below and use a current source checkout. Install the [Warp render profile](setup.md#choose-a-workload) and Pillow 12.3.0, then run the example with the profile's Python. It checks the public terrain archive SHA-256 and loads the included project-authored exterior mesh. The flyby frames use the CPU by default. Select `--device cuda:0` for a supported CUDA setup.
+
+```bash
+python examples/render_s1_flyby.py RILLE-CE4-S1-terrain-cc-by-4.0.zip out/s1-flyby
+ffmpeg -framerate 24 -i out/s1-flyby/frame-%04d.png -map_metadata -1 \
+  -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart out/s1-flyby.mp4
+```
+
+The exterior mesh uses the project [MIT license](../LICENSE). The combined flyby and stills use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the S1 dataset credits below. [Media origin and SHA-256](../media/showcase/README.md)
+
 ## Rover profiles
 
 ![The compact four-wheel, survey six-wheel, and custom guest MuJoCo models on the authored fixture](../media/authored-rover-profiles.png)
@@ -46,7 +75,9 @@ python -m pip install matplotlib==3.10.3 numpy==1.26.0 Pillow==11.3.0
 python examples/plot_s1_terrain.py RILLE-CE4-S1-terrain-cc-by-4.0.zip out/gallery/ce4-s1-terrain.png
 ```
 
-## Benchmark and native evidence
+## Measured paper figures
+
+The paper's contact comparison at tick 5,173 reports a single prism. Its full route table reports separate 4,096-world trajectory, braking, and latency measurements. [Contact methods and measurements](https://arxiv.org/html/2612.01146v1#S4).
 
 [![CPU and CUDA throughput and 50 ms control deadline across independent rover worlds](../media/qualified-scaling.png)](../benchmarks/README.md)
 

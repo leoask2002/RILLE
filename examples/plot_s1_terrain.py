@@ -6,24 +6,29 @@ import io
 from pathlib import Path
 from zipfile import ZipFile
 
-import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
-
 
 SHA256 = "bb6349250054c7dbb6c057121afd92f610ed14e9b5e567bd3ed28ebc13da0e47"
 
 
+def read_s1_archive(path: Path) -> bytes:
+    archive_bytes = path.read_bytes()
+    if hashlib.sha256(archive_bytes).hexdigest() != SHA256:
+        raise ValueError("S1 archive SHA-256 differs from v0.1.0rc1")
+    return archive_bytes
+
+
 def main() -> None:
+    import matplotlib.pyplot as plt
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path, help="Versioned S1 ZIP from the v0.1.0rc1 release")
+    parser.add_argument(
+        "archive", type=Path, help="Versioned S1 ZIP from the v0.1.0rc1 release"
+    )
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    archive_bytes = args.archive.read_bytes()
-    if hashlib.sha256(archive_bytes).hexdigest() != SHA256:
-        parser.error("S1 archive SHA-256 differs from v0.1.0rc1")
-
-    with ZipFile(io.BytesIO(archive_bytes)) as archive:
+    with ZipFile(io.BytesIO(read_s1_archive(args.archive))) as archive:
         with np.load(io.BytesIO(archive.read("s1/surface.npz"))) as data:
             east, north = data["easting_m"], data["northing_m"]
             height = data["height_m"].copy()
@@ -48,12 +53,19 @@ def main() -> None:
         height, extent=extent, origin="upper", cmap="cividis", interpolation="nearest"
     )
     relief.contour(
-        east, north, height, levels=np.arange(-0.8, 0.31, 0.1),
-        colors="white", linewidths=0.35, alpha=0.55,
+        east,
+        north,
+        height,
+        levels=np.arange(-0.8, 0.31, 0.1),
+        colors="white",
+        linewidths=0.35,
+        alpha=0.55,
     )
     fig.colorbar(elevation, ax=relief, label="Local elevation (m)", shrink=0.8)
     optical.set_facecolor("#dce4e8")
-    optical.imshow(appearance, extent=extent, origin="upper", cmap="gray", vmin=0, vmax=255)
+    optical.imshow(
+        appearance, extent=extent, origin="upper", cmap="gray", vmin=0, vmax=255
+    )
     relief.set_title("A   Released elevation grid", loc="left", fontweight="bold")
     optical.set_title("B   Released texture support", loc="left", fontweight="bold")
     for ax in (relief, optical):

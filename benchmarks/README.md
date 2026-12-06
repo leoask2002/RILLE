@@ -10,6 +10,8 @@ The released [authored companion](../docs/benchmarks.md) supports the CPU rover 
 
 [Run the pinned CPU and GPU physics benchmark](REPRODUCE.md) with the same sealed fixture, route and control boundary.
 
+[Paper figures and published native results](../docs/gallery.md#measured-paper-figures) cover the contact investigation, full-batch scaling, local shadow comparison, and the separate Atlas-039 two-rover experiment.
+
 ## Projections
 
 `python benchmarks/project.py --samples 100000000 --collection-share 0.75`
