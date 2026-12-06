@@ -29,6 +29,28 @@ The command checks the inventory against the release digest, checks each archive
 
 Expect **7 archives and 4,090 files** with `--runtime-only`. The original freeze seals **4,089 payload files** and has SHA-256 `ea5ebf10d0eb274394450b0c1d3cdd2d11b03b1bb9665e3528753c7f8a2646f8`. With the rebuild archive, expect **8 archives, 6,838 files and 14,197,148,934 extracted bytes**. Add the separately checked tile sample for the native route and calibration inputs.
 
+### Versioned public transport
+
+Use the asset base URL and lowercase transfer inventory SHA-256 from the release announcement after the exact assets are cleared and published. The public download command verifies the original manifest and all listed files before installing the asset tree. The original nested archives are copied intact. Transfer volumes and separately inventoried native launch inputs are packaging metadata outside the 4,089-file freeze.
+
+Ubuntu:
+
+```bash
+python3 scripts/atlas039_bundle.py --download-base "$ATLAS_RELEASE_URL" \
+    --inventory-sha256 "$ATLAS_INVENTORY_SHA256" --runtime-only \
+    --downloads "$HOME/atlas039-downloads" --output "$HOME/atlas039"
+```
+
+Windows PowerShell:
+
+```powershell
+py -3.12 scripts/atlas039_bundle.py --download-base $AtlasReleaseUrl `
+    --inventory-sha256 $AtlasInventorySha256 --runtime-only `
+    --downloads "$HOME/atlas039-downloads" --output "$HOME/atlas039"
+```
+
+Use `--exact-freeze` when running the same original-manifest verification on a local cache. The installation receipt must report `frozen_files` as **4,089** and `frozen_bytes` as **12,892,923,065**. Keep the download and extraction paths short on Windows. Then use the native receiver commands below.
+
 ## Open, drive or rebuild
 
 Keep the extraction-relative paths. The three stage entry points are under `reports/local/ce4-rock-pilot/march/atlas-039`:
@@ -82,3 +104,11 @@ $launcher = Join-Path $NativeSource 'scripts/assets/atlas039-windows/run-capture
 The standalone archive ran from fresh extractions on Windows 11 and Yoda Ubuntu 22.04.5 LTS with the tile sample. Each two-rover run completed 83 control windows, saved four exterior frames and eight onboard eye frames, and shut down with exit 0. The Ubuntu host used an RTX 6000 Ada with driver 550.90.12, Isaac Sim 5.1 and Warp 1.8.2. The separate full-package checks installed all 4,089 frozen asset files, including all 441 baked ground tiles, and drove the same screened tile 11/14 corridor from the complete source checkout.
 
 For a custom rover, use the [portable rover geometry and calibration examples](terrain-and-rovers.md#bring-your-rover). Keep recorded observations and evaluator truth in separate stores when replaying navigation results.
+
+## Native asset attribution
+
+- Yue Zongyu, *CE-4 PanCam DEM* (2019), CC BY 4.0. RILLE crops the source DEM, transforms it into the scene frame and bakes visual and collision geometry. [Dataset](https://doi.org/10.5281/zenodo.3389792) · [License](https://creativecommons.org/licenses/by/4.0/)
+- Yueyang Li, Wenzhe Fa and Bojun Jia, *Morphological Characterization of Decimeter- to Hectometer-Scale Impact Craters at the Chang’E-3/4/5 Landing Sites* (2023), CC BY 4.0. RILLE crops, registers and textures the S1 scene from the released DOM. [Dataset](https://doi.org/10.5281/zenodo.7645560) · [License](https://creativecommons.org/licenses/by/4.0/)
+- NASA/GSFC/Arizona State University, LROC NAC Chang’e-4 completion DTM. RILLE resamples the PDS digital terrain model to the scene frame for coverage outside the detailed reconstruction. [PDS product](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_CHANGE4) · [LROC terms and citations](https://www.lroc.im-ldi.com/about/terms)
+- Chang’e-4 GRAS imagery was acquired by CNSA and supplied through the Lunar and Planetary Data System operated by NAOC. The frozen Atlas contains derived rock geometry and review archives with embedded flight imagery. Permission for redistribution of those exact materials is pending. [Mission data catalogue](https://clpds.bao.ac.cn/ce5web/searchOrder-ce4En.do)
+- Dorrit Hoffleit and Wayne H. Warren Jr., *The Bright Star Catalogue*, Fifth Revised Edition (1991), Yale University Observatory, via the WCSTools BSC5 binary. RILLE transforms catalog directions into the fixed lunar scene frame using NAIF kernels. Redistribution terms for the frozen derived vector table are pending. [Catalogue record](https://heasarc.gsfc.nasa.gov/W3Browse/catalog/bsc5p.html) · [NAIF rules](https://naif.jpl.nasa.gov/naif/rules.html)
