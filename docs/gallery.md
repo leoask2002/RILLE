@@ -1,19 +1,26 @@
 # Rover replay and sensor gallery
 
-[Paper figures and measured results](#measured-paper-figures) · [Public S1 exterior demo](#change-4-rover-flyby) · [Portable rover replay](#seam-crossing-replay)
+[Surface portrait](#surface-portrait) · [Watch the flyby](#change-4-rover-flyby) · [Drive replay](#seam-crossing-replay) · [Camera outputs](#camera-evidence) · [Paper figures](#measured-paper-figures)
+
+## Surface portrait
+
+[![Front-quarter view of two parked engineering rovers, with long shadows on the Chang’e‑4 S1 terrain](../media/showcase/s1-surface-portrait.jpg)](../media/showcase/s1-surface-portrait.jpg)
+
+The foreground stereo mast and wheels use the project’s exterior mesh. The terrain behind them comes from the released 20 m × 20 m S1 elevation crop. A low, finite solar disk casts the long shadows. One diffuse reflection lights shaded surfaces, and a procedural surface normal adds fine grain. This is a parked display scene. For the shared Atlas‑039 drive with synchronized wheel and IMU measurements, see the [native experiment in the preprint](https://arxiv.org/html/2612.01146v1#S5.SS3).
+
+With the same S1 ZIP and Warp environment as the [flyby](#rebuild-the-flyby), reproduce the 1,920 × 826 composition from a current checkout. The published JPEG used Warp 1.8.1 on CUDA, NumPy 2.2.6, Pillow 11.3.0 and 256 samples per pixel. Omit the device option for the CPU renderer.
+
+```bash
+python examples/render_s1_portrait.py RILLE-CE4-S1-terrain-cc-by-4.0.zip out/s1-surface-portrait.jpg --device cuda:0
+```
+
+Terrain by Yue Zongyu, Yueyang Li, Wenzhe Fa and Bojun Jia. [Datasets, changes and CC BY 4.0 attribution](#change-4-s1-terrain) · [Image and model provenance](../media/showcase/README.md)
 
 ## Chang'e-4 rover flyby
 
-[![The detailed VIPER-inspired RILLE rover exteriors above real Chang'e-4 terrain](../media/showcase/s1-rover-flyby.jpg)](../media/showcase/s1-rover-flyby.mp4)
+[![Five-second camera orbit around two parked rovers on the public Chang’e‑4 S1 terrain](../media/showcase/s1-flyby-preview.gif)](../media/showcase/s1-rover-flyby.mp4)
 
-[Watch the MP4](../media/showcase/s1-rover-flyby.mp4) · [Second camera angle](../media/showcase/s1-rover-wide.jpg) · [Terrain inputs and credits](#change-4-s1-terrain)
-
-<details>
-<summary>Play the inline camera preview</summary>
-
-![The camera orbits two parked rovers on the public S1 terrain](../media/showcase/s1-flyby-preview.gif)
-
-</details>
+[Watch the MP4](../media/showcase/s1-rover-flyby.mp4) · [Front-quarter still](../media/showcase/s1-rover-flyby.jpg) · [Wide still](../media/showcase/s1-rover-wide.jpg) · [Terrain inputs and credits](#change-4-s1-terrain)
 
 This inspection flyby reuses the detailed rover exterior geometry from the paper work. The ground is the public S1 scene's 5 cm elevation mesh. The released orthomosaic supplies a bounded tint on supported faces. Procedural grain and a fixed display light give the surface context. The rovers are parked for this camera move, and the renderer settings are for visualization.
 

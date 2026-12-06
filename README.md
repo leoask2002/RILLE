@@ -1,16 +1,12 @@
-# RILLE
+# RILLE · Lunar rover simulation
 
-### Lunar rover simulation for reproducible research
+[![Two RILLE rovers, their stereo camera masts and wheel shadows seen against the low ridges of the Chang’e‑4 S1 terrain](media/showcase/s1-surface-portrait.jpg)](docs/gallery.md#surface-portrait)
 
-Drive a rover, change the terrain or Sun, and replay the resulting observations. RILLE provides an authored scene that runs on CPU, optional CUDA rendering and batched physics, and a separate Isaac Sim workflow for Chang’e‑4 terrain.
+*Two parked RILLE rovers on the public Chang’e‑4 S1 elevation mesh. Low sunlight reveals the relief behind the far rover and the tread shadows beneath the near one.* [Watch the five-second flyby](docs/gallery.md#change-4-rover-flyby) · [Recreate this view and credit the terrain](docs/gallery.md#surface-portrait)
 
-[**Run your first drive**](#quickstart) · [**Preprint**](https://arxiv.org/abs/2612.01146v1) · [**Download v0.1.0rc1**](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1) · [**Reproduce the benchmarks**](benchmarks/REPRODUCE.md) · [**Rover and sensor gallery**](docs/gallery.md)
+Drive across a tile seam, replay what the rover saw, or change the Sun and watch the shadows move. Start with the included CPU drive on Windows or Ubuntu. The same project also provides CUDA batch experiments and an Isaac Sim workflow for reconstructed Chang’e‑4 terrain.
 
-**4,096 independent rover worlds at 20 Hz** in the qualified CUDA run. On one RTX 5090 Laptop GPU, the batch delivered **94,538 control transitions/s at 49.14 ms P95**, or **3.15×** the throughput of the matched 24-worker MuJoCo CPU run. [Measurement and workload](#measured-performance)
-
-[![Paper scaling figure showing measured host throughput and control latency for MuJoCo CPU and qualified CUDA](media/qualified-scaling.png)](docs/gallery.md#measured-paper-figures)
-
-The paper also reports native Isaac Sim rover and sensor experiments on reconstructed Chang’e‑4 terrain. The public S1 exterior demo is available in the [examples gallery](docs/gallery.md#change-4-rover-flyby). [Native and flight evidence](https://arxiv.org/html/2612.01146v1#S5)
+[**Run your first drive**](#quickstart) · [**Explore the gallery**](docs/gallery.md) · [**Read the paper**](https://arxiv.org/abs/2612.01146v1) · [**Download the release**](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1)
 
 ## Quickstart
 
@@ -54,6 +50,10 @@ Look for `RILLE FIRST DRIVE PASS`. Open `out/first-drive/first-run.json` for the
 *One authored camera case with matching direct-light RGB, solar visibility, and terrain-hit masks. [Generate and replay the case](docs/setup.md#install-from-a-clean-clone).*
 
 ## Measured performance
+
+One RTX 5090 Laptop GPU advanced **4,096 independent rover worlds at 20 Hz** on the paper’s state-only workload. At that batch size, CUDA delivered 3.15 times the throughput of the matched 24-worker CPU run. The 50 ms deadline in the latency panel shows which batches sustained the control rate. [Reproduce the benchmark](benchmarks/REPRODUCE.md)
+
+[![Paper figure comparing host throughput and P95 control latency as the number of independent rover worlds increases](media/qualified-scaling.png)](docs/gallery.md#measured-paper-figures)
 
 | Authored physics workload | Stock CPU | Qualified CUDA |
 | --- | ---: | ---: |
