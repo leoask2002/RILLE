@@ -1,13 +1,13 @@
 """Install one RILLE workload into a fresh, isolated Python environment."""
 
 import argparse
+import importlib.util
 import platform
 import shutil
 import subprocess
 import sys
 import venv
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCKS = {
@@ -48,19 +48,27 @@ def main() -> None:
     folder = (args.venv or ROOT / f".venv-{args.profile}").resolve()
     if folder.exists():
         parser.error(f"Environment path already exists: {folder}. Choose a fresh --venv path.")
-    venv.create(folder, with_pip=True)
     interpreter = folder / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
-    use_uv = uv is not None and args.installer != "pip"
-    install = [uv, "pip", "install", "--python", str(interpreter)] if use_uv else [
-        str(interpreter), "-m", "pip", "install"
-    ]
+    if uv is not None and args.installer != "pip":
+        subprocess.run([uv, "venv", "--python", sys.executable, str(folder)], check=True)
+        install = [uv, "pip", "install", "--python", str(interpreter)]
+        check = [uv, "pip", "check", "--python", str(interpreter)]
+    else:
+        if importlib.util.find_spec("ensurepip") is None:
+            parser.error(
+                "The pip installer requires ensurepip. On Ubuntu install python3-venv "
+                "(python3.12-venv for Python 3.12), or use --installer uv with uv installed."
+            )
+        venv.create(folder, with_pip=True)
+        install = [str(interpreter), "-m", "pip", "install"]
+        check = [str(interpreter), "-m", "pip", "check"]
     if lock is not None:
         subprocess.run(
             [*install, "--only-binary", ":all:", "--require-hashes", "-r", str(ROOT / "locks" / lock)],
             check=True,
         )
     subprocess.run([*install, "--no-deps", str(ROOT)], check=True)
-    subprocess.run([str(interpreter), "-m", "pip", "check"], check=True)
+    subprocess.run(check, check=True)
     print(f"RILLE {args.profile} environment: {folder}")
     print(f"Run: \"{interpreter}\" -m rille --help")
 

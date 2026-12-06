@@ -41,6 +41,17 @@ In OpenUSD, open the stage with `Usd.Stage.LoadNone` and load selected payloads 
 
 The private [Atlas-039 RC3 source pin and build runbook](https://github.com/leoask2002/LODESTAR/blob/2e3f8c8dcbec52f3037e3301508bc7e44a7e0100/docs/team/07-atlas039-and-rover-handoff.md) records the seed 2404, eight-worker bake from Atlas-038, locked tools and stage checks. Use an isolated checkout, preserve the specified relative asset paths and create a new output directory for the bake. The lineage from original flight imagery includes earlier reconstruction stages and separately held inputs.
 
-For the native drive, start with the tile 11/14 sample and the project's pinned Windows launch recipe. Keep the recorded rover, calibration, route, time step, lighting and camera settings when reproducing an archived measurement. Qualify collision, wheel contact, braking and sensor clocks before running a different route or chassis. Native reproduction requires the receiver’s approved NVIDIA runtime and local GPU admission. Native Linux RTX qualification is pending. [Windows launch recipe for project users](https://github.com/leoask2002/LODESTAR/blob/0b47ad65e91d86aa6ac3c5309da9af6e9b0937fc/docs/runbooks/atlas039-workstation-reproduction.md#start-on-windows-from-github)
+For the native drive, start with the tile 11/14 sample and the project's pinned launcher for your platform. Keep the recorded rover, calibration, route, time step, lighting and camera settings when reproducing an archived measurement. Qualify collision, wheel contact, braking and sensor clocks before running a different route or chassis. Native reproduction requires the receiver’s approved NVIDIA runtime and local GPU admission. [Windows launch recipe for project users](https://github.com/leoask2002/LODESTAR/blob/0b47ad65e91d86aa6ac3c5309da9af6e9b0937fc/docs/runbooks/atlas039-workstation-reproduction.md#start-on-windows-from-github) · [Ubuntu runtime for project users](https://github.com/leoask2002/LODESTAR/blob/3100ea31275bb72e93597908e0e667b414deece2/docs/runbooks/ce4-atlas039-yoda.md)
+
+On Ubuntu, use the Linux smoke launcher supplied with the pinned native source handoff. Set `NATIVE_SOURCE` to that source root and `ATLAS_ROOT` to the extracted tile sample or full Atlas with the sample's native route and calibration files. Supply your approved Isaac interpreter, license record, GPU lease and device indexes.
+
+```bash
+launcher="$NATIVE_SOURCE/scripts/assets/run_atlas039_linux_smoke.sh"
+bash "$launcher" --verify-only "$NATIVE_SOURCE" "$ATLAS_ROOT"
+bash "$launcher" "$NATIVE_SOURCE" "$ATLAS_ROOT" "$ISAAC_PYTHON" \
+    "$LICENSE_RECORD" "$GPU_LEASE" "$PHYSICAL_GPU" "$KIT_GPU" atlas039-smoke-01
+```
+
+The verified Ubuntu host used 22.04.5 LTS, an RTX 6000 Ada with driver 550.90.12, Isaac Sim 5.1 and Warp 1.8.2. Both native packages completed the same two-rover smoke as Windows, with 83 control windows, four exterior frames and eight onboard eye frames per run. The full-package run verified the 4,089 frozen asset files, including all 441 baked ground tiles, and drove the screened tile 11/14 corridor.
 
 For a custom rover, use the [portable rover geometry and calibration examples](terrain-and-rovers.md#bring-your-rover). Keep recorded observations and evaluator truth in separate stores when replaying navigation results.

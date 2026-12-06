@@ -1,12 +1,12 @@
 # Setup and backend verification
 
-Start with [the public project](https://github.com/leoask2002/RILLE). RILLE runs from a clone or an installed wheel. The base package needs Python 3.11–3.13 and uses the standard library. The locked simulation extras target Windows and Linux on x86-64 with CPython 3.12. Create a separate environment per workload.
+Start with [the public project](https://github.com/leoask2002/RILLE). RILLE runs from a clone or an installed wheel. The base package needs Python 3.11–3.13 and uses the standard library. The locked simulation extras target Windows and Linux on x86-64 with CPython 3.12. Create a separate environment per workload. The x86-64 MuJoCo workload requires AVX. When running in a virtual machine, use a CPU model that exposes AVX to the guest.
 
 ## Install from a clean clone
 
 For a real rover drive, the [one-command first run](start-here.md#portable-dynamics) installs the drive lock, crosses the authored seam, and writes the drive and IMU receipts. The commands below run the separate static render and replay example.
 
-Ubuntu 24.04 and other Linux distributions with Python 3.12:
+On Ubuntu 24.04, install `python3.12-venv` when using pip. If uv is installed, select `--installer uv` to create the environment and check dependencies with uv. The remaining steps are the same for other Linux distributions with Python 3.12.
 
 ```bash
 git clone https://github.com/leoask2002/RILLE.git
@@ -26,7 +26,7 @@ py -3.12 scripts/bootstrap.py core
 .\.venv-core\Scripts\python.exe -m rille --replay out/demo/fixture.json --output out/replay
 ```
 
-The bootstrap uses [uv](https://docs.astral.sh/uv/getting-started/installation/) when available and pip otherwise. Choose `--installer pip` or `--installer uv` to select it explicitly. If you already use uv, `uv run --no-project --python 3.12 python scripts/bootstrap.py drive --installer uv` selects Python and installs the drive workload. The script creates `.venv-<profile>`, verifies the selected dependency lock and runs `pip check`. Pass `--venv path` to choose a new location. Output commands throughout the repository use fresh output directories.
+The bootstrap uses [uv](https://docs.astral.sh/uv/getting-started/installation/) when available and pip otherwise. Choose `--installer pip` or `--installer uv` to select it explicitly. If you already use uv, `uv run --no-project --python 3.12 python scripts/bootstrap.py drive --installer uv` selects Python and installs the drive workload. The script creates `.venv-<profile>`, verifies the selected dependency lock and checks the installed dependencies with the chosen installer. Pass `--venv path` to choose a new location. Output commands throughout the repository use fresh output directories.
 
 For a direct standard-library run from a clone, `python -I -S src/rille/companion.py --example --output out/standalone` writes the same authored products without package installation. A pip install from a reviewed GitHub revision also works for the base package. See the [repository releases](https://github.com/leoask2002/RILLE/releases) or pin a full commit when using the package in a paper.
 

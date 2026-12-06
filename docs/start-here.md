@@ -5,8 +5,8 @@ Choose the terrain and physics you need. The portable package includes an author
 | Workload | Download | Tested setup and output |
 | --- | --- | --- |
 | Portable dynamics | [RILLE source ZIP](https://github.com/leoask2002/RILLE/archive/refs/heads/main.zip) or a tagged commit | Windows or Ubuntu with x86-64 CPython 3.12. Drive across a seam, brake, and save a trajectory and IMU samples. |
-| Native Atlas-039 tile sample | Public archive pending redistribution clearance | Windows 11 RTX release target. The pinned tile 11/14 route uses two coexisting rovers with calibrated sensors. |
-| Full native Atlas-039 | Public archive pending redistribution clearance | Windows 11 RTX release target. The prebuilt scene contains 441 tiles. Independent Windows qualification is pending. |
+| Native Atlas-039 tile sample | Public archive pending redistribution clearance | Verified on Windows 11 RTX and Ubuntu 22.04.5 RTX. The pinned tile 11/14 route uses two coexisting rovers with calibrated sensors. |
+| Full native Atlas-039 | Public archive pending redistribution clearance | Verified on Windows 11 RTX and Ubuntu 22.04.5 RTX with all 441 baked tiles installed. The smoke drives the same tile 11/14 route. |
 
 ## Portable dynamics
 
@@ -26,6 +26,6 @@ The console prints `RILLE FIRST DRIVE PASS` after movement, contact, braking, an
 
 ## Native Atlas-039
 
-The tile sample and full atlas require separate asset downloads, an RTX GPU, and a local installation of [Isaac Sim 5.1](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_workstation.html). Run NVIDIA's compatibility checker before bringing up the scene. Use the [Atlas-039 reproduction guide](atlas039-reproduction.md) for the native inputs, checksums, verified scope, and what the earlier Windows run established. Native Ubuntu RTX qualification is pending.
+The tile sample and full atlas require separate asset downloads, an RTX GPU, and a local installation of Isaac Sim 5.1. Run NVIDIA's compatibility checker before bringing up the scene. Use the reproduction guide to select the launcher for your platform and check the input hashes. [Atlas-039 reproduction guide](atlas039-reproduction.md) · [Isaac Sim installation guide](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_workstation.html)
 
 The full map is intended to launch from prebuilt terrain. The optional terrain reconstruction workflow uses its own inputs and is documented separately.
