@@ -1,5 +1,7 @@
 # Rover replay and sensor gallery
 
+[Paper figures and measured results](#measured-paper-figures) · [Public S1 exterior demo](#change-4-rover-flyby) · [Portable rover replay](#seam-crossing-replay)
+
 ## Chang'e-4 rover flyby
 
 [![The detailed VIPER-inspired RILLE rover exteriors above real Chang'e-4 terrain](../media/showcase/s1-rover-flyby.jpg)](../media/showcase/s1-rover-flyby.mp4)
@@ -76,6 +78,8 @@ python examples/plot_s1_terrain.py RILLE-CE4-S1-terrain-cc-by-4.0.zip out/galler
 ```
 
 ## Measured paper figures
+
+The review's scaling figure is reproduced below from the public benchmark measurements. The published companion reports the contact test, the shared native drive with synchronized telemetry, and a separately simulated 200 m portable drive shown in RTX replay. [Contact and scaling](https://arxiv.org/html/2612.01146v1#S4) · [Native and portable drive results](https://arxiv.org/html/2612.01146v1#S5.SS3)
 
 The paper's contact comparison at tick 5,173 reports a single prism. Its full route table reports separate 4,096-world trajectory, braking, and latency measurements. [Contact methods and measurements](https://arxiv.org/html/2612.01146v1#S4).
 

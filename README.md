@@ -6,11 +6,11 @@ Drive a rover, change the terrain or Sun, and replay the resulting observations.
 
 [**Run your first drive**](#quickstart) · [**Preprint**](https://arxiv.org/abs/2612.01146v1) · [**Download v0.1.0rc1**](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1) · [**Reproduce the benchmarks**](benchmarks/REPRODUCE.md) · [**Rover and sensor gallery**](docs/gallery.md)
 
-[![Two detailed RILLE rovers with instrument masts, solar panels, and lugged wheels on the Chang’e-4 S1 surface](media/showcase/s1-rover-flyby.jpg)](docs/gallery.md#change-4-rover-flyby)
-
-**Chang’e‑4 rover flyby.** The original VIPER-inspired RILLE exteriors on the public S1 terrain, reconstructed from a measured lunar elevation grid. The camera moves around two parked models. [Watch the flyby](media/showcase/s1-rover-flyby.mp4) · [Scene sources and rendering recipe](docs/gallery.md#change-4-rover-flyby)
-
 **4,096 independent rover worlds at 20 Hz** in the qualified CUDA run. On one RTX 5090 Laptop GPU, the batch delivered **94,538 control transitions/s at 49.14 ms P95**, or **3.15×** the throughput of the matched 24-worker MuJoCo CPU run. [Measurement and workload](#measured-performance)
+
+[![Paper scaling figure showing measured host throughput and control latency for MuJoCo CPU and qualified CUDA](media/qualified-scaling.png)](docs/gallery.md#measured-paper-figures)
+
+The paper also reports native Isaac Sim rover and sensor experiments on reconstructed Chang’e‑4 terrain. The public S1 exterior demo is available in the [examples gallery](docs/gallery.md#change-4-rover-flyby). [Native and flight evidence](https://arxiv.org/html/2612.01146v1#S5)
 
 ## Quickstart
 
@@ -54,8 +54,6 @@ Look for `RILLE FIRST DRIVE PASS`. Open `out/first-drive/first-run.json` for the
 *One authored camera case with matching direct-light RGB, solar visibility, and terrain-hit masks. [Generate and replay the case](docs/setup.md#install-from-a-clean-clone).*
 
 ## Measured performance
-
-[![Measured CPU and CUDA host throughput and P95 control latency. CUDA meets 50 ms at 4,096 worlds and has peak throughput at 12,288 worlds.](media/qualified-scaling.png)](benchmarks/README.md)
 
 | Authored physics workload | Stock CPU | Qualified CUDA |
 | --- | ---: | ---: |
