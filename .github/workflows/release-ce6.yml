@@ -21,7 +21,8 @@ jobs:
       - name: Confirm the release source is on main
         run: git merge-base --is-ancestor HEAD origin/main
       - run: python scripts/bootstrap.py drive --installer pip --venv out/release-venv
-      - run: out/release-venv/Scripts/python.exe -m pip install --only-binary=:all: --require-hashes -r locks/ce6-win-py312.txt -r locks/warp.txt
+      - run: >-
+          out/release-venv/Scripts/python.exe -m pip install --only-binary=:all: --require-hashes -r locks/ce6-win-py312.txt -r locks/warp.txt
       - name: Rebuild the public scene from the original input
         run: out/release-venv/Scripts/python.exe scripts/ce6/run.py smoke --cache out/ce6-source --output out/ce6-release --render cpu
       - name: Package source, CC BY terrain input and checksums
@@ -44,5 +45,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $files = @(Get-ChildItem -LiteralPath out/assets -File | Select-Object -ExpandProperty FullName)
-          gh release create v0.2.0rc1 @files --target $env:GITHUB_SHA --prerelease --title 'RILLE 2 · Chang’e-6 (Windows)' --notes-file docs/ce6-release-notes.md
+          gh release create v0.2.0rc1 @files --target $env:GITHUB_SHA --prerelease --title "RILLE 2 - Chang'e-6 (Windows)" --notes-file docs/ce6-release-notes.md
           exit $LASTEXITCODE

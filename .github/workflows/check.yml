@@ -93,7 +93,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/bootstrap.py drive --installer pip --venv out/ce6-venv
-      - run: out/ce6-venv/Scripts/python.exe -m pip install --only-binary=:all: --require-hashes -r locks/ce6-win-py312.txt -r locks/warp.txt
+      - run: >-
+          out/ce6-venv/Scripts/python.exe -m pip install --only-binary=:all: --require-hashes -r locks/ce6-win-py312.txt -r locks/warp.txt
       - run: out/ce6-venv/Scripts/python.exe -m pip check
       - run: out/ce6-venv/Scripts/python.exe scripts/ce6/run.py smoke --cache out/ce6-source --output out/ce6-ci --render cpu
       - run: out/ce6-venv/Scripts/python.exe scripts/ce6/run.py smoke --cache out/ce6-source --output out/ce6-offline-ci --offline
