@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rille"
-version = "0.1.0rc1"
+version = "0.2.0rc1"
 description = "Reproducible lunar rover simulation, terrain, lighting and sensor benchmarks"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"

@@ -264,11 +264,19 @@ def _surface_check(mj, model, data, bundle, terrain):
 
     posts_e = bundle.east_m[4:-4:6]
     posts_n = bundle.north_m[4:-4:4]
-    post_errors = [depth_error(e, n) for e in posts_e for n in posts_n]
-    mid_errors = [depth_error(e + 0.023, n + 0.017) for e in posts_e for n in posts_n]
-    post_errors.extend(depth_error(bundle.seam_east_m, n) for n in posts_n)
+    spacing = float(bundle.east_m[1] - bundle.east_m[0])
+    # Probe just inside the containing triangle. MuJoCo can skip an exact
+    # edge/vertex hit on decimal-spaced geographic grids.
+    inset = spacing * 1e-4
+    post_errors = [depth_error(e + inset, n + inset) for e in posts_e for n in posts_n]
+    mid_errors = [
+        depth_error(e + 0.46 * spacing, n + 0.34 * spacing) for e in posts_e for n in posts_n
+    ]
+    for n in posts_n:
+        post_errors.extend(depth_error(bundle.seam_east_m + side * inset, n + inset) for side in (-1, 1))
     return {
         "post_rays": len(post_errors),
+        "post_probe_inset_m": inset,
         "interior_rays": len(mid_errors),
         "post_max_abs_error_m": max(post_errors),
         "interior_p95_abs_error_m": float(np.percentile(mid_errors, 95)),

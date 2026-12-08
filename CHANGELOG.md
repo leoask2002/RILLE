@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0rc1
+
+- Add a Windows reproduction path for a real Chang’e‑6 terrain patch, CPU rover smoke, and finite-Sun camera products.
+- Rebuild the full author 1 cm Chang’e‑6 elevation and texture grids from pinned publisher downloads.
+- Keep the Chang’e‑4 S1 release and its tested Windows and Ubuntu startup available.
+
 ## Unreleased
 
 - Added a first-drive command that installs the locked CPU environment and verifies seam crossing, braking, contact, and timestamped IMU samples.
