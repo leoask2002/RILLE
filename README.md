@@ -10,6 +10,13 @@ Drive across a tile seam, replay what the rover saw, or change the Sun and watch
 
 ## Quickstart
 
+| Environment | Release and start guide |
+| --- | --- |
+| RILLE 1 · Chang’e‑4 | [v0.1.0rc1 downloads](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1) · [S1 terrain, authored drive and native receiver](docs/start-here.md) |
+| RILLE 2 · Chang’e‑6 | [Windows reproduction guide](docs/ce6-reproduction.md) · [Versioned releases](https://github.com/leoask2002/RILLE/releases) |
+
+The Chang’e‑6 release runs a rover and regenerates camera products on a measured, CC BY 4.0 terrain patch. It also rebuilds the complete mission DEM and DOM grids from the original publisher downloads.
+
 Use x86‑64 CPython 3.12 on Ubuntu or Windows. The first drive uses CPU physics with the included terrain and rover. Start in a short directory path on Windows.
 
 <details open>

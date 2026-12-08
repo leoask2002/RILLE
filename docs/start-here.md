@@ -2,6 +2,8 @@
 
 Choose the terrain and physics you need. The [v0.1.0rc1 release](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1) contains the authored portable example, a separate public S1 terrain package and the MIT native receiver source.
 
+For RILLE 2, use the [Chang’e‑6 Windows reproduction guide](ce6-reproduction.md). It covers the CC BY 4.0 patch, the portable rover and camera, and the complete author-grid rebuild from upstream data.
+
 | Workload | Download | Tested setup and output |
 | --- | --- | --- |
 | Portable dynamics | [RILLE v0.1.0rc1 source ZIP](https://github.com/leoask2002/RILLE/archive/refs/tags/v0.1.0rc1.zip) or the same tag via Git | Windows or Ubuntu with x86-64 CPython 3.12. Drive across a seam, brake, and save a trajectory and IMU samples. |
