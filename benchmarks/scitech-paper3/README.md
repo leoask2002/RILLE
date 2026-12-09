@@ -1,6 +1,6 @@
 # Reproduce the SciTech long-horizon lunar navigation results
 
-[Download the verified 12.8 MB RILLE source ZIP](https://codeload.github.com/leoask2002/RILLE/zip/d37c87bf715e55d8f99904085a414e01ae958b41), extract it, and run the commands below from the extracted `RILLE-…` directory. The direct download is pinned to a tested commit and carries the 86-file reviewer kit under `benchmarks/scitech-paper3`. Its [file manifest](https://github.com/leoask2002/RILLE/blob/d37c87bf715e55d8f99904085a414e01ae958b41/benchmarks/scitech-paper3/SHA256SUMS) is part of the archive.
+[Download the current RILLE source ZIP](https://github.com/leoask2002/RILLE/archive/refs/heads/main.zip), extract it, and run the commands below from the extracted `RILLE-…` directory. A [verified 12.8 MB snapshot](https://codeload.github.com/leoask2002/RILLE/zip/75d22aa2e54e8b51b87639c8b42c924d140de6d9) is pinned to a tested commit with [88 reviewer-kit file hashes](https://github.com/leoask2002/RILLE/blob/75d22aa2e54e8b51b87639c8b42c924d140de6d9/benchmarks/scitech-paper3/SHA256SUMS). Both carry the kit under `benchmarks/scitech-paper3`.
 
 Use the [reviewer intake guide](REVIEWER-INTAKE.md) to identify and verify the exact archives for each workload. It lists separate actor, archived-recording and evaluator inputs and links to the full Atlas transfer.
 

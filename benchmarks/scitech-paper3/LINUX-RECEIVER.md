@@ -22,6 +22,15 @@ The original scorer produces JSON using platform line endings. The archived rout
 
 An offline Ubuntu 24.04.5 guest with CPython 3.12.3 and NumPy 2.2.6 verified 3,566 packets across all 13 archived drives. The generated LF hashes matched the LF equivalents of all 13 archived CRLF figure files, and the final saved files matched every submitted figure-input hash. The unmodified scientific scorecard verifier passed every drive.
 
+The separate [command-only belief audit](DETACHED-SCORE.md#verify-the-command-only-controller-belief) uses Windows for exact IEEE binary64 comparison. The strict Ubuntu audit rejected a position difference on one drive. An offline follow-up measured a maximum planar discrepancy of 2.0 × 10⁻¹⁵ m across the 3,099 beliefs. The detached scores and restored figure-file hashes still matched on Ubuntu. [Platform comparison](command-belief-platform-validation.json).
+
+Run the recorded arithmetic comparison on a completed detached restore with:
+
+```bash
+"$score_python" -I -B "$package/diagnose_command_belief_math.py" \
+    --detached-workspace "$evaluator_output"
+```
+
 ## Proposal inference diagnostic
 
 Use the [Windows proposal replay](WINDOWS-RECEIVER.md) to verify all 494 proposals against the archive. The Ubuntu CPU diagnostic used the original proposal source and the exact actor-only inputs for `launch-002`, with Torch 2.7.0+cpu. It reproduced all 20 packet identities, A48 support values, depth-pixel counts, and Censible positions. The CNN-B proposal coordinates differed on all 20 queries, with a maximum 2D difference of 1.573 µm. The exact verifier returned exit 1 and left the proposal JSONL for diagnosis. The [validation receipt](linux-receiver-validation.json) records the output hashes and the scope of the comparison.

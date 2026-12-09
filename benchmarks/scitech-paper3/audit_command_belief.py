@@ -5,6 +5,7 @@ import json
 import math
 from hashlib import file_digest, sha256
 from pathlib import Path
+from struct import pack
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
@@ -42,6 +43,14 @@ def compose(pose, nominal_step):
     )
 
 
+def pose_bytes(pose):
+    return pack("!3d", *pose)
+
+
+def exact_pose(restored, recorded, detail):
+    require(pose_bytes(restored) == pose_bytes(recorded), detail)
+
+
 def planned_fragments(nominal, fragment):
     yaw = fragment["action"]["yaw_ccw_deg"]
     if nominal[2] == 0:
@@ -58,7 +67,7 @@ def planned_fragments(nominal, fragment):
     return pieces
 
 
-def audit_attempt(workspace, spec, menu):
+def audit_attempt(workspace, spec, menu, *, compose_step=compose, compare_pose=exact_pose):
     relative = spec["attempt"]
     run = workspace / relative
     trace_bytes = (run / "actor-trace.json").read_bytes()
@@ -90,7 +99,7 @@ def audit_attempt(workspace, spec, menu):
         f"Reset identity differs: {relative}",
     )
     prior = tuple(plan["prior_pose"])
-    require(prior == tuple(beliefs[0]["prior"]), f"Reset belief differs: {relative}")
+    compare_pose(prior, beliefs[0]["prior"], f"Reset belief differs: {relative}")
     positions = {row["packet_id"]: k for k, row in enumerate(obs)}
     require(len(positions) == len(obs), f"Duplicate packet in {relative}")
     refused_commands = 0
@@ -121,9 +130,10 @@ def audit_attempt(workspace, spec, menu):
                 receipt["action"] == pieces[0]["action"], f"Fragment command changed: {relative}"
             )
             if receipt["accepted"]:
-                prior = compose(prior, nominal_step)
-        require(
-            prior == tuple(belief["prior"]),
+                prior = compose_step(prior, nominal_step)
+        compare_pose(
+            prior,
+            belief["prior"],
             f"Command-only prior differs at {relative}/{action['packet']}",
         )
         next_packet = end
@@ -137,10 +147,7 @@ def audit_attempt(workspace, spec, menu):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--detached-workspace", required=True, type=Path)
-    args = parser.parse_args()
+def verified_sources():
     pins = load(HERE / "closed-loop-source-pins.json")
     score_source = checked_file(
         HERE / "paper3-v18-score-source.zip", pins["public_score_kit_sha256"]
@@ -158,6 +165,14 @@ def main():
         digest(raw.replace(b"\r\n", b"\n")) == pins["files"]["menu"], "Command menu pin differs"
     )
     menu = {row["action"]: row["body_forward_left_yaw"] for row in json.loads(raw)}
+    return runs, menu
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--detached-workspace", required=True, type=Path)
+    args = parser.parse_args()
+    runs, menu = verified_sources()
     receipts = [audit_attempt(args.detached_workspace, spec, menu) for spec in runs]
     print(
         json.dumps(
