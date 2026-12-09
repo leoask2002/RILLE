@@ -1,0 +1,29 @@
+{
+  "relocated_campaign_attempts": 13,
+  "regenerated_sensor_packets_byte_exact": 3566,
+  "canonical_paired_queries_exact": 494,
+  "route_figure_inputs_byte_exact": 13,
+  "learned_position_updates": 0,
+  "native_contact_steps": 0,
+  "demo_traverse_m": 200.01315151264137,
+  "demo_goal_error_m": 1.3630183328873873,
+  "cohort_batched_worlds": 2,
+  "guarded_wall_s": {
+    "demo-owner": 45.3835570999654,
+    "cohort-owner": 411.031316800043,
+    "public-demo-owner": 45.80026990000624
+  },
+  "public_preparer_and_public_guard": {
+    "fully_rerendered_demonstration": 1,
+    "exact_rendered_demo_packets": 211,
+    "exact_compact_rig_values_match_archive": true
+  },
+  "public_detached_evaluator": {
+    "verified_demonstration": 1,
+    "verified_fresh_cohort_attempts": 12,
+    "demo_receipt_sha256": "598dd20f452428b81e5f9255e86f155287dc26c02697e985b87aae9c10d8a2c9",
+    "cohort_receipt_sha256": "6462d9b7e8400006a1ad27f04206d30ce15a44e9d3e5e0f90306a2bcf0b31605"
+  },
+  "scope": "Freshly restored same-workstation Windows CUDA kinematic runs. The full-cohort run used the original rig receipt; the published workflow uses its identical calibration values in the compact rig record. Timing fields vary, with charged-duration deltas fully accounted for by inference charges.",
+  "wrong_source_archive_refused_before_stage": true
+}
