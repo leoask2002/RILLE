@@ -1,0 +1,89 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "plates": {
+    "figure-02-submitted": {
+      "pdf_page": 4,
+      "xobject": "/Im2",
+      "page_image_matrix_pt": [
+        "407.1600",
+        "0.0000",
+        "0.0000",
+        "209.6874",
+        "102.4210",
+        "366.9890"
+      ],
+      "width": 1800,
+      "height": 927,
+      "idat_sha256": "011ab303cc1f95b2c4aaf231d05f820cbba9a9c0cf72181bb59782bee6f90e2b",
+      "idat_bytes": 248992,
+      "rgb_sha256": "d1784d5747c59b1367ef50fd78f511986925ee72217011a40213600a86b0519a",
+      "recovered_png_sha256": "7a8e4752fb5e885e74a21a9003398ae65847012861c640cde886abb9cb92c8e0"
+    },
+    "figure-04-submitted": {
+      "pdf_page": 8,
+      "xobject": "/Im4",
+      "page_image_matrix_pt": [
+        "444.58689",
+        "0.00000",
+        "0.00000",
+        "192.98400",
+        "83.70100",
+        "527.02000"
+      ],
+      "width": 1843,
+      "height": 800,
+      "idat_sha256": "f1e61c27a8a8306a3107b38fef4aec6ff17af00886b9df89d9316c0ebe1aefbd",
+      "idat_bytes": 571131,
+      "rgb_sha256": "fe12d51e28cfb8b05d09d8e5cdef6aae9b59b530b410a54c30f08d7492d266e2",
+      "recovered_png_sha256": "fcc40578e73345faa1b1525304c27fd76d44ac86f322c91becdbd03c9c3deceb"
+    },
+    "figure-05-submitted": {
+      "pdf_page": 9,
+      "xobject": "/Im5",
+      "page_image_matrix_pt": [
+        "439.91938",
+        "0.00000",
+        "0.00000",
+        "185.81600",
+        "86.03900",
+        "534.18500"
+      ],
+      "width": 1894,
+      "height": 800,
+      "idat_sha256": "f5f0d8cb544bc35416ae0f092ad66ac3b7e73b49755b7eec910324924aa39629",
+      "idat_bytes": 765590,
+      "rgb_sha256": "b504a3e09bbdfcc6da577b2dd79585822f15d25f9778fdd980bfd33c6bad6a3d",
+      "recovered_png_sha256": "2064336a56ed85df49a6b772618e1f0b01fd0c3e5c12048e1c5631b622970dd8"
+    },
+    "figure-06-submitted": {
+      "pdf_page": 9,
+      "xobject": "/Im6",
+      "page_image_matrix_pt": [
+        "421.19616",
+        "0.00000",
+        "0.00000",
+        "159.54400",
+        "95.40100",
+        "318.11800"
+      ],
+      "width": 1848,
+      "height": 700,
+      "idat_sha256": "7a9d0f8e137a40a1aa2416e1cf40e0f6be829eac87264eabd7cc6c56197ca7df",
+      "idat_bytes": 116552,
+      "rgb_sha256": "4ce2a045012a506fe458b65e496e8450747821be9936cabaa31fe4c42f8c84c4",
+      "recovered_png_sha256": "8a175593906646bc0203418abc2e65e1e69e08d2fa81c2fa48ac854338a0ee39"
+    }
+  },
+  "roundtrip_checked": true,
+  "proof_toolchain": {
+    "python": "3.12.14",
+    "pypdf": "6.4.0",
+    "pillow": "13.0.0",
+    "pdftex": "1.40.29 (TeX Live 2026)"
+  },
+  "proof_pdf_sha256": "c44bffe1460103cb047542e35bffb72c3d1221be4152c9f28335ab76b47e5087",
+  "refusals": {
+    "different_manuscript_exit_code": 1,
+    "wrong_proof_exit_code": 1
+  }
+}
