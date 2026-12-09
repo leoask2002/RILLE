@@ -1,0 +1,41 @@
+{
+  "scope": "Detached replay of archived decisions; no actor rerun or new inference",
+  "inputs": {
+    "regional/attempts.csv": "b7dba44da50311aaa738e92cdf24fda85c96c480cf8ad9938d7c335600acc094",
+    "regional/blind.json": "639913c2d0e3f7dbbced139d666a89012b2ac75035eed6402b76c3210e877055",
+    "regional/camera.json": "317a4a948973787c817dfcedd939f1f141d6ff58cffd11c19fc1f39b93d0972d",
+    "regional/expanded.json": "da3e67bd5acfb314e364e9df050a63d7944038392c7d9c3e59215cce217e80dd",
+    "regional/frozen_four.json": "ce4ff0b27e9a372a04e8ba87aa870ed08082ec43a1deca564bd75028ca0ac4b9",
+    "regional/geometry.json": "b5b6f4b032b952b8a7698d0395bea09b2ff57f5bb57f037751dca593a6c27843",
+    "regional/lidar.json": "789d7dc7e2bba080531b17a41fc9ac093ac0a896e24d38f7ad8977c91510060a",
+    "regional/permuted_frozen.json": "1b84a8945875c81c2d682e99026845e364217048817035ec5574a7a12b0bcc68",
+    "scan/attempts.csv": "ed6739cef14c56465f9c21c901f162b0c042e45589e075f29f78802193d29382",
+    "scan/geometry.json": "5de0b930452c63fa274dc5b898653ee201fc0580224182ad34034e651d7e0e03",
+    "scan/pairs/outcomes.targets.private.npz": "05dce517b88bab5e319860a1c951dd115856f10d6b0cd48e1d8321153ca75cd7",
+    "scan/pairs/post-scan.private.npz": "2e2e9038f94aa4a6c248ae9cd064468542f625ad2c3109d683392b78e2f629bc",
+    "scan/pairs/pre.actor.npz": "9801831b7d232c5946473ea89dda9b0c65ad2c0e64915cff4e693992c70b5715",
+    "scan/pairs/raw-bindings.private.json": "6a3a0d714bbe6af1097b2b57dc56093b6ae3f4d47bfe9e1472515c2685e63f9c"
+  },
+  "source_sha256": {
+    "scan_scorer": "3b3e754750487a093c24a342c576d7e18c8e0466fe1f2a0796a6c4f6c83acd5b",
+    "regional_scorer": "5a381e48821194ee641b0666fdde433e8c807ab6a11d6dd567ec60bbffc6656a",
+    "scan_geometry_builder": "cf59ef6b1e4577a648b9bc151f76065c7130db198ae9f5989bd96244b83572e7",
+    "causal_exchange": "e599c04d6857815d57f199ed043d0e040d8a1e09c2fe5482dc3eab8e40aefe47"
+  },
+  "transport": {
+    "name": "SciTech-Paper3-v18-held-controls-evaluator-only.private.zip",
+    "sha256": "843c5351942586d16dcfce54434c67dc891c7062420fce0f00d7144163a69a7c",
+    "bytes": 33787
+  },
+  "outputs": {
+    "regional-attempts.csv": "b7dba44da50311aaa738e92cdf24fda85c96c480cf8ad9938d7c335600acc094",
+    "regional-scorecard.csv": "6f7191e1e32460e4a045e02231dd2813adb840666285a1d586c9e71a32119394",
+    "scan-attempts.csv": "ed6739cef14c56465f9c21c901f162b0c042e45589e075f29f78802193d29382",
+    "scan-scorecard.csv": "f57b0345f331aea8a181b0e5ff3a9400fd395dda57a68e1af789a8add2d39004",
+    "scan-paired-controls.json": "c66ab9a0bd44b79c622c10a81d0cf91322149c406f7892a2b2e7ccd3f38fe3c9"
+  },
+  "original_run_receipts_sha256": {
+    "regional": "9e033c3ce542bf76d1e556e8c53cf6b26899e7b819aae1c498cbb12ac382c17f",
+    "scan": "3417b62e33c4f3fa7c334a64390ce6cd7aa756101915969a024cb1ce69a734ed"
+  }
+}
