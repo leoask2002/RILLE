@@ -2,17 +2,32 @@
 
 ## Submitted PDF
 
-Use the PDF provided through the conference. The [payload manifest](figure-payload-validation.json) pins its SHA-256 and the decoded RGB arrays for Figures 4–6 and 10. The verifier uses CPython 3.11.9, pypdf 5.6.1 and Pillow 11.3.0. Run it in a dedicated virtual environment with those versions. An optional extraction writes only decoded images from your local PDF.
+Use the PDF provided through the conference. The [payload manifest](figure-payload-validation.json) pins its SHA-256 and all eleven figures. The verifier checks the decoded RGB arrays for Figures 2, 4–6 and the five component exposures of Figure 10. It also checks the seven vector drawing streams and their resolved PDF resources, including embedded fonts and image objects. The commands use CPython 3.12, pypdf 6.10.0 and Pillow 12.3.0. An optional extraction writes decoded images from the local PDF.
 
 ```powershell
-py -3.11 -m venv .paper3-figpdf
+py -3.12 -m venv .paper3-figpdf
 $figpdf = (Resolve-Path '.paper3-figpdf/Scripts/python.exe').Path
-& $figpdf -I -m pip --isolated install --only-binary=:all: pypdf==5.6.1 Pillow==11.3.0
+& $figpdf -I -m pip --isolated install --only-binary=:all: pypdf==6.10.0 Pillow==12.3.0 reportlab==4.4.9 numpy==2.3.5
 & $figpdf -I -B benchmarks/scitech-paper3/verify_submitted_figures.py `
   --pdf 'D:\review\submitted-v18.pdf' --extract 'D:\review\embedded-figure-payloads'
 ```
 
 The audited Figure 10 plate contains five exact images. Its exterior view is an archived native RTX demonstration. The two stereo pairs are separately timed scored kinematic captures. The sealed left-fork packet is `349b6acc6803195ffbd125bf`, acquired at 79,919,915,950 ns and delivered at 80,219,915,950 ns. The sealed 200 m diagonal packet is `6d5dace75ac376c64a5967fc`, acquired at 16,273,585,616 ns and delivered at 16,573,585,616 ns. The [supporting replay receipt](supporting-replay-validation.json) describes the paired observation population. The controlled media handoff retains the separate RTX source.
+
+## Rebuild the vector figures
+
+The [vector source kit](paper3-v18-vector-figure-source.zip) regenerates Figures 1, 3, 7–9 and 11 from the public benchmark scalars. Use the Times New Roman regular and bold files from the verified Windows installation. The builder checks both font hashes. The [encoded resources and source PDF hashes](figure-payload-validation.json) are tested against the frozen submission.
+
+```powershell
+$package = (Resolve-Path 'benchmarks/scitech-paper3').Path
+$vector = 'D:\review\vector-figure-sources'
+Expand-Archive -LiteralPath "$package/paper3-v18-vector-figure-source.zip" -DestinationPath $vector
+& $figpdf -I -B "$vector/rebuild_vector_figures.py" --benchmark-data $package
+& $figpdf -I -B "$package/verify_submitted_figures.py" `
+  --pdf 'D:\review\submitted-v18.pdf' --rebuilt-vectors "$vector/figures"
+```
+
+The controlled Figure 10 intake contains the original exterior still, the two original stereo packet arrays with their timing records, and the matched display scores. Its SHA-256 is `540dad4ecb96efd0d561f7e46af114ed35bc2356beb6b7e09c19131876f01598`. Obtain it from the custodian and extract it in the controlled evaluation workspace. With a fresh vector source extraction, add `--controlled-plate-intake D:\review\controlled-plate-inputs` to the builder and `--rebuilt-plate "$vector/figures/cnnb-rille-plate.pdf"` to the verifier. The seven regenerated source PDFs matched the archived PDFs byte-for-byte, and their drawing streams and resolved resources match the figures embedded in the submission.
 
 ## Original source exports
 
@@ -44,4 +59,4 @@ $env:OPENBLAS_NUM_THREADS = '1'
   --legacy-stereo 'D:\review\stereo-figure\notion-stereo-support.png'
 ```
 
-The three regenerated PNGs match the archived source exports byte for byte. Figures 4–6 use those scientific inputs in a later submission layout. The PDF extractor returns the later layout as submitted, and the stereo check verifies all 4,225 cell centers across the two layouts, including 664 occupied cells and 5 rover-marker cells. The exact TeX or image-composition recipe for the later formatting was unavailable to this audit.
+The three regenerated PNGs match the archived source exports byte for byte. Figures 4–6 use those scientific inputs in a later submission layout. The PDF extractor returns the later layout as submitted, and the stereo check verifies all 4,225 cell centers across the two layouts, including 664 occupied cells and 5 rover-marker cells. For Figures 2 and 4–6, the exact final raster pixels are recoverable from the submitted PDF. The later composition sources remain unavailable. The three original area and stereo source exports above cover Figures 4–6.
