@@ -1,6 +1,6 @@
 # Reproduce the SciTech long-horizon lunar navigation results
 
-This companion is keyed to *Autonomous Long-horizon Lunar Navigation Through Latent Space Reinforcement Learning Exploration*, submitted PDF SHA-256 0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57. Appendix F and Table 10 describe the reproduction paths.
+This companion is keyed to *Autonomous Long-horizon Lunar Navigation Through Latent Space Reinforcement Learning Exploration*, submitted PDF SHA-256 0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57. Appendix F and Table 10 describe the reproduction paths. The [table and figure evidence index](EVIDENCE.md) links to each check and identifies its scope.
 
 ## Quick check
 
@@ -32,10 +32,12 @@ Start from [RILLE v0.1.0rc1](https://github.com/leoask2002/RILLE/releases/tag/v0
 
 ## Reproduce the exact Atlas-039 navigation runs
 
-The [Paper 3 project evidence page](https://app.notion.com/p/43026b72ec87808c8d20e0a7e5a79b63#43026b72ec87813986ead614982b0bfd) and the [LODESTAR reproduction runbooks](https://github.com/leoask2002/LODESTAR/blob/d884a86d73eb4021a9480fa6e9ef45d507379d64/docs/reproduction/README.md) are the controlled-access entry points. Reviewers who cannot open these links can request reviewer access through the corresponding author listed in the PDF.
+The [Paper 3 project evidence page](https://app.notion.com/p/43026b72ec87808c8d20e0a7e5a79b63#43026b72ec87813986ead614982b0bfd) and the [LODESTAR reproduction runbooks](https://github.com/leoask2002/LODESTAR/blob/d884a86d73eb4021a9480fa6e9ef45d507379d64/docs/reproduction/README.md) are the controlled-access entry points. The [Paper 3 handoff](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63) holds the processed map and observation inputs. The [pinned private receiver](https://github.com/leoask2002/LODESTAR/tree/cd2ad1fa47a6f082c010f13564bfce28d4796044/docs/reproduction/scitech-paper3-v18) holds the tested Windows launcher. Use the approved contact channel for this submission to request reviewer access.
 
 The [Atlas-039 install guide](../../docs/atlas039-reproduction.md) specifies the frozen scene, tile installer, SHA-256 validation and runtime. Exact replay also needs the route, calibrated stereo and LiDAR packs, registered orbital intensity and elevation, frozen A48 and three CNN-B rankers, baseline implementation, matched inputs and the approved detached scorer. Install the map and verify its manifest before running the renderer. Restore the pinned replay environments and the original control schedule using the 200 m reproduction guide in the Paper 3 evidence page. Run the actor against observations only, seal its predictions and commands, then run the independent scorer with separately mounted renderer reference. The frozen single-drive, eight-offset, and four-centered rosters have distinct outputs and should retain separate denominators.
 
 The release currently verifies the scalar claims above from published derivatives. The full Atlas-039 asset release, model and sensor restore, and bit-for-bit end-to-end replay require the controlled artifacts. An archive digest identifies the recorded bytes. GPU reproducibility requires a run on the target runtime.
 
 For the controlled scoring restore, the owners verified a fresh archive extraction against 13 original attempts and 3,566 sealed packets. Every score field matched except the scorer process ID, and all 13 figure-input files matched byte-for-byte. All 4,089 full Atlas-039 files were checked against the original freeze manifest. A subsequent guarded rerun regenerated and independently scored all 13 submitted 200 m drives on the same RTX 5090 Laptop GPU. The frozen plans, 3,566 sensor packets, calibration, acquisition and delivery clocks, and 494 paired proposal coordinates matched the archive exactly. The scored motion outcomes also matched. The measured frontend processing charge varied between executions, which accounts for every difference in total charged duration. The [fresh-render receipt](fresh-render-validation.json) records the matching units and the startup attempts.
+
+The [supporting replay receipt](supporting-replay-validation.json) records exact regenerated rankings on 26 four-route queries and exact scientific outputs and detached scores for the 20 paid-sense assignments.
