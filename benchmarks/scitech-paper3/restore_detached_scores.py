@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 
 SCORE_KIT_SHA256 = {
+    "373c0ba66c0b305b3ea9ba13e8502834019997ef503f585f21a3c7690e256d71",
     "1fbdec6c1790804491aa5b80b50fcdac16bb83b1c2b7f9e13b1b94a4deb5b3c1",
     "9f1cdbc71501526f845f17d7bbecf928c6b7ccaa154095017be85b25cf1d62a1",
 }
