@@ -1,0 +1,68 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "native_custody_sha256": "c93aaa0d95d4fd8141e64248e3249a46de63d7d3e753b44a267427c489a41f31",
+  "plate_intake_sha256": "540dad4ecb96efd0d561f7e46af114ed35bc2356beb6b7e09c19131876f01598",
+  "supporting_intake_sha256": "9780c85d6a16a50f3d03a5761cb39cc666c4881a3d88de6691cacd798937c960",
+  "exterior": {
+    "capture": "lunar-presentation-render",
+    "physics": "independent MuJoCo Warp rover worlds",
+    "mujoco_version": "4.0.1",
+    "warp_version": "1.15.0",
+    "render": "Isaac Sim 5.1.0.0 RTX pose replay",
+    "renderer": "Isaac RTX Real-Time Lighting / FXAA",
+    "source_resolution_px": [
+      1920,
+      1080
+    ],
+    "source_frame": 14,
+    "source_image_sha256": "57ad958131723523917de8663577dc9397de3ce456c866a87ddd9440eb4e1ac3",
+    "solver_tick": 240,
+    "delivery_ns": 1200000000,
+    "imu_acquisition_ns": 1195000000,
+    "presentation_frames": [
+      27,
+      28
+    ],
+    "physics_hz": 200,
+    "telemetry_hz": 10,
+    "trajectory_sha256": "be734ec23143ae9a432b1bf2ce941abd8235ce4421e0ca0082dee70cc860cbd4",
+    "crop_ltrb_px": [
+      244,
+      80,
+      1920,
+      974
+    ],
+    "rgb_sha256": "ad6f33a15072c8d789c17929657d3f4381e6bc92419be504f1863ed79489ff3d"
+  },
+  "stereo": {
+    "left-fork": {
+      "packet": "349b6acc6803195ffbd125bf",
+      "route": "fork-left",
+      "media_sha256": "410201e6efee35beebf7887914e6b822ef1470af90b7e1abe4ddacedd45512bf",
+      "acquisition_ns": 79919915950,
+      "delivery_ns": 80219915950,
+      "calibration_sha256": "70a6abde0c1188c36285c7d71c00e37ce51a3093fa353549a082a91f4a92642f",
+      "render_model": "rille_atlas039_20cm_ideal_heightfield_finite_disk",
+      "motion_model": "uncalibrated_kinematic",
+      "eye_rgb_sha256": {
+        "left": "e470aede162a51a1a27c2d1f4a5a9fff5fab6bc2445829ee46c177eb448f933b",
+        "right": "7263c8c48393c7ea9433e2afc0dab70219b2092f3fae9ac13fbd16d1c33459e9"
+      }
+    },
+    "diagonal": {
+      "packet": "6d5dace75ac376c64a5967fc",
+      "route": "diagonal-200",
+      "media_sha256": "6a379f3b2181cf78080bfb9638dcb56c38f06df040e3e398a728fd8cffd108c0",
+      "acquisition_ns": 16273585616,
+      "delivery_ns": 16573585616,
+      "calibration_sha256": "70a6abde0c1188c36285c7d71c00e37ce51a3093fa353549a082a91f4a92642f",
+      "render_model": "rille_atlas039_20cm_ideal_heightfield_finite_disk",
+      "motion_model": "uncalibrated_kinematic",
+      "eye_rgb_sha256": {
+        "left": "728c56b66f6b129626ea2864dd3069debc8103080b1e27306c7006c7cb0bafdf",
+        "right": "848f686aa8235ee57b8afee3414ab0bd86c487471df94a99193ecb4130ab6f64"
+      }
+    }
+  },
+  "exact_submitted_image_payloads": 5
+}

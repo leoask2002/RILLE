@@ -12,7 +12,21 @@ $figpdf = (Resolve-Path '.paper3-figpdf/Scripts/python.exe').Path
   --pdf 'D:\review\submitted-v18.pdf' --extract 'D:\review\embedded-figure-payloads'
 ```
 
-The audited Figure 10 plate contains five exact images. Its exterior view is an archived native RTX demonstration. The two stereo pairs are separately timed scored kinematic captures. The sealed left-fork packet is `349b6acc6803195ffbd125bf`, acquired at 79,919,915,950 ns and delivered at 80,219,915,950 ns. The sealed 200 m diagonal packet is `6d5dace75ac376c64a5967fc`, acquired at 16,273,585,616 ns and delivered at 16,573,585,616 ns. The [supporting replay receipt](supporting-replay-validation.json) describes the paired observation population. The controlled media handoff retains the separate RTX source.
+The audited Figure 10 plate contains five exact images. The exterior panel is an unaltered crop of Isaac Sim RTX replay frame 14 from two independent MuJoCo Warp rover worlds, at solver tick 240 and 1.200 s delivery. The two stereo pairs are separately timed scored kinematic captures. The sealed left-fork packet is `349b6acc6803195ffbd125bf`, acquired at 79,919,915,950 ns and delivered at 80,219,915,950 ns. The sealed 200 m diagonal packet is `6d5dace75ac376c64a5967fc`, acquired at 16,273,585,616 ns and delivered at 16,573,585,616 ns. The [supporting replay receipt](supporting-replay-validation.json) describes the paired observation population.
+
+## Trace Figure 10 back to the separate captures
+
+Use the figure verification environment above. Run this check in the evaluator workspace with the three digest-pinned ZIPs. The project custodian supplies the original Figure 10 plate intake, the four-route observation ZIP and the eight-file supplement `SciTech-Paper3-V18-Figure10-native-source-custody.private.zip`.
+
+```powershell
+& $figpdf -I -B benchmarks/scitech-paper3/audit_figure10_capture.py `
+  --pdf 'D:\review\submitted-v18.pdf' `
+  --native-custody 'D:\review\evaluator\SciTech-Paper3-V18-Figure10-native-source-custody.private.zip' `
+  --plate-intake 'D:\review\evaluator\SciTech-Paper3-v18-figure10-inputs.private.zip' `
+  --supporting-intake 'D:\review\evaluator\SciTech-Paper3-v18-four-route-observations.private.zip'
+```
+
+The audit matches the exterior frame to its solver, IMU and video clocks, then reproduces the exact 1,676×894 RGB crop. It checks the four stereo eyes against the same sealed media and calibration used by the detached scores. Packet metadata is identical after excluding recorded processing wall time. The [capture receipt](figure10-capture-validation.json) lists the three archive hashes and all five submitted image hashes.
 
 ## Preserve the compressed payload of each final raster plate
 
