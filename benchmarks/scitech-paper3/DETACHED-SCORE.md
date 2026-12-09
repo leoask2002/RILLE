@@ -1,0 +1,36 @@
+# Verify the archived drive scores
+
+Run this check in a workspace reserved for the authorized evaluator. The actor runs from its observation workspace and never receives the evaluator archive. Keep the restored data and individual score outputs in the evaluator workspace.
+
+Obtain these three original files from the project custodian using the approved access route for this submission. The [Paper 3 project handoff](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63) links to the controlled scoring source and other study artifacts.
+
+| Artifact | Contents |
+| --- | --- |
+| `SciTech-Paper3-v18-detached-score-runner.zip` or `score-kit.zip` | Frozen scorer, helper, and expected digests |
+| `sealed-observations-and-decisions.private.zip` | Sealed observation packets and controller decisions for 13 runs |
+| `evaluator-only.private.zip` | Evaluator route reference and independent transition journals |
+
+From the public RILLE checkout, create an isolated environment with Windows x86-64 CPython 3.12 and the pinned NumPy wheel. The verified run used CPython 3.12.14.
+
+```powershell
+py -3.12 -m venv .paper3-score-venv
+$scorer = (Resolve-Path .paper3-score-venv/Scripts/python.exe).Path
+& $scorer -I -m pip --isolated install --require-hashes --only-binary=:all: `
+    --index-url https://pypi.org/simple `
+    --requirement benchmarks/scitech-paper3/windows-cp312-detached-score-requirements.txt
+& $scorer -I -m pip --isolated check
+```
+
+Use appropriate paths to the three archives and a new output directory under an existing evaluator-only parent:
+
+```powershell
+& $scorer -I -B benchmarks/scitech-paper3/restore_detached_scores.py `
+    --score-kit 'D:\review\source\SciTech-Paper3-v18-detached-score-runner.zip' `
+    --sealed-observations 'D:\review\observations\sealed-observations-and-decisions.private.zip' `
+    --evaluator 'D:\review\evaluator\evaluator-only.private.zip' `
+    --output 'D:\review\evaluator\v18-score-restore'
+```
+
+The launcher checks each archive SHA-256 before extraction, then runs the original scorers. A successful `verification.json` records 13 attempts, 3,566 archived packets and 13 byte-identical route-figure input files. The canonical score comparison excludes only the scorer process ID.
+
+Use the [Windows proposal receiver](WINDOWS-RECEIVER.md) to recompute positions from archived observations. Use the [fresh CUDA receipt](fresh-render-validation.json) for the independent check that starts from the native inputs and regenerates the observations.

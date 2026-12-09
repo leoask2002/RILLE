@@ -1,0 +1,20 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "archive_sha256": {
+    "score_kit": "1fbdec6c1790804491aa5b80b50fcdac16bb83b1c2b7f9e13b1b94a4deb5b3c1",
+    "sealed_observations_and_decisions": "272b8ca0d4db21332310a2fab78bc662a2e8df0859d34ccef07d1051c134001d",
+    "evaluator_only": "4cfd34ec66470a5ec640f6f8a1cb53e9fe5dabcbfedede4cd384dca33181f85c"
+  },
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "verified_attempts": 13,
+  "archived_packets": 3566,
+  "score_values_match_except": [
+    "scorer_pid"
+  ],
+  "figure_input_files_byte_exact": 13,
+  "refused_before_restore": [
+    "wrong evaluator archive",
+    "existing output directory"
+  ]
+}
