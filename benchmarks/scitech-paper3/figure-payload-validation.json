@@ -1,19 +1,67 @@
 {
   "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
   "embedded_pixels": {
+    "4": [
+      {
+        "role": "figure-02-submitted",
+        "width": 1800,
+        "height": 927,
+        "rgb_sha256": "d1784d5747c59b1367ef50fd78f511986925ee72217011a40213600a86b0519a"
+      }
+    ],
     "8": [
-      {"role": "figure-04-submitted", "width": 1843, "height": 800, "rgb_sha256": "fe12d51e28cfb8b05d09d8e5cdef6aae9b59b530b410a54c30f08d7492d266e2"}
+      {
+        "role": "figure-04-submitted",
+        "width": 1843,
+        "height": 800,
+        "rgb_sha256": "fe12d51e28cfb8b05d09d8e5cdef6aae9b59b530b410a54c30f08d7492d266e2"
+      }
     ],
     "9": [
-      {"role": "figure-05-submitted", "width": 1894, "height": 800, "rgb_sha256": "b504a3e09bbdfcc6da577b2dd79585822f15d25f9778fdd980bfd33c6bad6a3d"},
-      {"role": "figure-06-submitted", "width": 1848, "height": 700, "rgb_sha256": "4ce2a045012a506fe458b65e496e8450747821be9936cabaa31fe4c42f8c84c4"}
+      {
+        "role": "figure-05-submitted",
+        "width": 1894,
+        "height": 800,
+        "rgb_sha256": "b504a3e09bbdfcc6da577b2dd79585822f15d25f9778fdd980bfd33c6bad6a3d"
+      },
+      {
+        "role": "figure-06-submitted",
+        "width": 1848,
+        "height": 700,
+        "rgb_sha256": "4ce2a045012a506fe458b65e496e8450747821be9936cabaa31fe4c42f8c84c4"
+      }
     ],
     "13": [
-      {"role": "figure-10-diagonal-left", "width": 320, "height": 180, "rgb_sha256": "728c56b66f6b129626ea2864dd3069debc8103080b1e27306c7006c7cb0bafdf"},
-      {"role": "figure-10-diagonal-right", "width": 320, "height": 180, "rgb_sha256": "848f686aa8235ee57b8afee3414ab0bd86c487471df94a99193ecb4130ab6f64"},
-      {"role": "figure-10-native-rtx", "width": 1676, "height": 894, "rgb_sha256": "ad6f33a15072c8d789c17929657d3f4381e6bc92419be504f1863ed79489ff3d"},
-      {"role": "figure-10-left-fork-left", "width": 320, "height": 180, "rgb_sha256": "e470aede162a51a1a27c2d1f4a5a9fff5fab6bc2445829ee46c177eb448f933b"},
-      {"role": "figure-10-left-fork-right", "width": 320, "height": 180, "rgb_sha256": "7263c8c48393c7ea9433e2afc0dab70219b2092f3fae9ac13fbd16d1c33459e9"}
+      {
+        "role": "figure-10-diagonal-left",
+        "width": 320,
+        "height": 180,
+        "rgb_sha256": "728c56b66f6b129626ea2864dd3069debc8103080b1e27306c7006c7cb0bafdf"
+      },
+      {
+        "role": "figure-10-diagonal-right",
+        "width": 320,
+        "height": 180,
+        "rgb_sha256": "848f686aa8235ee57b8afee3414ab0bd86c487471df94a99193ecb4130ab6f64"
+      },
+      {
+        "role": "figure-10-native-rtx",
+        "width": 1676,
+        "height": 894,
+        "rgb_sha256": "ad6f33a15072c8d789c17929657d3f4381e6bc92419be504f1863ed79489ff3d"
+      },
+      {
+        "role": "figure-10-left-fork-left",
+        "width": 320,
+        "height": 180,
+        "rgb_sha256": "e470aede162a51a1a27c2d1f4a5a9fff5fab6bc2445829ee46c177eb448f933b"
+      },
+      {
+        "role": "figure-10-left-fork-right",
+        "width": 320,
+        "height": 180,
+        "rgb_sha256": "7263c8c48393c7ea9433e2afc0dab70219b2092f3fae9ac13fbd16d1c33459e9"
+      }
     ]
   },
   "archived_source_exports": {
@@ -24,7 +72,10 @@
   "source_exports_replayed_with_exact_png_hashes": 3,
   "figure_06": {
     "opening_delivered_views": 4,
-    "mosaic_shape": [65, 65],
+    "mosaic_shape": [
+      65,
+      65
+    ],
     "cell_size_m": 1.0,
     "occupied_cells": 664,
     "display_marker_cells": 5,
@@ -34,5 +85,140 @@
     "separate_native_rtx_pixels_exact": true,
     "stereo_eyes_exact": 4,
     "scored_stereo_acquisition_and_delivery_verified": true
+  },
+  "vector_forms": [
+    {
+      "figure": 1,
+      "page": 2,
+      "form": "/Im1",
+      "source_pdf": "cnnb-checkpoint-pipeline.pdf",
+      "source_pdf_sha256": "5452433a3fbd4097b305eb159c53fb8e56091dfb971d4c8625e37f32210b6786",
+      "signature": {
+        "bounds_pt": [
+          0,
+          0,
+          580,
+          195
+        ],
+        "content_sha256": "784baca7b796b7312b55920ae00c54f9c9eb77b4b9f2ffa5ceb692370ebce563",
+        "resource_sha256": "197d92256e772c73758b51703d77cc180ac70be0e3f2462ae4308896830b9e21"
+      }
+    },
+    {
+      "figure": 3,
+      "page": 5,
+      "form": "/Im3",
+      "source_pdf": "repeatability-publication.pdf",
+      "source_pdf_sha256": "c57282868da2dd9348580fe3118f1c0f713c212a1e9d52dcb6a08f615de83621",
+      "signature": {
+        "bounds_pt": [
+          0,
+          0,
+          578,
+          266
+        ],
+        "content_sha256": "6bc440e93b3acd9ac88b7356fc8d2b53159581f1a10bc4cf8293e364572bac69",
+        "resource_sha256": "197d92256e772c73758b51703d77cc180ac70be0e3f2462ae4308896830b9e21"
+      }
+    },
+    {
+      "figure": 7,
+      "page": 10,
+      "form": "/Im7",
+      "source_pdf": "offset-weighted-cdf.pdf",
+      "source_pdf_sha256": "f8da1fdb78da1d6aac11ba1612e80b2e0b8ca62bf1059a503451cfdc9b33da12",
+      "signature": {
+        "bounds_pt": [
+          0,
+          0,
+          590,
+          261
+        ],
+        "content_sha256": "c7977ecf5811eb54036b29588c9b8438fae416b62ecd2830633bf81187aeb3ed",
+        "resource_sha256": "6b157a86a5b673852c18388acee41b2028eb649487dea1597e7646b2319c72af"
+      }
+    },
+    {
+      "figure": 8,
+      "page": 12,
+      "form": "/Im8",
+      "source_pdf": "cnnb-proposal-accuracy.pdf",
+      "source_pdf_sha256": "c73f82437dfb34da7e6d946048ac0b16775bebf02e345798bac61370a2c180d3",
+      "signature": {
+        "bounds_pt": [
+          0,
+          0,
+          585,
+          218
+        ],
+        "content_sha256": "8b219b1bf2d1439a2e3a8e9eaa071c60dd09b9501a3fb16d6d3c4a1f75164e19",
+        "resource_sha256": "419e597c475d3ef761459d1e33be96f3ab9b01776c3dbca537ff9a27aecf4b2e"
+      }
+    },
+    {
+      "figure": 9,
+      "page": 12,
+      "form": "/Im9",
+      "source_pdf": "cnnb-paid-stops-and-scan.pdf",
+      "source_pdf_sha256": "4c575793e941402945dfe2f9f29b78acec2e800c8e0f368e6680ad7623daf454",
+      "signature": {
+        "bounds_pt": [
+          0,
+          0,
+          600,
+          229
+        ],
+        "content_sha256": "26deb14cabd91c12a362c3435c64222f6ac4954c57f890de318600e1ba53a944",
+        "resource_sha256": "b573c42d301726a8957e7d8d37b601b76b78172a76bbb1df53f6a20c1548c977"
+      }
+    },
+    {
+      "figure": 10,
+      "page": 13,
+      "form": "/Im10",
+      "source_pdf": "cnnb-rille-plate.pdf",
+      "source_pdf_sha256": "311ab8e954db5e4ed388b8e82cdb476e394d8db91d81108eb4bfdd9e071fd655",
+      "signature": {
+        "bounds_pt": [
+          0,
+          0,
+          585,
+          505
+        ],
+        "content_sha256": "e1c4c223e2db8ae2f876df519809fe2c44e06eea439c0b8f036958724a46b73a",
+        "resource_sha256": "746f6c2cd66c31586baf5c3a2456c978760dbf114ab38488debb96e4ce7594b6"
+      }
+    },
+    {
+      "figure": 11,
+      "page": 14,
+      "form": "/Im11",
+      "source_pdf": "centered-paired-outcomes.pdf",
+      "source_pdf_sha256": "9a99bfeaba2ee69fd2b3f20965f12a8c0165086eee7b791e8cbe7f563c8b5d86",
+      "signature": {
+        "bounds_pt": [
+          0,
+          0,
+          552,
+          189
+        ],
+        "content_sha256": "1f1fb8198b0a37ad16261df57a1fb4f5f6c3796d487cdb6c6441e83a760e8efb",
+        "resource_sha256": "197d92256e772c73758b51703d77cc180ac70be0e3f2462ae4308896830b9e21"
+      }
+    }
+  ],
+  "vector_source_rebuild": {
+    "public_data_source_pdfs_exact": 6,
+    "controlled_media_source_pdfs_exact": 1,
+    "stdlib_and_runtime": {
+      "python": "3.12.14",
+      "reportlab": "4.4.9",
+      "pypdf": "6.10.0",
+      "pillow": "12.3.0",
+      "numpy": "2.3.5"
+    },
+    "source_archive_sha256": "28a47851ae8709ee5de91cc008352851cc030c6d33223d113e319a076ce79e64",
+    "controlled_plate_archive_sha256": "540dad4ecb96efd0d561f7e46af114ed35bc2356beb6b7e09c19131876f01598",
+    "modified_manuscript_refused_before_extraction": true
   }
 }
