@@ -1,0 +1,47 @@
+# Verify the submitted imagery and regenerate the source figures
+
+## Submitted PDF
+
+Use the PDF provided through the conference. The [payload manifest](figure-payload-validation.json) pins its SHA-256 and the decoded RGB arrays for Figures 4–6 and 10. The verifier uses CPython 3.11.9, pypdf 5.6.1 and Pillow 11.3.0. Run it in a dedicated virtual environment with those versions. An optional extraction writes only decoded images from your local PDF.
+
+```powershell
+py -3.11 -m venv .paper3-figpdf
+$figpdf = (Resolve-Path '.paper3-figpdf/Scripts/python.exe').Path
+& $figpdf -I -m pip --isolated install --only-binary=:all: pypdf==5.6.1 Pillow==11.3.0
+& $figpdf -I -B benchmarks/scitech-paper3/verify_submitted_figures.py `
+  --pdf 'D:\review\submitted-v18.pdf' --extract 'D:\review\embedded-figure-payloads'
+```
+
+The audited Figure 10 plate contains five exact images. Its exterior view is an archived native RTX demonstration. The two stereo pairs are separately timed scored kinematic captures. The sealed left-fork packet is `349b6acc6803195ffbd125bf`, acquired at 79,919,915,950 ns and delivered at 80,219,915,950 ns. The sealed 200 m diagonal packet is `6d5dace75ac376c64a5967fc`, acquired at 16,273,585,616 ns and delivered at 16,573,585,616 ns. The [supporting replay receipt](supporting-replay-validation.json) describes the paired observation population. The controlled media handoff retains the separate RTX source.
+
+## Original source exports
+
+Extract the [figure source kit](paper3-v18-figure-sources.zip) to a new directory. Use the [Windows receiver runtime](WINDOWS-RECEIVER.md), Windows Segoe UI and Segoe UI Bold, the prepared [closed-loop source stage](CLOSED-LOOP.md), and the completed [detached score restore](DETACHED-SCORE.md). Run the orbital export in the evaluator workspace. Its paths and proposal overlays are derived from detached scores and the pinned orbital intensity product.
+
+```powershell
+$fig = 'D:\review\figure-sources'
+$stage = 'D:\review\v18-closed-loop-stage'
+$evaluated = 'D:\review\evaluator\v18-score-restore\rille1-200m-scale-20261208-001'
+Expand-Archive 'benchmarks/scitech-paper3/paper3-v18-figure-sources.zip' -DestinationPath $fig
+& $receiverPython -E -s -B "$fig/reproduce_v18_figure_sources.py" orbital `
+  --stage $stage --inputs $evaluated --output 'D:\review\orbital-figures'
+```
+
+For stereo, the custodian stages the four opening views, their calibration and public belief trace. The stereo worker receives those packets and two separately scored display scalars. The worker's stage excludes the terrain mesh and evaluator journals.
+
+```powershell
+$stereo = 'D:\review\figure-stereo-intake'
+& $receiverPython -I -B "$fig/prepare_stereo_figure.py" `
+  --closed-loop-stage $stage --evaluated-rover-03 "$evaluated/rover-03" --output $stereo
+$env:CUDA_VISIBLE_DEVICES = '-1'
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+& $receiverPython -E -s -B "$fig/reproduce_v18_figure_sources.py" stereo `
+  --stage "$stereo/stereo-actor-stage" --inputs "$stereo/stereo-actor-inputs" `
+  --output 'D:\review\stereo-figure'
+& $figpdf -I -B benchmarks/scitech-paper3/verify_submitted_figures.py `
+  --pdf 'D:\review\submitted-v18.pdf' `
+  --legacy-stereo 'D:\review\stereo-figure\notion-stereo-support.png'
+```
+
+The three regenerated PNGs match the archived source exports byte for byte. Figures 4–6 use those scientific inputs in a later submission layout. The PDF extractor returns the later layout as submitted, and the stereo check verifies all 4,225 cell centers across the two layouts, including 664 occupied cells and 5 rover-marker cells. The exact TeX or image-composition recipe for the later formatting was unavailable to this audit.
