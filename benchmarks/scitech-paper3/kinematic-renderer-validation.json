@@ -1,0 +1,26 @@
+{
+  "scope": "Relocated submitted RILLE kinematic stereo and LiDAR renderer, one reset and one 0.5 m command. Route inputs kept controlled.",
+  "source_archive_sha256": "6789355d788447331b1024437a460e46d511ae049090bcfcdce96a2d431e2056",
+  "source_archive_bytes": 88905,
+  "verified_original_python_sources": 17,
+  "python": "3.11.9",
+  "numpy": "1.26.0",
+  "warp": "1.8.1",
+  "gpu": "RTX 5090 Laptop",
+  "same_backend_original_vs_relocated": {
+    "cpu_exact_packets": 2,
+    "cuda_exact_packets": 2
+  },
+  "original_submitted_cuda_reset_exact_packets": 1,
+  "matched_fields": "all packet fields except measured wall_seconds, with byte-read verification of stereo/LiDAR and calibration",
+  "guarded_cuda_exits": [
+    0,
+    0,
+    0
+  ],
+  "scope_limit": "The released launcher exercises the renderer only. The 13-drive fresh navigation campaign and detached scoring are separate receipts.",
+  "official_wheels_in_clean_renderer_environment": 4,
+  "source_zip_thin_environment_cpu_exact_packets": 2,
+  "source_zip_thin_environment_cuda_exact_packets": 2,
+  "setup_failure_and_recovery": "A two-wheel trial refused the missing Pillow import. The four-wheel lock includes Pillow and OpenCV and passed the CPU and guarded CUDA checks."
+}

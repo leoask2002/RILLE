@@ -42,6 +42,8 @@ The release currently verifies the scalar claims above from published derivative
 
 For the controlled scoring restore, the owners verified a fresh archive extraction against 13 original attempts and 3,566 sealed packets. Every score field matched except the scorer process ID, and all 13 figure-input files matched byte-for-byte. All 4,089 full Atlas-039 files were checked against the original freeze manifest. A subsequent guarded rerun regenerated and independently scored all 13 submitted 200 m drives on the same RTX 5090 Laptop GPU. The frozen plans, 3,566 sensor packets, calibration, acquisition and delivery clocks, and 494 paired proposal coordinates matched the archive exactly. The scored motion outcomes also matched. The measured frontend processing charge varied between executions, which accounts for every difference in total charged duration. The [fresh-render receipt](fresh-render-validation.json) records the matching units and the startup attempts.
 
+The [standalone kinematic renderer](KINEMATIC-RENDERER.md) provides the frozen source and four-wheel Windows setup for a reset and a 0.5 m move with the controlled route and mesh. Its relocated CUDA reset matches the submission.
+
 Use the [detached score launcher](DETACHED-SCORE.md) to verify the 13 archived endpoint scorecards and figure inputs. The [isolated evaluator receipt](detached-score-validation.json) records a successful restore with all 3,566 archived packets.
 
 The [supporting replay receipt](supporting-replay-validation.json) records exact regenerated rankings on 26 four-route queries and exact scientific outputs and detached scores for the 20 paid-sense assignments.
