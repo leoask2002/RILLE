@@ -65,3 +65,5 @@ The verifier checks the original plan, packet metadata and sensor hashes, motion
 The [relocated campaign receipt](closed-loop-validation.json) records the 13 fresh matches and the separate check of the published launcher with the compact rig record.
 
 The [guarded launcher receipt](guarded-launch-validation.json) records a clean Windows demonstration that reproduced 211 packets and 20 proposal rows and passed the detached score check. A deliberately held slot was refused before preflight. The historical 12-run cohort comparison is in the separate campaign receipt.
+
+The [released cohort receipt](public-cohort-validation.json) verifies all eight offset drives and four centered controls from a signed-out source download and a fresh restore of the actor custody ZIP. The guarded render and detached score matched all 3,355 cohort packets and 474 paired proposal rows. The two guarded launcher receipts together cover the full 13-drive roster and 3,566 packets. Reviewer authorization for the original actor custody ZIP is still required.

@@ -1,0 +1,126 @@
+{
+  "schema": "rille.scitech-paper3.released-cohort-verification/1",
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "anonymous_source": {
+    "source_commit": "7f82786b845f9a9071c0ef248bf715612404b3ef",
+    "source_url": "https://codeload.github.com/leoask2002/RILLE/zip/7f82786b845f9a9071c0ef248bf715612404b3ef",
+    "archive_bytes": 12816318,
+    "archive_sha256": "b617f43fd7ee6fa1576b9c4e5ce1860ed6ce12ae8b9d406c82d16965dbe5238f",
+    "verified_benchmark_manifest_files": 96
+  },
+  "actor_input_files_verified": 18,
+  "cohort_guard": {
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "mode": "timed",
+    "initial_gpu": {
+      "background_gpu_percent": 0,
+      "used_mib": 1662.90625,
+      "free_mib": 22800.09375
+    },
+    "peak_sampled_vram_mib": 2561.1015625,
+    "peak_sampled_temperature_c": 49,
+    "peak_sampled_host_ram_pct": 72.96,
+    "minimum_disk_free_bytes": 26329120768,
+    "elapsed_s": 416.509,
+    "guard_reason": null,
+    "exit_code": 0,
+    "detached_exit_code": 0
+  },
+  "matched_offset": {
+    "drives": 8,
+    "packets": 2313,
+    "proposals": 336,
+    "safe_arrivals": 1,
+    "false_declarations": 4,
+    "applied_position_updates": 0
+  },
+  "matched_centered": {
+    "drives": 4,
+    "packets": 1042,
+    "proposals": 138,
+    "safe_arrivals": 0,
+    "false_declarations": 3,
+    "applied_position_updates": 0
+  },
+  "combined_with_published_demo": {
+    "drives": 13,
+    "sensor_packets": 3566,
+    "proposal_rows": 494
+  },
+  "windows_cohort_attempts": [
+    {
+      "attempt": "rover-01",
+      "packets": 428,
+      "proposals": 78,
+      "charged_and_inference_delta_ns": 17117663300
+    },
+    {
+      "attempt": "rover-02",
+      "packets": 205,
+      "proposals": 19,
+      "charged_and_inference_delta_ns": 4919702000
+    },
+    {
+      "attempt": "rover-03",
+      "packets": 212,
+      "proposals": 20,
+      "charged_and_inference_delta_ns": 5347147000
+    },
+    {
+      "attempt": "rover-04",
+      "packets": 204,
+      "proposals": 19,
+      "charged_and_inference_delta_ns": 5194996900
+    },
+    {
+      "attempt": "rover-05",
+      "packets": 213,
+      "proposals": 20,
+      "charged_and_inference_delta_ns": 5419895500
+    },
+    {
+      "attempt": "rover-06",
+      "packets": 205,
+      "proposals": 19,
+      "charged_and_inference_delta_ns": 5329864300
+    },
+    {
+      "attempt": "rover-07",
+      "packets": 427,
+      "proposals": 83,
+      "charged_and_inference_delta_ns": 18488881200
+    },
+    {
+      "attempt": "rover-08",
+      "packets": 419,
+      "proposals": 78,
+      "charged_and_inference_delta_ns": 16394405300
+    },
+    {
+      "attempt": "center-01",
+      "packets": 420,
+      "proposals": 78,
+      "charged_and_inference_delta_ns": 17587427300
+    },
+    {
+      "attempt": "center-02",
+      "packets": 208,
+      "proposals": 20,
+      "charged_and_inference_delta_ns": 4884404100
+    },
+    {
+      "attempt": "center-03",
+      "packets": 207,
+      "proposals": 20,
+      "charged_and_inference_delta_ns": 5236403800
+    },
+    {
+      "attempt": "center-04",
+      "packets": 207,
+      "proposals": 20,
+      "charged_and_inference_delta_ns": 4357632500
+    }
+  ],
+  "local_guard_receipt_sha256": "c3fa8a1191ba0970d52904a5f821a4b9506684fefb4c884a67293594054d9269",
+  "local_detached_receipt_sha256": "3723c885d16a8f0b0d6806962205d2f1370fcc59e67d36f8e0084008940a94f8"
+}
