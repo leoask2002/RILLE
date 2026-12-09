@@ -1,0 +1,56 @@
+{
+  "attempt": "rille1-200m-full-drive-20261208-001/launch-002",
+  "scope": "Source and geometry checks on the exact extracted plate; does not recreate its raster layout.",
+  "candidate_stereo_eyes": 422,
+  "camera_panels": [
+    {
+      "trace_index_zero_based": 0,
+      "eye": "left",
+      "stereo_acquisition_ns": 0,
+      "delivery_ns": 300000000,
+      "thumbnail_mae_8bit": 0.44640564826700896,
+      "next_best_mae_8bit": 0.6274069319640565
+    },
+    {
+      "trace_index_zero_based": 105,
+      "eye": "left",
+      "stereo_acquisition_ns": 1288564908599,
+      "delivery_ns": 1288864908599,
+      "thumbnail_mae_8bit": 0.4380616174582799,
+      "next_best_mae_8bit": 1.5189345314505778
+    },
+    {
+      "trace_index_zero_based": 210,
+      "eye": "left",
+      "stereo_acquisition_ns": 2626064392613,
+      "delivery_ns": 2626364392613,
+      "thumbnail_mae_8bit": 0.22689345314505777,
+      "next_best_mae_8bit": 1.0805519897304237
+    }
+  ],
+  "route_panel": {
+    "simulator_path": {
+      "samples": 211,
+      "max_nearest_ink_px": 1.9517593152386719
+    },
+    "propagated_belief": {
+      "samples": 206,
+      "max_nearest_ink_px": 0.6929861055862041
+    },
+    "goal_center_to_nearest_ring_px": 8.026046550503494
+  },
+  "proposal_panel": {
+    "censible_error_m": {
+      "samples": 20,
+      "max_nearest_ink_px": 0.6899191112917108
+    },
+    "ab_error_m": {
+      "samples": 20,
+      "max_nearest_ink_px": 2.684458590719222
+    },
+    "prior_error_m": {
+      "samples": 20,
+      "max_nearest_ink_px": 0.643206680742466
+    }
+  }
+}

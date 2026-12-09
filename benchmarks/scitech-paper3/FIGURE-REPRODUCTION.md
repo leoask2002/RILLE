@@ -14,6 +14,21 @@ $figpdf = (Resolve-Path '.paper3-figpdf/Scripts/python.exe').Path
 
 The audited Figure 10 plate contains five exact images. Its exterior view is an archived native RTX demonstration. The two stereo pairs are separately timed scored kinematic captures. The sealed left-fork packet is `349b6acc6803195ffbd125bf`, acquired at 79,919,915,950 ns and delivered at 80,219,915,950 ns. The sealed 200 m diagonal packet is `6d5dace75ac376c64a5967fc`, acquired at 16,273,585,616 ns and delivered at 16,573,585,616 ns. The [supporting replay receipt](supporting-replay-validation.json) describes the paired observation population. The controlled media handoff retains the separate RTX source.
 
+## Trace the Figure 2 traverse and camera panels
+
+After extracting the submitted pixels and running the [detached score restore](DETACHED-SCORE.md), run this check in the evaluator workspace. Set the three paths to the extracted pixels, detached `launch-002` attempt and sealed observation archive. The command uses its own environment with Pillow 11.3.0 and NumPy 2.2.6.
+
+```powershell
+py -3.12 -m venv .paper3-figure02
+$figureAuditPython = (Resolve-Path '.paper3-figure02/Scripts/python.exe').Path
+& $figureAuditPython -I -m pip --isolated install --only-binary=:all: Pillow==11.3.0 numpy==2.2.6
+& $figureAuditPython -I -B benchmarks/scitech-paper3/audit_figure02_lineage.py `
+  --plate "$extracted/figure-02-submitted.png" --detached-attempt $attempt `
+  --observations "$recordings/sealed-observations-and-decisions.private.zip"
+```
+
+The verifier checks the submitted RGB, detached route, canonical score and observation-archive hashes. Each camera panel uniquely matches the expected left image among all 422 camera arrays, covering the first, middle and final delivered packets. All 211 simulator path samples, 206 propagated-belief samples, and all 20 samples in each of the three proposal-error series agree with the submitted colored plot strokes at the pixel tolerances in the script. These tests establish the data drawn in the submitted figure. The later raster composition remains available through exact extraction from the PDF. [Figure 2 lineage receipt](figure02-lineage-validation.json).
+
 ## Rebuild the vector figures
 
 The [vector source kit](paper3-v18-vector-figure-source.zip) regenerates Figures 1, 3, 7–9 and 11 from the public benchmark scalars. Use the Times New Roman regular and bold files from the verified Windows installation. The builder checks both font hashes. The [encoded resources and source PDF hashes](figure-payload-validation.json) are tested against the frozen submission.
