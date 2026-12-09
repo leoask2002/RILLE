@@ -1,0 +1,27 @@
+{
+  "paper_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "receiver_archive_sha256": "a0402d6489c49d88020f605bc7ec3b91da444ed6a9b1f392dbdcd3ce3a1c706f",
+  "windows_x86_64_cpython": "3.11.9",
+  "official_hash_pinned_wheels": 28,
+  "windows_wheel_lock_sha256": "ddb8843c2070202af68ac6490f6e43a748e5e8cfb2d53cd787f5f6ee051dae19",
+  "python_system_site_or_user_site_packages": false,
+  "actor_device": "cpu",
+  "site_path_argument_used": false,
+  "attempts": 13,
+  "paired_queries": 494,
+  "per_cohort_query_count": {
+    "demonstration": 20,
+    "offset": 336,
+    "centered": 138
+  },
+  "all_canonical_proposal_digests_match": true,
+  "canonical_fields": [
+    "packet",
+    "ab_position_en_m",
+    "censible_position_en_m",
+    "a48_support",
+    "depth_pixels"
+  ],
+  "source_verification_sha256": "0f7e9a36f07b5edc586b8ea1a259f35b3de5c7fc418159636b13c5ef5f62e43b",
+  "scope": "Same-workstation fresh Windows virtual environment and restored archived observations. Independent reviewer access, fresh rendering and detached scoring are separate checks."
+}
