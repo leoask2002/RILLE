@@ -1,0 +1,32 @@
+{
+  "schema": "rille.scitech-paper3.guarded-render-launcher/1",
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "processes": {
+    "windows_renderer_exit": 0,
+    "owner_exit": 0,
+    "detached_evaluator_exit": 0
+  },
+  "gpu": {
+    "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "admission_mode": "timed",
+    "initial_percent": 0,
+    "initial_vram_mib": 1662.90625,
+    "peak_sampled_vram_mib": 2112.00390625,
+    "peak_sampled_temperature_c": 47,
+    "guard_reason": null,
+    "owner_elapsed_s": 46.172
+  },
+  "frozen_demo": {
+    "attempt": "launch-002",
+    "packets": 211,
+    "proposals": 20,
+    "charged_and_inference_delta_ns": -1886251700
+  },
+  "occupied_slot": {
+    "exit_code": 125,
+    "preflight_started": false,
+    "guarded_renderer_started": false
+  },
+  "local_owner_sha256": "aeae07a66c3b6f3a2e805b2d8bcd308bdc9134bca1b9291b7773abd9c9392bd2",
+  "local_detached_receipt_sha256": "ecb8ff57265cc516d745d8a651ba4e796333aa45fb64056321e7aff64f6b593f"
+}

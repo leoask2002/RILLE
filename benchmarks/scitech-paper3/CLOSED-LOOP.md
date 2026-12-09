@@ -16,6 +16,8 @@ The [route mesh rebuilder](REBUILD-ROUTE-MESH.md) can regenerate the exact plant
 
 The included controller supplement provides the submitted cohort runner and the original action menu. The restorer retains the rig values used in the study. At startup the full actor code comes from the pinned receiver and the renderer comes from the public source archive. The restorer checks every external archive and separate raw map pins. It extracts the frozen source into a new stage and generates machine-local path bindings within that stage.
 
+If the custodian supplied a single actor custody ZIP, [restore it first](REVIEWER-INTAKE.md#verify-a-clean-intake) into a fresh directory and use that directory for `--downloads`. The fresh renderer starts from the pinned plant and frozen weights.
+
 ```powershell
 $tool = (Resolve-Path benchmarks/scitech-paper3/run_closed_loop.py).Path
 $drivePython = (Resolve-Path .paper3-receiver-venv/Scripts/python.exe).Path
@@ -27,7 +29,7 @@ $stage = 'D:\review\v18-stage'
 
 ## Launch on the guarded GPU
 
-Use the separate guarded environment below, the project's shared GPU slot file, and a new supervisor receipt directory. Select `demo` for one run or `cohort` for the eight offset and four centered runs. The cohort uses no more than two simultaneous worlds. Follow the existing RTX guard and exclusive-slot rules when running on a shared workstation.
+Use the separate guarded environment below and a new run output directory on the same drive as the stage. Select `demo` for one run or `cohort` for the eight offset and four centered runs. The cohort uses no more than two simultaneous worlds. The Windows launcher reserves the existing slot file for GPU 0 before preflight and releases it when the guarded process exits. On a shared machine, use the same slot file as the other workloads. On a dedicated reviewer machine, create a local slot file once and use that path for all runs.
 
 ```powershell
 py -3.12 -m venv .paper3-gpu-guard-venv
@@ -36,20 +38,17 @@ $guardPython = (Resolve-Path .paper3-gpu-guard-venv/Scripts/python.exe).Path
   --index-url https://pypi.org/simple `
   --requirement benchmarks/scitech-paper3/windows-cp312-cuda-guard-requirements.txt
 
-$env:PYTHONPATH = (Resolve-Path src).Path
-$env:CUDA_VISIBLE_DEVICES = '0'
+$SharedGpuSlot = 'D:\review\gpu0.slot'
+# Dedicated machine only, if the agreed slot file does not already exist.
+# New-Item -ItemType File -Path $SharedGpuSlot
 $arm = 'demo'
-& $guardPython -s -B -m rille.scaling.rss_gpu_preflight 'D:\review\v18-preflight.jsonl' --seconds 60
-if ($LASTEXITCODE -ne 0) { throw 'GPU preflight refused the run.' }
-$lease = [IO.File]::Open($SharedGpuSlot, 'Open', 'Read', 'None')
-try {
-  & $guardPython -s -B -m rille.scaling.rss_rollout_guard --gpu --timeout 700 `
-    --output 'D:\review\v18-run-owner' -- $drivePython -I -B $tool render --stage $stage --arm $arm
-  if ($LASTEXITCODE -ne 0) { throw 'The simulator or GPU guard returned an error.' }
-} finally {
-  $lease.Dispose()
-}
+& .\benchmarks\scitech-paper3\run_closed_loop_guarded.ps1 -Stage $stage -Arm $arm `
+    -DrivePython $drivePython -GuardPython $guardPython -SharedGpuSlot $SharedGpuSlot `
+    -RunOutput 'D:\review\v18-demo-receipts'
+if ($LASTEXITCODE -ne 0) { throw 'Check the lease refusal, preflight, or owner receipt before scoring.' }
 ```
+
+The output directory contains `preflight.jsonl` and, after admission, `owner/owner.json`, `owner/run.log` and `owner/resources.jsonl`. A busy slot writes `lease-refusal.txt` before any renderer starts.
 
 ## Score after the camera and controller stop
 
@@ -64,3 +63,5 @@ Use the [Windows evaluator environment](DETACHED-SCORE.md). Run the scorer in a 
 The verifier checks the original plan, packet metadata and sensor hashes, motion commands, proposal and prior values, detached scores, and figure inputs. The original scorer also rehashes stored sensor bytes. Execution-time fields differ among runs. The verifier accounts for the full charged-duration difference using the measured inference charge, with acquisition and delivery timestamps kept exact. A terminal `closed-loop-verification.json` requires every assigned run to pass.
 
 The [relocated campaign receipt](closed-loop-validation.json) records the 13 fresh matches and the separate check of the published launcher with the compact rig record.
+
+The [guarded launcher receipt](guarded-launch-validation.json) records a clean Windows demonstration that reproduced 211 packets and 20 proposal rows and passed the detached score check. A deliberately held slot was refused before preflight. The historical 12-run cohort comparison is in the separate campaign receipt.
