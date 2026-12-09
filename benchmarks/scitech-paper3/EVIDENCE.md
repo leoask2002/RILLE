@@ -4,7 +4,7 @@ The submitted PDF is fixed at SHA-256 0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a
 
 | Submitted item | Reproduction evidence |
 | --- | --- |
-| Main 200 m rows of Table 1, Tables 2–3, Fig. 3 | [Closed-loop reproduction](CLOSED-LOOP.md) with the [fresh CUDA render and detached score](fresh-render-validation.json) for the demonstration, all eight offset runs and all four centered controls. [Kinematic renderer startup](KINEMATIC-RENDERER.md), [detached score restore](DETACHED-SCORE.md) and [public scalar check](audit_submitted.py). |
+| Main 200 m rows of Table 1, Tables 2–3, Fig. 3 | [Closed-loop reproduction](CLOSED-LOOP.md) with the [fresh CUDA render and detached score](fresh-render-validation.json) for the demonstration, all eight offset runs and all four centered controls. [Exact orbital map rebuild](REBUILD-ORBITAL.md), [kinematic renderer startup](KINEMATIC-RENDERER.md), [detached score restore](DETACHED-SCORE.md) and [public scalar check](audit_submitted.py). |
 | Earlier four-route rows of Tables 1 and 6, Fig. 8 | [Fresh inference and detached score](supporting-replay-validation.json) on 26 archived queries across 23 distinct media hashes. |
 | Paid-sense row of Table 1 and paid-sensing panel in Fig. 9 | [Fresh inference and detached score](supporting-replay-validation.json) on all 20 assignments, including 16 paired cases at one stop. |
 | Tables 4–5 | The [proposal receiver source](paper3-v18-proposal-source.zip) verifies the archived source and inputs. The [fresh CUDA receipt](fresh-render-validation.json) checks kinematic motion, sensor clocks and zero learned position updates. |

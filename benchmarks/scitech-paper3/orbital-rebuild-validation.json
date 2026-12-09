@@ -1,0 +1,29 @@
+{
+  "raw_products": {
+    "NAC_DTM_CHANGE4.TIF": "268e5759ee244b2d51327c4f61e7a051bcb2c42fa199165927e8c8597c3a5f38",
+    "NAC_DTM_CHANGE4_M1303640934_140CM.TIF": "07ec46bcd2e627d0eec201a7ccec4fe6a8dbd5126c319280621820fd6ffe34b3"
+  },
+  "recreated_npz": {
+    "february.npz": "a8ece9386ac2dd5c77bd2bbe993ba59afcb50500e14fbc66e7a5c9974205fa8a",
+    "orbital.npz": "c197cb2edd6db4e2c5d369127d4c33d827aeed401805a54dbf95dcd036a574de"
+  },
+  "recreated_transfer_archives": {
+    "SciTech-Paper3-v18-orbital-intensity.private.zip": "83926ca76ac8e663e68150b3943a822e7d42de6e0ad2ab33be66d7eabddaa83c",
+    "SciTech-Paper3-v18-february-dem.01.zip": "061bf673ee4122a7f752636d3e2729e3203eeed63feb2d348ae4f7c6cd6c929a",
+    "SciTech-Paper3-v18-february-dem.02.zip": "bc4edaaa8e3d13e8d39723ed904a15a776f5ac81648d9f80c7f28cea01aab429"
+  },
+  "stack": {
+    "windows": "x86-64",
+    "CPython": "3.12.14",
+    "Rasterio": "1.4.3",
+    "GDAL": "3.9.3",
+    "NumPy": "2.2.6",
+    "Pillow": "11.3.0",
+    "zlib": "1.3.2"
+  },
+  "closed_loop_prepare_from_rebuilt_transport": "pass",
+  "archive_demo_proposal_rows_verified": 20,
+  "archive_demo_proposal_digest": "902a020655d5df01ca593fc6511b5525560ae791333204ea65dcf73391f91894",
+  "standalone_orbital_delivery_zip_sha256": "93991f4821ca3d4613bf6974afe9523d260dad2c6f640008c5c94e75e1579bb6",
+  "corrupt_source_refused_before_writing_outputs": true
+}
