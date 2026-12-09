@@ -1,0 +1,25 @@
+{
+  "scope": "Northern Apollo held scheduled-scan control, re-encoded from the original stationary captures",
+  "actor_source_sha256": "305757f2791e89514bde04803ec6980a18a67fc067a4f67ee6a700218d3dc2be",
+  "controlled_actor_intake_sha256": "f6970912dc5577eb5e15e05c7fd17d3e1cb20699d3def7edb95a26df43ae131f",
+  "observation_contexts": 18,
+  "stationary_forks": 9,
+  "geographic_blocks": 1,
+  "assignments": 216,
+  "actor_methods_count": 6,
+  "fresh_actor_tapes_match_original_sha256": {
+    "blind.json": "639913c2d0e3f7dbbced139d666a89012b2ac75035eed6402b76c3210e877055",
+    "camera.json": "317a4a948973787c817dfcedd939f1f141d6ff58cffd11c19fc1f39b93d0972d",
+    "expanded.json": "da3e67bd5acfb314e364e9df050a63d7944038392c7d9c3e59215cce217e80dd",
+    "frozen_four.json": "ce4ff0b27e9a372a04e8ba87aa870ed08082ec43a1deca564bd75028ca0ac4b9",
+    "lidar.json": "789d7dc7e2bba080531b17a41fc9ac093ac0a896e24d38f7ad8977c91510060a",
+    "permuted_frozen.json": "1b84a8945875c81c2d682e99026845e364217048817035ec5574a7a12b0bcc68"
+  },
+  "fresh_regional_outputs_sha256": {
+    "regional-attempts.csv": "b7dba44da50311aaa738e92cdf24fda85c96c480cf8ad9938d7c335600acc094",
+    "regional-scorecard.csv": "6f7191e1e32460e4a045e02231dd2813adb840666285a1d586c9e71a32119394"
+  },
+  "joint_fresh_held_evaluator_output_files": 5,
+  "modified_regional_actor_tape_exit": 1,
+  "modified_regional_actor_tape_produced_scorecard": false
+}

@@ -66,7 +66,7 @@ def restore(archive, output):
     return output / "evaluator-inputs"
 
 
-def regional(inputs, output):
+def regional(inputs, output, fresh_tapes=None):
     archived = read_csv(inputs / "attempts.csv")
     anchors = sorted(
         load(inputs / "geometry.json")["roles"]["transfer"], key=lambda row: row["anchor_id"]
@@ -89,7 +89,15 @@ def regional(inputs, output):
             and {(int(r["fork"]), int(r["pair"]), r["goal"]) for r in cases} == expected_cells,
             "Regional denominator changed",
         )
-        tape = load(inputs / (method + ".json"))
+        name = method + ".json"
+        tape_path = inputs / name
+        if fresh_tapes is not None:
+            tape_path = fresh_tapes / name
+            require(
+                sha(tape_path) == PINS["inputs"]["regional/" + name],
+                f"Fresh regional tape differs from frozen bytes: {method}",
+            )
+        tape = load(tape_path)
         for case, cue, reply in zip(cases, tape["public_packets"], tape["responses"], strict=True):
             fork, pair, goal = int(case["fork"]), int(case["pair"]), case["goal"]
             require(
@@ -230,9 +238,10 @@ def main():
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--fresh-actor-tape", type=Path)
+    parser.add_argument("--fresh-regional-tapes", type=Path)
     args = parser.parse_args()
     inputs = restore(args.archive, args.output)
-    regional(inputs / "regional", args.output)
+    regional(inputs / "regional", args.output, args.fresh_regional_tapes)
     replies = None
     if args.fresh_actor_tape is not None:
         tape = load(args.fresh_actor_tape)
@@ -241,8 +250,9 @@ def main():
     held_scan(inputs / "scan", args.output, replies)
     for filename, digest in PINS["outputs"].items():
         require(sha(args.output / filename) == digest, f"Different re-scored output: {filename}")
-    source = "fresh" if args.fresh_actor_tape is not None else "archived"
-    print(f"Exact regional score files and 1,536 {source} held scan-policy scores.")
+    regional_source = "fresh" if args.fresh_regional_tapes is not None else "archived"
+    scan_source = "fresh" if args.fresh_actor_tape is not None else "archived"
+    print(f"Exact scores for 216 {regional_source} regional and 1,536 {scan_source} held scan-policy cases.")
 
 
 if __name__ == "__main__":
