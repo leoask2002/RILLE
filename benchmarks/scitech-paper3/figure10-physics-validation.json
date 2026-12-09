@@ -1,0 +1,90 @@
+{
+  "schema": "rille.scitech-paper3.figure10-physics-audit/1",
+  "archived_trace_verification": {
+    "trajectory_sha256": "be734ec23143ae9a432b1bf2ce941abd8235ce4421e0ca0082dee70cc860cbd4",
+    "route_sha256": "0fd5a3469a8f320eea728a03900808d8f8dc221a7a13949d798e479be8a69d4e",
+    "ground_sha256": "01aecc15d9bc4b89048c6d5361e573a1b70827180d38d94c2842793338c2d411",
+    "windows": 25225,
+    "rover_steps_per_world": 504500,
+    "imu_sample_leads_delivery_ns": 5000000,
+    "progress_projection_max_delta_m": 2.842170943040401e-14,
+    "cross_track_projection_max_delta_m": 1.6306400674181987e-14,
+    "completed_dwell_by_rover": [
+      {
+        "waypoints": 45,
+        "shortest_dwell_ns": 8000000000,
+        "longest_dwell_ns": 8000000000,
+        "peak_sampled_dwell_speed_m_s": 0.010531502775847912
+      },
+      {
+        "waypoints": 45,
+        "shortest_dwell_ns": 8000000000,
+        "longest_dwell_ns": 8000000000,
+        "peak_sampled_dwell_speed_m_s": 0.008481262251734734
+      }
+    ],
+    "recomputed_receipt_metrics": {
+      "net_progress_m": [
+        200.06385590752825,
+        200.01581595669438
+      ],
+      "terminal_speed_m_s": [
+        0.00037044830969534814,
+        0.004254198167473078
+      ],
+      "peak_progress_m": [
+        200.06449089370224,
+        200.06244908495597
+      ],
+      "cross_track_p95_m": [
+        0.031171059270546714,
+        0.0365237644849687
+      ],
+      "max_tilt_deg": [
+        9.77883243560791,
+        8.380775451660156
+      ],
+      "wheel_upward_normal_force_p95_N": [
+        726.461669921875,
+        726.6798706054688
+      ],
+      "max_measured_speed_m_s": [
+        0.26545456051826477,
+        0.37053510546684265
+      ]
+    },
+    "contacts_and_overflows_from_original_receipt": {
+      "solver_overflow_bits": [
+        0,
+        0
+      ],
+      "peak_contacts_both_worlds": 28,
+      "peak_constraints_by_world": [
+        72,
+        68
+      ],
+      "chassis_contact_flags": [
+        0,
+        0
+      ]
+    }
+  },
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "fresh_cuda_attempt": {
+    "source_commit": "7222fabc1378bce41d7166f577ff5fd54ae527c4",
+    "source_archive_sha256": "bf846d190f92a1533164fe0d8f91760b6b80d29f71da85ee28d27c20a1ec3e05",
+    "collision_kernel_sha256": "f064d4b7a9cfafe8c23a639633b7071a3b3f918fb1c7a211facc464942cb756c",
+    "fixture_manifest_expected_sha256": "1463139a158dfd7cb340e388cc49a26e61930f4ddb942ea04b6b05ddb77981b9",
+    "process_exit": 1,
+    "motion_started": false,
+    "earliest_failure": "MuJoCo DLL import",
+    "windows_error": 4551,
+    "code_integrity_events": [
+      3033,
+      3077
+    ],
+    "pinned_dll_sha256": "552b7a8ca56617a4702ac0359b216ffaefa95535a4794728edd2df0300aa2e78",
+    "authenticode_status": "NotSigned"
+  }
+}
