@@ -1,0 +1,38 @@
+# Reproduce the SciTech long-horizon lunar navigation results
+
+This companion is keyed to *Autonomous Long-horizon Lunar Navigation Through Latent Space Reinforcement Learning Exploration*, submitted PDF SHA-256 0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57. Appendix F and Table 10 describe the reproduction paths.
+
+## Quick check
+
+Use Python 3.12 or newer. From the repository root, run the first two checks without dependencies, a GPU, or an account. The third reproduces the paper’s seeded 20,000-resample interval and uses NumPy 2.2.6. Use py instead of python3 on Windows if required.
+
+    python3 benchmarks/scitech-paper3/audit_submitted.py
+    python3 benchmarks/scitech-paper3/audit_aggregates.py
+    python3 -m pip install numpy==2.2.6
+    python3 benchmarks/scitech-paper3/audit_bootstrap.py
+
+The first check uses the published scalar derivatives. The second checks the earlier matched replay, charged-sensing and held-scan controls. The third checks the equal-drive-weighted empirical distribution and whole-drive bootstrap stratified by prior-offset sign. See SHA256SUMS for individual package hashes. The arm order is frozen CNN-B, project-local Censible reproduction, and propagated prior.
+
+| Submitted evidence | Reproduction entry point |
+| --- | --- |
+| Table 1, 336 offset queries and 138 centered queries | proposal-errors-m.csv and audit_submitted.py. The eight offset means are 6.87, 33.51 and 6.65 m. CNN-B leads the local comparator on 326/336 queries and all eight drive means. |
+| Table 1 and Table 6, 20-query demonstration | full-drive-proposals.csv and audit_submitted.py. The mean, interpolated P95 and count within 5 m come from the same paired observations. |
+| Table 1 and Table 6, earlier common stereo and paid sensing | figure-data/ and audit_aggregates.py. audit_submitted.py computes the earlier 26-query P95 and 5 m counts. |
+| Tables 2–3 and Fig. 3 | full-drive-summary.json, repeatability-per-drive.csv, centered-summary.csv and audit_submitted.py. The 5 m gate gives 1/1, 1/8 and 0/4 valid arrivals, respectively. The 200.013 m demonstration ended 1.363 m from the goal. |
+| Table 7 | Original Mars measurements from the published [Censible study](https://doi.org/10.1109/ICRA57147.2024.10611697), Tables I and III. |
+| Table 8 and Fig. 7 | proposal-errors-m.csv and audit_submitted.py. Each offset drive contributes equal weight. audit_bootstrap.py also reconstructs the 24.54–28.59 m interval for the conditional paired mean difference. |
+| Table 9 | Held-scan counts are available in figure-data/held-scan-controls.csv. The original learned-head, native-format adapter and held-branch receipts are part of the project evidence path below. |
+
+The proposal comparison uses one simulated Chang’e-4 development geography. Neither localization frontend applied a map-position update on the 200 m course. Endpoint outcomes belong to the shared D* Lite controller. This run uses time-delivered stereo and LiDAR, a kinematic executor, and detached scoring. The 200 m course has zero native wheel, IMU or contact-qualified steps.
+
+## Run the public simulator
+
+Start from [RILLE v0.1.0rc1](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1) and its [installation guide](../../docs/start-here.md). That release contains an authored portable dynamics fixture, the S1 Chang’e-4 sample, and the separate native receiver. The submitted navigation comparison uses the exact Atlas-039 route, observation packs and model pins described below.
+
+## Reproduce the exact Atlas-039 navigation runs
+
+The [Paper 3 project evidence page](https://app.notion.com/p/43026b72ec87808c8d20e0a7e5a79b63#43026b72ec87813986ead614982b0bfd) and the [LODESTAR reproduction runbooks](https://github.com/leoask2002/LODESTAR/blob/d884a86d73eb4021a9480fa6e9ef45d507379d64/docs/reproduction/README.md) are the controlled-access entry points. Reviewers who cannot open these links can request reviewer access through the corresponding author listed in the PDF.
+
+The [Atlas-039 install guide](../../docs/atlas039-reproduction.md) specifies the frozen scene, tile installer, SHA-256 validation and runtime. Exact replay also needs the route, calibrated stereo and LiDAR packs, registered orbital intensity and elevation, frozen A48 and three CNN-B rankers, baseline implementation, matched inputs and the approved detached scorer. Install the map and verify its manifest before running the renderer. Restore the pinned replay environments and the original control schedule using the 200 m reproduction guide in the Paper 3 evidence page. Run the actor against observations only, seal its predictions and commands, then run the independent scorer with separately mounted renderer reference. The frozen single-drive, eight-offset, and four-centered rosters have distinct outputs and should retain separate denominators.
+
+The release currently verifies the scalar claims above from published derivatives. The full Atlas-039 asset release, model and sensor restore, and bit-for-bit end-to-end replay require the controlled artifacts. An archive digest identifies the recorded bytes. GPU reproducibility requires a run on the target runtime.
