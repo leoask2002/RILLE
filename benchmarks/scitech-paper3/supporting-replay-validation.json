@@ -1,0 +1,93 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "scope": "Frozen CPU inference on archived observations with newly sealed predictions and detached scoring",
+  "four_route": {
+    "queries": 26,
+    "distinct_media": 23,
+    "identical_raw_files_per_replay": 26,
+    "fresh_detached_scientific_fields_exact": true,
+    "archived_prediction_rescore_byte_exact": true,
+    "native_input_summary": {
+      "prior": {
+        "issued": 26,
+        "exposures": 26,
+        "raw_over_5m": 0,
+        "mean_m": 3.436438810327821,
+        "p95_m": 5.0
+      },
+      "b": {
+        "issued": 26,
+        "exposures": 26,
+        "raw_over_5m": 18,
+        "mean_m": 5.2733246343113915,
+        "p95_m": 7.280672693436918
+      },
+      "census": {
+        "issued": 26,
+        "exposures": 26,
+        "raw_over_5m": 26,
+        "mean_m": 33.57362902069526,
+        "p95_m": 52.14687021407271
+      },
+      "median_nearest_rank": {
+        "a": 214.0,
+        "b_diagnostic": 154.0,
+        "census": 117.5
+      }
+    },
+    "common_stereo_summary": {
+      "prior": {
+        "issued": 26,
+        "exposures": 26,
+        "raw_over_5m": 0,
+        "mean_m": 3.436438810327821,
+        "p95_m": 5.0
+      },
+      "b": {
+        "issued": 26,
+        "exposures": 26,
+        "raw_over_5m": 12,
+        "mean_m": 4.58086988007027,
+        "p95_m": 6.981694003334747
+      },
+      "census": {
+        "issued": 26,
+        "exposures": 26,
+        "raw_over_5m": 26,
+        "mean_m": 33.57362902069526,
+        "p95_m": 52.14687021407271
+      },
+      "median_nearest_rank": {
+        "a": 229.0,
+        "b_diagnostic": 212.5,
+        "census": 117.5
+      }
+    }
+  },
+  "eight_view_station": {
+    "eight_view_summary_exact": true,
+    "censible_raw_error_m": 15.0,
+    "cnn_b_raw_error_m": 2.2438794064753558
+  },
+  "paid_sense": {
+    "assignments": 20,
+    "distinct_stop_locations": 1,
+    "paired_support": 16,
+    "paid_scan_and_turn_s": 10.5,
+    "active_fixes_eligible": 0,
+    "predictions_exact": true,
+    "scientific_score_fields_exact": true,
+    "excluded_execution_metadata": [
+      "process ID",
+      "AB CPU measurement",
+      "Censible CPU measurement"
+    ],
+    "cnnb_mean_m": 4.4939824642895525,
+    "local_censible_mean_m": 37.511511306733844
+  },
+  "controlled_receipt_sha256": {
+    "inference": "e068de8946f540235b8738038bb4c3624484f0c8dbc1b2d92620a4cfeb7c513f",
+    "fresh_detached": "75b875c347662cdef85cc8214b61605129a5f0bb177bd8cf4e75b3a1255a7a72",
+    "archived_detached": "c62dc5ea5a9dfcf9f4f92df3b3d50a4ab8127f2c6d86eea43b6438b734c9c89e"
+  }
+}
