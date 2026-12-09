@@ -28,6 +28,23 @@ Use the figure verification environment above. Run this check in the evaluator w
 
 The audit matches the exterior frame to its solver, IMU and video clocks, then reproduces the exact 1,676×894 RGB crop. It checks the four stereo eyes against the same sealed media and calibration used by the detached scores. Packet metadata is identical after excluding recorded processing wall time. The [capture receipt](figure10-capture-validation.json) lists the three archive hashes and all five submitted image hashes.
 
+### Fresh RTX replay of the exterior
+
+Two new full Isaac Sim 5.1.0.0 RTX replays used the original trajectory, prepared scene, Sun and camera settings, Kit experience, RTX 5090 Laptop GPU and driver 610.74. All 432 exterior frame assignments, solver and IMU clocks, camera poses and camera-matrix errors matched the archive in both repeats. The 12 onboard witness images kept their original solver and delivery clocks. These witness images belong to the exterior replay and are separate from the four kinematic eyes in Figure 10.
+
+Fresh RTX pixels varied across all three pairwise checks. Each comparison had zero byte-identical PNGs among 432 exterior frames and 12 onboard images. On the 1,676×894 Figure 10 exterior crop, the mean absolute per-channel errors were 0.197 and 0.173 on a 0–255 scale against the archival crop, and 0.140 between the two fresh runs. The P95 of the maximum channel error per pixel was one count in all three comparisons. The maximum errors were 97, 106 and 63 counts, respectively. The original archived frame supplies the exact submitted crop. [Fresh replay receipt](figure10-rerender-validation.json).
+
+Run the comparator in the pinned figure environment with the authorized replay directories and their matching guard output. The original and fresh renders each contain the image manifest, runtime log and frame folder.
+
+```powershell
+& $figpdf -I -B benchmarks/scitech-paper3/compare_figure10_rerender.py `
+  --original 'D:\review\archived-render' --fresh 'D:\review\fresh-render' `
+  --owner 'D:\review\fresh-render-owner' --output 'D:\review\replay-comparison.json' `
+  --expect-submitted-crop
+```
+
+Omit `--expect-submitted-crop` when comparing two fresh runs. This audit covers the Isaac Sim RTX illustration. The separately qualified 13-drive kinematic campaign uses its own renderer and digest checks.
+
 ## Preserve the compressed payload of each final raster plate
 
 Figures 2 and 4–6 can also be recovered as PNGs whose image-data streams preserve the exact compressed bytes in the submitted PDF. This is useful when verifying the image payload after inclusion in a new TeX document. The recovery creates new PNG containers and reports the original page number and exact placement matrix in PDF points. The original editable layers, source layout files and ancillary PNG metadata remain outside this recovery.
