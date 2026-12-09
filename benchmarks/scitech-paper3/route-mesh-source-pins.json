@@ -1,0 +1,672 @@
+{
+  "atlas_release": "Atlas-039 RC3",
+  "freeze_manifest_sha256": "ea5ebf10d0eb274394450b0c1d3cdd2d11b03b1bb9665e3528753c7f8a2646f8",
+  "parent_archive": {
+    "name": "atlas039-frozen-01.zip",
+    "bytes": 1418943540,
+    "sha256": "a2c8f3e1ef4c3f499b1851f6cb2609dbd8b950402ac308341482f03b2a8b3f05",
+    "member_count": 2687,
+    "uncompressed_bytes": 1884191063
+  },
+  "crop_grid_origin_en_m": [
+    -289.8970085763801,
+    -179.88477832131306
+  ],
+  "crop_begin_tile_grid_index_en": [
+    505,
+    365
+  ],
+  "crop_end_tile_grid_index_en": [
+    1416,
+    1030
+  ],
+  "spacing_m": 0.2,
+  "ground_tile_cells_per_side": 100,
+  "block_size": 4,
+  "tiles": {
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_05-ground.npz": {
+      "sha256": "40c20db1f751336713d92ca963c766f2868add9af62e2af9539a80c5168a9a13",
+      "bytes": 1107866,
+      "tile_origin_index_en": [
+        500,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_06-ground.npz": {
+      "sha256": "35502d87fa186e73619c3d140012fe06551999354bffebcc582a3be5362cb0a8",
+      "bytes": 1090039,
+      "tile_origin_index_en": [
+        600,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_07-ground.npz": {
+      "sha256": "05966526780a767b71f0e90bc2d9ae5ec729ab5dc50423b8c0ced1a2140a744f",
+      "bytes": 1095682,
+      "tile_origin_index_en": [
+        700,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_08-ground.npz": {
+      "sha256": "5d92b949e5e917955c340945065d772f985c826cf7aa64fd89df66808cab1cf8",
+      "bytes": 1104991,
+      "tile_origin_index_en": [
+        800,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_09-ground.npz": {
+      "sha256": "57510f8de0ce9e42a02365b05875c43d8511198219c131d396a79fd89c5525bd",
+      "bytes": 1065308,
+      "tile_origin_index_en": [
+        900,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_10-ground.npz": {
+      "sha256": "f39678a37d2ef84869cfef60bdb1fc603c444e9bb766aa294401ab11473cd3f5",
+      "bytes": 1071424,
+      "tile_origin_index_en": [
+        1000,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_11-ground.npz": {
+      "sha256": "020c48e5758785ac5274ee6b77d53d8b4fc4968d603af536de6b93453cb2b825",
+      "bytes": 1100968,
+      "tile_origin_index_en": [
+        1100,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_12-ground.npz": {
+      "sha256": "d878665dcd2660c8be14c7ad8a84a744ee2bc5bf875a37eb229d3476425e1e30",
+      "bytes": 1059957,
+      "tile_origin_index_en": [
+        1200,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_13-ground.npz": {
+      "sha256": "f103b699cb60d0a67bfb9ec78675ed556d3b907d3abcb1327c688d16fea78c85",
+      "bytes": 989252,
+      "tile_origin_index_en": [
+        1300,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_10_14-ground.npz": {
+      "sha256": "61c81f609311b4d802fc2588ecd6bce45bd1c4e3f7c259a356a5df03451ce1ed",
+      "bytes": 1038830,
+      "tile_origin_index_en": [
+        1400,
+        1000
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_05-ground.npz": {
+      "sha256": "f849989fc466992b465cc911e0812323419ce33b68cac3614d971bb801ee0fc7",
+      "bytes": 1052102,
+      "tile_origin_index_en": [
+        500,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_06-ground.npz": {
+      "sha256": "90d0adecac0486939b6445485d4fbec6c4eb0d6fe3b5e8234bd118cbfbaae5cd",
+      "bytes": 1094196,
+      "tile_origin_index_en": [
+        600,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_07-ground.npz": {
+      "sha256": "511d95179227dc9ec90def4b664c57ffcd312b6bd384c1ee1c45d082b29e7200",
+      "bytes": 1084008,
+      "tile_origin_index_en": [
+        700,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_08-ground.npz": {
+      "sha256": "7196a979db37dd5f5574c4e5d5b6bd7bcd721d380bcb3c78a36f4acfe22f0fd5",
+      "bytes": 1123538,
+      "tile_origin_index_en": [
+        800,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_09-ground.npz": {
+      "sha256": "c03a92f7dccc0194182f8ce76d9e8472e5fb61716952cd369a5708b938282cdd",
+      "bytes": 1074871,
+      "tile_origin_index_en": [
+        900,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_10-ground.npz": {
+      "sha256": "f4bd2b37596739c0b30015dca33e86210e89822c6e2d76d0ed6eea1ac223af87",
+      "bytes": 1069362,
+      "tile_origin_index_en": [
+        1000,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_11-ground.npz": {
+      "sha256": "2d96990d2e5cd53b461cd4cd31b1cbd7e71de979bd285d9a7a138e9958274ba1",
+      "bytes": 1102304,
+      "tile_origin_index_en": [
+        1100,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_12-ground.npz": {
+      "sha256": "80c8fb2fe22daf6efbf3089601e61703ad9b62634ee4b1ba442dc51ed22f0a9f",
+      "bytes": 1056691,
+      "tile_origin_index_en": [
+        1200,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_13-ground.npz": {
+      "sha256": "9f219096334311b456d27e7b5e314a3fa99b344a5eedfa4071952c1bdba61e72",
+      "bytes": 1077126,
+      "tile_origin_index_en": [
+        1300,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_11_14-ground.npz": {
+      "sha256": "eca135e72b24df71318efd768362f97496f7adafe874cf411414864a9e90270c",
+      "bytes": 1102030,
+      "tile_origin_index_en": [
+        1400,
+        900
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_05-ground.npz": {
+      "sha256": "bb12953e5b5c2773c77db1bc9b17b95445a42c73dcbd662c2765c3c38564ae51",
+      "bytes": 1037207,
+      "tile_origin_index_en": [
+        500,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_06-ground.npz": {
+      "sha256": "e6ecaad8d51854118d7b1053fed2140d92fa12bd5d1eb9a933b26191b4719c5b",
+      "bytes": 1084565,
+      "tile_origin_index_en": [
+        600,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_07-ground.npz": {
+      "sha256": "fc19353726e6ab8f6ac294479119d1d50fc4f1c66078d669b829e8e1225af0d8",
+      "bytes": 1103108,
+      "tile_origin_index_en": [
+        700,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_08-ground.npz": {
+      "sha256": "7e1b57895757de9e4201acbbb1dd77de370334ac4a3045fdeb8de39740067a7f",
+      "bytes": 1093963,
+      "tile_origin_index_en": [
+        800,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_09-ground.npz": {
+      "sha256": "1faa1243ce02bcb5047272b18c945582766a94e7a752d076e3f0a3141ae13caa",
+      "bytes": 1084251,
+      "tile_origin_index_en": [
+        900,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_10-ground.npz": {
+      "sha256": "1d98792aff5146d4149895929fcb2a12eaf3ed371bd637badc959199d5007c16",
+      "bytes": 1112402,
+      "tile_origin_index_en": [
+        1000,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_11-ground.npz": {
+      "sha256": "f63fc70d695795b0e71a72ac05d62a2fcc437778bb746e5ab3b7a772345ead97",
+      "bytes": 1058373,
+      "tile_origin_index_en": [
+        1100,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_12-ground.npz": {
+      "sha256": "2b79868bd3582e71e21092eb205ce0f8439c787b587768daf531067fec7758c2",
+      "bytes": 1123097,
+      "tile_origin_index_en": [
+        1200,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_13-ground.npz": {
+      "sha256": "3c69f139665e3d1b9b94d4c80df46620f61e4422fd5a5b30bc1efabc70b70db6",
+      "bytes": 1098751,
+      "tile_origin_index_en": [
+        1300,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_12_14-ground.npz": {
+      "sha256": "a00bb3dc4fae575e2b6aabea2c42ae858733b79193598e3229b44d5aa6202864",
+      "bytes": 1117333,
+      "tile_origin_index_en": [
+        1400,
+        800
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_05-ground.npz": {
+      "sha256": "e5ecea5ae7568786569af43bd26f58c21ce4ea7832b9eaa3927a20325477cdd3",
+      "bytes": 1021205,
+      "tile_origin_index_en": [
+        500,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_06-ground.npz": {
+      "sha256": "37866cb43e4b31dda537d82583cd823e164d1472927c52233dbc1d768db50bbb",
+      "bytes": 1059783,
+      "tile_origin_index_en": [
+        600,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_07-ground.npz": {
+      "sha256": "46b00e9a74cad87f4cd0f1eee6c25fe98eb331837f78d9bcf5bba9cf5a85be8a",
+      "bytes": 1051614,
+      "tile_origin_index_en": [
+        700,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_08-ground.npz": {
+      "sha256": "3c59dcab3d49d8da35d3c5eaa38af19f4151e220e0cb2c7084e7154d3498c2c9",
+      "bytes": 1044937,
+      "tile_origin_index_en": [
+        800,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_09-ground.npz": {
+      "sha256": "0274dbbd11afca7b53019ec0565f745a2feee8d079e723f2f2808f98918526c6",
+      "bytes": 1056845,
+      "tile_origin_index_en": [
+        900,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_10-ground.npz": {
+      "sha256": "25cc47b634951ff271e784e391ee520c05aba2b973c113916d037ca0a2ff079a",
+      "bytes": 1123089,
+      "tile_origin_index_en": [
+        1000,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_11-ground.npz": {
+      "sha256": "f5f6a2dfd1b4417417fbbda0a9ffbfaa066c4de102aa8db27b975f540a5530a2",
+      "bytes": 1099664,
+      "tile_origin_index_en": [
+        1100,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_12-ground.npz": {
+      "sha256": "71c8f869d77c80a23043e1c6a8b5c1509c192fc1c709ec2574e27c03072f3a8e",
+      "bytes": 1068194,
+      "tile_origin_index_en": [
+        1200,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_13-ground.npz": {
+      "sha256": "49b0e819a139f2aed2bfd24c86e991845562d361ffa85c13cce86813a1e5853e",
+      "bytes": 1112868,
+      "tile_origin_index_en": [
+        1300,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_13_14-ground.npz": {
+      "sha256": "c388aa42036fb9bdf3a5ed6bf40bfaf52d483711986c4bbe41160fc67ded070d",
+      "bytes": 1123446,
+      "tile_origin_index_en": [
+        1400,
+        700
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_05-ground.npz": {
+      "sha256": "10f4fd82cd71949f6072a10aec0ad33f53084e8ea4e23939cdbc5ad30b4906e5",
+      "bytes": 1041849,
+      "tile_origin_index_en": [
+        500,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_06-ground.npz": {
+      "sha256": "122863b69d1d019d549eeeb6cba7f8d893be60d18ec0da4e8215fe4e2330d79a",
+      "bytes": 995836,
+      "tile_origin_index_en": [
+        600,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_07-ground.npz": {
+      "sha256": "d06571365120e3b7a7b94e3858c96fd17c652a2b58d130b36e0abf89522a0085",
+      "bytes": 994523,
+      "tile_origin_index_en": [
+        700,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_08-ground.npz": {
+      "sha256": "62fbfbdee75eb88e60eb3b9f57677e36559e7868143b226044e6dcff3a1ae31a",
+      "bytes": 973432,
+      "tile_origin_index_en": [
+        800,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_09-ground.npz": {
+      "sha256": "009f199b4560efaa71806dce74aa8a5391e6683616b3e6e4d2caafafb932d846",
+      "bytes": 1037251,
+      "tile_origin_index_en": [
+        900,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_10-ground.npz": {
+      "sha256": "e38f20c3866c9531f02d5fc3467156cfa419df8eeed406e01a094a9bc9b026e0",
+      "bytes": 1081806,
+      "tile_origin_index_en": [
+        1000,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_11-ground.npz": {
+      "sha256": "cbe390f4f957b8e3d305601f5252511ff8437c8a50173ab4678db88d7eb91b25",
+      "bytes": 1120644,
+      "tile_origin_index_en": [
+        1100,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_12-ground.npz": {
+      "sha256": "779added0ebc5c6abe4c5588834996297854965390004ee6ba1fa854dd83a914",
+      "bytes": 1071063,
+      "tile_origin_index_en": [
+        1200,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_13-ground.npz": {
+      "sha256": "473e0cc609f7f436b73fa7d3ead5105bf29720b433f984ef5ebace1bbf8833a3",
+      "bytes": 1104799,
+      "tile_origin_index_en": [
+        1300,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_14_14-ground.npz": {
+      "sha256": "a891ade828a4979034e0bae6b8e75c39303c2398d43ab4c501950327b045ccd2",
+      "bytes": 1122318,
+      "tile_origin_index_en": [
+        1400,
+        600
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_05-ground.npz": {
+      "sha256": "1bb453c8ddecd0dad16bc5f0a6f565e82770025ad3d2f82cb56915788abce7fe",
+      "bytes": 990529,
+      "tile_origin_index_en": [
+        500,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_06-ground.npz": {
+      "sha256": "5e3e31b71dedf36f66a579bc03e77659ede13705345c3cc02bdf0767f6e9f9cf",
+      "bytes": 998506,
+      "tile_origin_index_en": [
+        600,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_07-ground.npz": {
+      "sha256": "1ce6a4cd86117fc23a757a61a1856b0c6aadb485b93552a48c32ac6c7d0fb22e",
+      "bytes": 1000623,
+      "tile_origin_index_en": [
+        700,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_08-ground.npz": {
+      "sha256": "f5e1f6c9ffc0707940f391f0cbf4b572e236d5352f704d49bdf1aa034a392c03",
+      "bytes": 978555,
+      "tile_origin_index_en": [
+        800,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_09-ground.npz": {
+      "sha256": "6e218fce8e71786b645b57f59f6cb1b7295394b709d40f399f45bd41cf645333",
+      "bytes": 1059615,
+      "tile_origin_index_en": [
+        900,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_10-ground.npz": {
+      "sha256": "7f51c882149989b1af0472b570ec984b23055b23551da5aed636e144b46fc57f",
+      "bytes": 1085804,
+      "tile_origin_index_en": [
+        1000,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_11-ground.npz": {
+      "sha256": "d41d97e3b6a50142f546d18b3798419c9a6d770cdf57e27888fe4777c580f9ed",
+      "bytes": 1083789,
+      "tile_origin_index_en": [
+        1100,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_12-ground.npz": {
+      "sha256": "01006d5212859775bad2520090e250cfb8e74b2c4d1ae05a6d0d3bdb97ebc3a1",
+      "bytes": 1059007,
+      "tile_origin_index_en": [
+        1200,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_13-ground.npz": {
+      "sha256": "3e1735de23f62f442a323b0e880ab08a8ae126d5bfacf62b46de647aa861732e",
+      "bytes": 1114819,
+      "tile_origin_index_en": [
+        1300,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_15_14-ground.npz": {
+      "sha256": "d80204df9e520c54357e1ce6144b2b9099c5efb817e39fd1eb864471f2142a6f",
+      "bytes": 1117942,
+      "tile_origin_index_en": [
+        1400,
+        500
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_05-ground.npz": {
+      "sha256": "d045ec01224df43f4eaf6173d16119a1198730b3af794d202c81c7c283f20836",
+      "bytes": 1031205,
+      "tile_origin_index_en": [
+        500,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_06-ground.npz": {
+      "sha256": "57a6e1d3d2c5d5a764b79332a5b7f57b5491b9d6b2b6091c293c4bcbc25859ef",
+      "bytes": 1014556,
+      "tile_origin_index_en": [
+        600,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_07-ground.npz": {
+      "sha256": "08dab63aeb5abd5cadfcde716407240694a18c2ad5f960c0446c222e735d845e",
+      "bytes": 1026245,
+      "tile_origin_index_en": [
+        700,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_08-ground.npz": {
+      "sha256": "d48d736c4b7b38368feb74b825994f9fb976e56866ea1a2666c54801aa4e0509",
+      "bytes": 1040790,
+      "tile_origin_index_en": [
+        800,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_09-ground.npz": {
+      "sha256": "5c108d125433ad278679fe17c2133a825afeda2aa44153e1b581c0557a69d342",
+      "bytes": 1055409,
+      "tile_origin_index_en": [
+        900,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_10-ground.npz": {
+      "sha256": "f4a2736a536f14ddff8479bf842177c3ea9f020844943d25d5198030ab281471",
+      "bytes": 1068559,
+      "tile_origin_index_en": [
+        1000,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_11-ground.npz": {
+      "sha256": "a2a6ab35e3a5b56d8b279118f7d8efe8620253eb3b45e2505b289db23df613d8",
+      "bytes": 1070750,
+      "tile_origin_index_en": [
+        1100,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_12-ground.npz": {
+      "sha256": "78b0c6fe2f3b222f2c2618a6484b222a684365379bab091bb27e653ec3f1a18c",
+      "bytes": 1051319,
+      "tile_origin_index_en": [
+        1200,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_13-ground.npz": {
+      "sha256": "88a17b9cd6f452e654582f04f0f0971536a62c31d7309918cec8c7dc63fe67d6",
+      "bytes": 1077330,
+      "tile_origin_index_en": [
+        1300,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_16_14-ground.npz": {
+      "sha256": "e5cb002b928da4a3d9e7e641cd3e19776506ce7e7d1629296c987f7e2898ef57",
+      "bytes": 1077241,
+      "tile_origin_index_en": [
+        1400,
+        400
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_05-ground.npz": {
+      "sha256": "c0ee73120294397eb041c7754700c47d70759c48e25434f2cfd6ef894ea20e20",
+      "bytes": 1044503,
+      "tile_origin_index_en": [
+        500,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_06-ground.npz": {
+      "sha256": "fa3932f1c5b31d238ca41a8e027c17c31034b120aa9040570d492ff28a8efa18",
+      "bytes": 1027549,
+      "tile_origin_index_en": [
+        600,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_07-ground.npz": {
+      "sha256": "71211e1ab2f0857c26d1396c9b61280aedc6cf2b91ef66877c76140883238313",
+      "bytes": 990951,
+      "tile_origin_index_en": [
+        700,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_08-ground.npz": {
+      "sha256": "46239d241db3139b2462a12b35169496cd3575bc07aba3e4f5b4abe8cde6faae",
+      "bytes": 1041849,
+      "tile_origin_index_en": [
+        800,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_09-ground.npz": {
+      "sha256": "37fc48d0bd22b73ee8ee138144dcf0284d6464270cd0a2afc86e1c7f4995969d",
+      "bytes": 1051179,
+      "tile_origin_index_en": [
+        900,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_10-ground.npz": {
+      "sha256": "bef0758fa77c1dfc58330354f5a98797b23fdc4afc7928d5adfad69265843a4e",
+      "bytes": 1044188,
+      "tile_origin_index_en": [
+        1000,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_11-ground.npz": {
+      "sha256": "7da3d221803ab4dbc1ac688712a880aa0161361a8d03f3e1dde8537f64ec04b7",
+      "bytes": 1033950,
+      "tile_origin_index_en": [
+        1100,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_12-ground.npz": {
+      "sha256": "d9a2acdf99942a68848f434298d1e19495968c05063e1f5520c0f317b6cca4de",
+      "bytes": 1012235,
+      "tile_origin_index_en": [
+        1200,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_13-ground.npz": {
+      "sha256": "fbb7af9c2ccde2350930df62cddfa07b730bbdb2a3c1a3b060e5239f390e6674",
+      "bytes": 1027594,
+      "tile_origin_index_en": [
+        1300,
+        300
+      ]
+    },
+    "reports/local/ce4-rock-pilot/march/atlas-039/batches/tile_17_14-ground.npz": {
+      "sha256": "960d2a261d0fad00d900495cc80c8728d1daf604a13d8b8f63ebf6b0702dec55",
+      "bytes": 1026414,
+      "tile_origin_index_en": [
+        1400,
+        300
+      ]
+    }
+  },
+  "route_sha256": "0fd5a3469a8f320eea728a03900808d8f8dc221a7a13949d798e479be8a69d4e",
+  "mesh_sha256": "01aecc15d9bc4b89048c6d5361e573a1b70827180d38d94c2842793338c2d411",
+  "transport_sha256": "fbcf6b4497874f9e2aff399fbd68f945f3ba33a49c0b2caa2e3dbc4e55a4c1ba",
+  "transport_archive_name": "SciTech-Paper3-v18-plant-route-and-mesh.private.zip"
+}
