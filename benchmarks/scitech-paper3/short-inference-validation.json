@@ -1,0 +1,25 @@
+{
+  "scope": "Six development assignments on two short kinematic routes at one site",
+  "source_sha256": "46c93fe779c91dc936d1e3ee195ab7f4104a7117501472d67e5e247ab3002568",
+  "execution": "Windows CPU rollout, compared with the original Linux recordings by a detached scorer",
+  "seed_count": 3,
+  "assignment_count": 6,
+  "decisions_matching": 78,
+  "arrival_outcomes_matching": 6,
+  "endpoint_range_m": [
+    4.247933335340952,
+    4.282795910403647
+  ],
+  "max_detached_path_or_endpoint_difference_m": 3.552713678800501e-15,
+  "max_diagnostic_probability_shift_difference": 1.0311603546142578e-05,
+  "charged_time_difference_range_s": [
+    2.081412751999977,
+    2.3985822719999987
+  ],
+  "wrong_actor_archive_exit": 1,
+  "rollout_exit_codes": [
+    0,
+    0,
+    0
+  ]
+}
