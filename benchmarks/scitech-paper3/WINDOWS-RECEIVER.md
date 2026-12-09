@@ -14,7 +14,7 @@ $receiverPython = (Resolve-Path .paper3-receiver-venv/Scripts/python.exe).Path
 & $receiverPython -I -m pip --isolated check
 ```
 
-Extract the [pinned controlled receiver](https://github.com/leoask2002/LODESTAR/tree/cd2ad1fa47a6f082c010f13564bfce28d4796044/docs/reproduction/scitech-paper3-v18). Keep the original filenames for the authorized [Paper 3 input packs](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63). Those packs include the frozen model, processed map, and demonstration, offset and centered observation queries. Reviewers obtain them through the approved access route for the submission. The actor runs against the observation packs. The custodian runs detached scoring separately.
+Extract the [public proposal receiver source](paper3-v18-proposal-source.zip). Keep the original filenames for the authorized [Paper 3 input packs](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63). Those packs include the frozen model, processed map, and demonstration, offset and centered observation queries. Reviewers obtain them through the approved access route for the submission. The actor runs against the observation packs. The custodian runs detached scoring separately.
 
 From the extracted receiver folder, run a demonstration first:
 

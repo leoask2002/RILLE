@@ -1,0 +1,30 @@
+{
+  "released_archives": {
+    "paper3-v18-proposal-source.zip": {
+      "sha256": "0757a856f850d4bf7ee9e41077c8d3b0e022ce04bc6b32090373c6ffb75ebb06",
+      "bytes": 150034
+    },
+    "paper3-v18-score-source.zip": {
+      "sha256": "373c0ba66c0b305b3ea9ba13e8502834019997ef503f585f21a3c7690e256d71",
+      "bytes": 8612
+    }
+  },
+  "proposal_source_modules_unmodified": 39,
+  "local_audit_utilities_excluded": 1,
+  "scorer_programs_unmodified": 2,
+  "contains_protected_scope": false,
+  "license": "MIT",
+  "archived_paired_proposals_exact": 494,
+  "archived_proposal_attempts": 13,
+  "detached_archived_score_attempts_exact": 13,
+  "detached_archived_packets_verified": 3566,
+  "archived_figure_inputs_byte_exact": 13,
+  "new_cuda_demo_packets_exact": 211,
+  "new_cuda_demo_paired_rows_exact": 20,
+  "new_cuda_demo_guarded_wall_s": 47.436463900026865,
+  "receipts_sha256": {
+    "archived_proposals": "c4be5dcaa016da4a89c915c171731a74a42abcac5b98e5c2e9d6272d5ebca4d1",
+    "archived_scores": "afd60e813a1fd9186f5a3f4bde853df8987ec16c16fea1d894f800cfecff2207",
+    "fresh_cuda_demo": "05d068ddb4a551001911a6c6c7614994817120e5f7f8ceffe2bbb5a06b850657"
+  }
+}

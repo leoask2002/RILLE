@@ -39,8 +39,8 @@ def digest(obj):
     return sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
-def verified(path, pin):
-    if sha(path) != pin:
+def verified(path, *pins):
+    if sha(path) not in pins:
         raise SystemExit(f"Frozen input does not match: {path.name}")
     return path
 
@@ -62,7 +62,7 @@ def setup(args, spec):
     stage = args.stage
     if stage.exists():
         raise SystemExit("Choose a new stage directory.")
-    kit = verified(args.receiver, spec["receiver_sha256"])
+    kit = verified(args.receiver, spec["receiver_sha256"], spec["public_receiver_sha256"])
     renderer = verified(HERE / "paper3-v18-kinematic-renderer-source.zip", spec["renderer_source_sha256"])
     supplement = verified(HERE / "paper3-v18-controller-supplement.zip", spec["controller_supplement_sha256"])
     inputs = {name: verified(args.downloads / name, pin) for name, pin in spec["controlled_inputs"].items()}
@@ -174,7 +174,7 @@ def evaluate(args, spec):
     root = args.evaluator
     if root.exists():
         raise SystemExit("Choose a new detached evaluator directory.")
-    unpack(verified(args.score_kit, spec["score_kit_sha256"]), root)
+    unpack(verified(args.score_kit, spec["score_kit_sha256"], spec["public_score_kit_sha256"]), root)
     local = args.stage / "workstation/reports/local"
     route = Path("paper3-mission-graph-001/inputs/route.json")
     (root / route).parent.mkdir(parents=True)

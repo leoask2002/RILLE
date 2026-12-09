@@ -2,11 +2,11 @@
 
 Run this check in a workspace reserved for the authorized evaluator. The actor runs from its observation workspace and never receives the evaluator archive. Keep the restored data and individual score outputs in the evaluator workspace.
 
-Obtain these three original files from the project custodian using the approved access route for this submission. The [Paper 3 project handoff](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63) links to the controlled scoring source and other study artifacts.
+The [detached scorer source](paper3-v18-score-source.zip) is public. Obtain the two controlled input archives from the project custodian through the approved submission channel. The [Paper 3 project handoff](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63) lists the study artifacts.
 
 | Artifact | Contents |
 | --- | --- |
-| `SciTech-Paper3-v18-detached-score-runner.zip` or `score-kit.zip` | Frozen scorer, helper, and expected digests |
+| `paper3-v18-score-source.zip` | Frozen scorer, helper, and expected digests |
 | `sealed-observations-and-decisions.private.zip` | Sealed observation packets and controller decisions for 13 runs |
 | `evaluator-only.private.zip` | Evaluator route reference and independent transition journals |
 
@@ -25,7 +25,7 @@ Use appropriate paths to the three archives and a new output directory under an 
 
 ```powershell
 & $scorer -I -B benchmarks/scitech-paper3/restore_detached_scores.py `
-    --score-kit 'D:\review\source\SciTech-Paper3-v18-detached-score-runner.zip' `
+    --score-kit 'benchmarks/scitech-paper3/paper3-v18-score-source.zip' `
     --sealed-observations 'D:\review\observations\sealed-observations-and-decisions.private.zip' `
     --evaluator 'D:\review\evaluator\evaluator-only.private.zip' `
     --output 'D:\review\evaluator\v18-score-restore'
