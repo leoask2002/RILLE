@@ -1,15 +1,14 @@
 """Restore and verify Paper 3 V18 scores inside a detached evaluator workspace."""
 
 import argparse
+import json
+import subprocess
+import sys
 from contextlib import ExitStack
 from hashlib import file_digest, sha256
 from importlib.metadata import version
-import json
 from pathlib import Path
-import subprocess
-import sys
 from zipfile import ZipFile
-
 
 SCORE_KIT_SHA256 = {
     "373c0ba66c0b305b3ea9ba13e8502834019997ef503f585f21a3c7690e256d71",
@@ -33,6 +32,24 @@ def open_frozen_archive(stack, path, allowed, role):
     return stack.enter_context(ZipFile(stream)), digest
 
 
+def restore_figure_bytes(path, expected, attempt):
+    generated = path.read_bytes()
+    original_sha = sha256(generated).hexdigest()
+    if original_sha == expected:
+        return None
+    # The original scorer wrote its JSON with Windows text line endings.
+    if b"\r" not in generated:
+        archived = generated.replace(b"\n", b"\r\n")
+        if sha256(archived).hexdigest() == expected:
+            path.write_bytes(archived)
+            return {
+                "attempt": attempt,
+                "generated_sha256": original_sha,
+                "archived_sha256": expected,
+            }
+    raise SystemExit(f"Frozen figure inputs disagree for {attempt}")
+
+
 def verify_attempt(workspace, spec):
     attempt = workspace / spec["attempt"]
     runner = workspace / spec["runner"]
@@ -49,11 +66,10 @@ def verify_attempt(workspace, spec):
     if sha256(canonical).hexdigest() != spec["score_values_sha256"]:
         raise SystemExit(f"Frozen score values disagree for {spec['attempt']}")
     figure = attempt / "route-figure-data.json"
-    if sha256(figure.read_bytes()).hexdigest() != spec["figure_inputs_sha256"]:
-        raise SystemExit(f"Frozen figure inputs disagree for {spec['attempt']}")
+    restored = restore_figure_bytes(figure, spec["figure_inputs_sha256"], spec["attempt"])
     if score["delivered_packets"] != spec["observation_count"]:
         raise SystemExit(f"Frozen observation count disagrees for {spec['attempt']}")
-    return score["delivered_packets"]
+    return score["delivered_packets"], restored
 
 
 def main():
@@ -73,7 +89,9 @@ def main():
     if workspace.exists():
         parser.exit(2, "Choose a new evaluator-only output directory.\n")
     with ExitStack() as stack:
-        runner, runner_sha = open_frozen_archive(stack, args.score_kit, SCORE_KIT_SHA256, "Score kit")
+        runner, runner_sha = open_frozen_archive(
+            stack, args.score_kit, SCORE_KIT_SHA256, "Score kit"
+        )
         packets, packets_sha = open_frozen_archive(
             stack, args.sealed_observations, OBSERVATION_SHA256, "Sealed observations"
         )
@@ -87,8 +105,12 @@ def main():
 
     spec = read_json(workspace / "expected.json")
     count = 0
+    line_endings = []
     for run in spec["runs"]:
-        count += verify_attempt(workspace, run)
+        delivered, restored = verify_attempt(workspace, run)
+        count += delivered
+        if restored is not None:
+            line_endings.append(restored)
         print(f"{run['attempt']}: archived score and figure inputs match.", flush=True)
 
     receipt = {
@@ -104,6 +126,7 @@ def main():
         "archived_packets": count,
         "score_values_match_except": ["scorer_pid"],
         "figure_input_files_byte_exact": len(spec["runs"]),
+        "figure_input_line_endings_restored": line_endings,
     }
     with (workspace / "verification.json").open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(receipt, stream, indent=2)

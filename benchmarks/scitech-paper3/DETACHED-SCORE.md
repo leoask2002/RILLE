@@ -31,6 +31,6 @@ Use appropriate paths to the three archives and a new output directory under an 
     --output 'D:\review\evaluator\v18-score-restore'
 ```
 
-The launcher checks each archive SHA-256 before extraction, then runs the original scorers. A successful `verification.json` records 13 attempts, 3,566 archived packets and 13 byte-identical route-figure input files. The canonical score comparison excludes only the scorer process ID.
+The launcher checks each archive SHA-256 before extraction, then runs the original scorers. A successful `verification.json` records 13 attempts, 3,566 archived packets and 13 byte-identical route-figure input files. The canonical score comparison excludes only the scorer process ID. The [Linux receiver](LINUX-RECEIVER.md) verifies the same scores and restores the original figure-file line endings only when they reproduce the submitted file hash.
 
 Use the [Windows proposal receiver](WINDOWS-RECEIVER.md) to recompute positions from archived observations. Use the [fresh CUDA receipt](fresh-render-validation.json) for the independent check that starts from the native inputs and regenerates the observations.
