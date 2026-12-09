@@ -75,3 +75,16 @@ $env:OPENBLAS_NUM_THREADS = '1'
 ```
 
 The three regenerated PNGs match the archived source exports byte for byte. Figures 4–6 use those scientific inputs in a later submission layout. The PDF extractor returns the later layout as submitted, and the stereo check verifies all 4,225 cell centers across the two layouts, including 664 occupied cells and 5 rover-marker cells. For Figures 2 and 4–6, the exact final raster pixels are recoverable from the submitted PDF. The later composition sources remain unavailable. The three original area and stereo source exports above cover Figures 4–6.
+
+## Check the submitted Figures 4–6 against the regenerated exports
+
+Set `$extracted`, `$orbitalFigures`, and `$stereoFigure` to the directories containing the extracted submitted plate images and the three regenerated PNGs above. Use the same pinned Windows receiver environment used to regenerate the exports.
+
+```powershell
+& $receiverPython -I -B benchmarks/scitech-paper3/audit_figure04_06_lineage.py `
+  --extracted $extracted --orbital $orbitalFigures --stereo $stereoFigure
+```
+
+The script first checks all six exact input hashes. For the four orbital panels, it fits affine transforms using four fifths of the image matches and measures the remaining matches separately. Held-out inlier P95 is 0.54–0.71 px across the four panels. Seven Figure 4 track colors and five inset points have enough visible ink to check. The two Figure 5 proposal overlays also agree after allowing the submitted CNN-B color change. The four Figure 6 grayscale support masks match their corresponding source views at 0.939–0.967 intersection over union. For each mask, all three alternate views score lower. The [panel lineage receipt](figure04-06-lineage-validation.json) records the counts and differences.
+
+The four direct crop-and-affine resamplers tested reproduced only 60.2–72.6% of RGB pixels in the overlapping orbital panels. The affine fits and support masks verify source lineage and layout correspondence. Exact submitted pixels can be extracted from the PDF as above. Absolute lunar registration and the original later composition remain outside this check.
