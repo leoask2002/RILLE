@@ -1,0 +1,135 @@
+{
+  "opencv": "4.11.0",
+  "panels": {
+    "figure_4_tracks": {
+      "held_out_matches": 168,
+      "held_out_within_2_px": 166,
+      "held_out_inlier_p95_px": 0.7095995729868592,
+      "gray_correlation_in_overlap": 0.9984640764812697,
+      "best_exact_rgb_fraction_in_overlap_across_four_resamplers": 0.7264815834750864,
+      "overlays": {
+        "R01": {
+          "source_color_pixels": 4,
+          "check": "insufficient visible source ink"
+        },
+        "R02": {
+          "mapped_source_color_pixels": 1013,
+          "fraction_within_3_px": 0.9624876604146101
+        },
+        "R03": {
+          "mapped_source_color_pixels": 1221,
+          "fraction_within_3_px": 0.9860769860769861
+        },
+        "R04": {
+          "mapped_source_color_pixels": 2332,
+          "fraction_within_3_px": 0.9995711835334476
+        },
+        "R05": {
+          "mapped_source_color_pixels": 1998,
+          "fraction_within_3_px": 0.9944944944944945
+        },
+        "R06": {
+          "mapped_source_color_pixels": 967,
+          "fraction_within_3_px": 0.9648397104446742
+        },
+        "R07": {
+          "mapped_source_color_pixels": 2273,
+          "fraction_within_3_px": 1.0
+        },
+        "R08": {
+          "mapped_source_color_pixels": 1175,
+          "fraction_within_3_px": 1.0
+        }
+      }
+    },
+    "figure_4_inset": {
+      "held_out_matches": 9,
+      "held_out_within_2_px": 7,
+      "held_out_inlier_p95_px": 0.5682363212977267,
+      "gray_correlation_in_overlap": 0.9955442804889933,
+      "best_exact_rgb_fraction_in_overlap_across_four_resamplers": 0.6130125298620253,
+      "overlays": {
+        "R01": {
+          "source_color_pixels": 0,
+          "check": "insufficient visible source ink"
+        },
+        "R02": {
+          "mapped_source_color_pixels": 177,
+          "fraction_within_3_px": 1.0
+        },
+        "R03": {
+          "mapped_source_color_pixels": 177,
+          "fraction_within_3_px": 1.0
+        },
+        "R04": {
+          "mapped_source_color_pixels": 177,
+          "fraction_within_3_px": 1.0
+        },
+        "R05": {
+          "mapped_source_color_pixels": 177,
+          "fraction_within_3_px": 1.0
+        },
+        "R06": {
+          "mapped_source_color_pixels": 177,
+          "fraction_within_3_px": 1.0
+        },
+        "R07": {
+          "source_color_pixels": 0,
+          "check": "insufficient visible source ink"
+        },
+        "R08": {
+          "source_color_pixels": 0,
+          "check": "insufficient visible source ink"
+        }
+      }
+    },
+    "figure_5_cnnb": {
+      "held_out_matches": 136,
+      "held_out_within_2_px": 131,
+      "held_out_inlier_p95_px": 0.6605649999558456,
+      "gray_correlation_in_overlap": 0.9921424370019286,
+      "best_exact_rgb_fraction_in_overlap_across_four_resamplers": 0.629244175668439,
+      "overlays": {
+        "CNN-B": {
+          "mapped_source_color_pixels": 1222,
+          "fraction_within_3_px": 1.0
+        }
+      }
+    },
+    "figure_5_local": {
+      "held_out_matches": 148,
+      "held_out_within_2_px": 145,
+      "held_out_inlier_p95_px": 0.5370259091260218,
+      "gray_correlation_in_overlap": 0.9984829715518375,
+      "best_exact_rgb_fraction_in_overlap_across_four_resamplers": 0.6024797666867238,
+      "overlays": {
+        "local Censible": {
+          "mapped_source_color_pixels": 2675,
+          "fraction_within_3_px": 0.983177570093458
+        }
+      }
+    },
+    "figure_6_stereo_views": [
+      {
+        "view": 1,
+        "matched_mask_iou": 0.9579220888078623,
+        "next_best_mask_iou": 0.797898336033512
+      },
+      {
+        "view": 2,
+        "matched_mask_iou": 0.9670940053623228,
+        "next_best_mask_iou": 0.8006379299531409
+      },
+      {
+        "view": 3,
+        "matched_mask_iou": 0.9477106217424859,
+        "next_best_mask_iou": 0.79917448068554
+      },
+      {
+        "view": 4,
+        "matched_mask_iou": 0.938661258463521,
+        "next_best_mask_iou": 0.7957290264692687
+      }
+    ]
+  }
+}
