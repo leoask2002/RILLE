@@ -1,0 +1,20 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "submitted_pdf_page": 9,
+  "jpl_pdf_sha256": "8552192c3f060c43382518d94f13f0529e50693c70cb9283ff18d47604f4d85d",
+  "jpl_pdf_page": 6,
+  "verified_rows": {
+    "table_i_full": {
+      "mean_m": 0.36,
+      "p99_m": 0.93,
+      "over_5_m": 0,
+      "panoramas": 264
+    },
+    "table_iii_one_pair_max": {
+      "mean_m": 0.88,
+      "p99_m": 20.09,
+      "over_5_m": 6,
+      "panoramas": 264
+    }
+  }
+}
