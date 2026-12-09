@@ -4,14 +4,15 @@ This companion is keyed to *Autonomous Long-horizon Lunar Navigation Through Lat
 
 ## Quick check
 
-Use Python 3.12 or newer. From the repository root, run the first two checks without dependencies, a GPU, or an account. The third reproduces the paper’s seeded 20,000-resample interval and uses NumPy 2.2.6. Use py instead of python3 on Windows if required.
+Use Python 3.12 or newer. From the repository root, run the first two checks without dependencies, a GPU, or an account. A further dependency-free check reconstructs the supporting controls. The bootstrap script reproduces the paper’s seeded 20,000-resample interval and uses NumPy 2.2.6. Use py instead of python3 on Windows if required.
 
     python3 benchmarks/scitech-paper3/audit_submitted.py
     python3 benchmarks/scitech-paper3/audit_aggregates.py
+    python3 benchmarks/scitech-paper3/audit_supporting.py
     python3 -m pip install numpy==2.2.6
     python3 benchmarks/scitech-paper3/audit_bootstrap.py
 
-The first check uses the published scalar derivatives. The second checks the earlier matched replay, charged-sensing and held-scan controls. The third checks the equal-drive-weighted empirical distribution and whole-drive bootstrap stratified by prior-offset sign. See SHA256SUMS for individual package hashes. The arm order is frozen CNN-B, project-local Censible reproduction, and propagated prior.
+The first check uses the published scalar derivatives. The second checks the earlier matched replay, charged-sensing and held-scan controls. The supporting-controls script checks Table 9 from redacted receipt rows. The bootstrap script checks the equal-drive-weighted empirical distribution and whole-drive bootstrap stratified by prior-offset sign. See SHA256SUMS for individual package hashes. The arm order is frozen CNN-B, project-local Censible reproduction, and propagated prior.
 
 | Submitted evidence | Reproduction entry point |
 | --- | --- |
@@ -21,7 +22,7 @@ The first check uses the published scalar derivatives. The second checks the ear
 | Tables 2–3 and Fig. 3 | full-drive-summary.json, repeatability-per-drive.csv, centered-summary.csv and audit_submitted.py. The 5 m gate gives 1/1, 1/8 and 0/4 valid arrivals, respectively. The 200.013 m demonstration ended 1.363 m from the goal. |
 | Table 7 | Original Mars measurements from the published [Censible study](https://doi.org/10.1109/ICRA57147.2024.10611697), Tables I and III. |
 | Table 8 and Fig. 7 | proposal-errors-m.csv and audit_submitted.py. Each offset drive contributes equal weight. audit_bootstrap.py also reconstructs the 24.54–28.59 m interval for the conditional paired mean difference. |
-| Table 9 | Held-scan counts are available in figure-data/held-scan-controls.csv. The original learned-head, native-format adapter and held-branch receipts are part of the project evidence path below. |
+| Table 9 | Run audit_supporting.py against supporting-controls.json. It covers 6/6 short arrivals, 78 frozen feature deliveries, 492 ready native camera windows, the held branch arms, and the paired scan outcomes. It pins the underlying project receipts by SHA-256. |
 
 The proposal comparison uses one simulated Chang’e-4 development geography. Neither localization frontend applied a map-position update on the 200 m course. Endpoint outcomes belong to the shared D* Lite controller. This run uses time-delivered stereo and LiDAR, a kinematic executor, and detached scoring. The 200 m course has zero native wheel, IMU or contact-qualified steps.
 
@@ -36,3 +37,5 @@ The [Paper 3 project evidence page](https://app.notion.com/p/43026b72ec87808c8d2
 The [Atlas-039 install guide](../../docs/atlas039-reproduction.md) specifies the frozen scene, tile installer, SHA-256 validation and runtime. Exact replay also needs the route, calibrated stereo and LiDAR packs, registered orbital intensity and elevation, frozen A48 and three CNN-B rankers, baseline implementation, matched inputs and the approved detached scorer. Install the map and verify its manifest before running the renderer. Restore the pinned replay environments and the original control schedule using the 200 m reproduction guide in the Paper 3 evidence page. Run the actor against observations only, seal its predictions and commands, then run the independent scorer with separately mounted renderer reference. The frozen single-drive, eight-offset, and four-centered rosters have distinct outputs and should retain separate denominators.
 
 The release currently verifies the scalar claims above from published derivatives. The full Atlas-039 asset release, model and sensor restore, and bit-for-bit end-to-end replay require the controlled artifacts. An archive digest identifies the recorded bytes. GPU reproducibility requires a run on the target runtime.
+
+For the controlled scoring restore, the owners verified a fresh archive extraction against 13 original attempts and 3,566 sealed packets. Every score field matched except the scorer process ID, and all 13 figure-input files matched byte-for-byte. All 4,089 full Atlas-039 files were checked against the original freeze manifest. Exact fresh simulator rendering remains a separate check.
