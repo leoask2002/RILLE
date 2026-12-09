@@ -1,0 +1,87 @@
+{
+  "scope": "Arithmetic check on the 3,099 archived beliefs with fixed commands. Detached scores were validated separately.",
+  "windows_strict_binary64": {
+    "python": "3.12.14",
+    "attempts": 13,
+    "exact_boundaries": 3099
+  },
+  "ubuntu": {
+    "release": "24.04.5 LTS",
+    "strict_command_belief_guest_exit": 1,
+    "detached_scores_matched": 13,
+    "detached_packets": 3566,
+    "detached_figure_inputs_byte_exact": 13,
+    "detached_guest_receipt_sha256": "06169a093d57d9c18d18aa36dde672c7eea325da2b8a184c316979cb4de0a9c0",
+    "diagnostic_guest_receipt_sha256": "ff7a6cfbe3462766b9dbafb59893667a0f473bc42959cf9ce94ee25035a26722",
+    "os": "linux",
+    "python": "3.12.3",
+    "stock_math": {
+      "attempts": 13,
+      "belief_boundaries": 3099,
+      "different_boundaries": 153,
+      "different_attempts": [
+        "rover-07"
+      ],
+      "max_horizontal_delta_m": 1.9984014443252818e-15,
+      "max_heading_delta_rad": 0.0,
+      "first_difference": {
+        "attempt": "rover-07",
+        "component_deltas_e_n_yaw": [
+          0.0,
+          4.440892098500626e-16,
+          0.0
+        ]
+      }
+    },
+    "decimal_reference_trig": {
+      "attempts": 13,
+      "belief_boundaries": 3099,
+      "different_boundaries": 153,
+      "different_attempts": [
+        "rover-07"
+      ],
+      "max_horizontal_delta_m": 1.9984014443252818e-15,
+      "max_heading_delta_rad": 0.0,
+      "first_difference": {
+        "attempt": "rover-07",
+        "component_deltas_e_n_yaw": [
+          0.0,
+          4.440892098500626e-16,
+          0.0
+        ]
+      }
+    }
+  },
+  "windows_math_diagnostic": {
+    "os": "win32",
+    "python": "3.12.14",
+    "stock_math": {
+      "attempts": 13,
+      "belief_boundaries": 3099,
+      "different_boundaries": 0,
+      "different_attempts": [],
+      "max_horizontal_delta_m": 0,
+      "max_heading_delta_rad": 0,
+      "first_difference": null
+    },
+    "decimal_reference_trig": {
+      "attempts": 13,
+      "belief_boundaries": 3099,
+      "different_boundaries": 153,
+      "different_attempts": [
+        "rover-07"
+      ],
+      "max_horizontal_delta_m": 1.9984014443252818e-15,
+      "max_heading_delta_rad": 0.0,
+      "first_difference": {
+        "attempt": "rover-07",
+        "component_deltas_e_n_yaw": [
+          0.0,
+          4.440892098500626e-16,
+          0.0
+        ]
+      }
+    }
+  },
+  "reference_trigonometry": "Direct Decimal sine and cosine series at 90 and 130 digits yielded the same rounded binary64 results at every used angle."
+}
