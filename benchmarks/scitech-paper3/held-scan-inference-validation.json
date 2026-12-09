@@ -1,0 +1,19 @@
+{
+  "scope": "Apollo west held scan policy from captured stationary fork observations, followed by separate geometry scoring",
+  "actor_source_sha256": "43e9eb1c4e38e6126502080fd1202b358b06a04187e0f46c1c1351126ba61d58",
+  "controlled_actor_intake_sha256": "03258be6ff3a6441dc507e82f0d962430a4c0eaf7e20cd469e31754982b67980",
+  "stereo_lidar_contexts": 32,
+  "stationary_forks": 8,
+  "geographic_blocks": 1,
+  "assignments": 1536,
+  "regenerated_vote_and_turn_tape_sha256": "622688c3ba3f516023dec029fef88a4cace398d3e586642ee8eee3d3f1ea098b",
+  "tape_matched_second_local_execution_byte_for_byte": true,
+  "fresh_scan_outputs_sha256": {
+    "scan-attempts.csv": "ed6739cef14c56465f9c21c901f162b0c042e45589e075f29f78802193d29382",
+    "scan-scorecard.csv": "f57b0345f331aea8a181b0e5ff3a9400fd395dda57a68e1af789a8add2d39004",
+    "scan-paired-controls.json": "c66ab9a0bd44b79c622c10a81d0cf91322149c406f7892a2b2e7ccd3f38fe3c9"
+  },
+  "wrong_command_exit_code": 1,
+  "wrong_command_produced_scan_scorecard": false,
+  "regional_control_scope": "Archived responses only, verified alongside both evaluator invocations"
+}

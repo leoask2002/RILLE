@@ -121,7 +121,7 @@ def regional(inputs, output):
     write_csv(output / "regional-scorecard.csv", aggregate_regional(rows))
 
 
-def held_scan(inputs, output):
+def held_scan(inputs, output, replies=None):
     archived = read_csv(inputs / "attempts.csv")
     anchors = {row["anchor_id"]: row for row in load(inputs / "geometry.json")["roles"]["transfer"]}
     require(
@@ -141,13 +141,29 @@ def held_scan(inputs, output):
         )
         for case in cases:
             i = int(case["case"])
+            pre, post = packet(before, i), packet(after, i)
+            heading = int(truth["heading_mode"][i])
             scanned, correct = flag(case["scanned"]), flag(case["heading_correct"])
             require(case["status"] == "completed", "Archived scan attempt was incomplete")
+            reply = None
+            if replies is not None:
+                reply = replies.pop((method, i))
+                vote = reply["vote"]
+                turn = reply["turn"]
+                require(
+                    set(vote) == {"action", "decision_ns"}
+                    and vote["action"] in ("scan", "skip")
+                    and vote["decision_ns"] == pre["decision_ns"]
+                    and set(turn) == {"command", "heading"}
+                    and type(turn["heading"]) is int
+                    and turn["heading"] in (0, 1),
+                    "Invalid fresh actor response",
+                )
+                scanned, correct = vote["action"] == "scan", turn["heading"] == heading
             require(
                 method not in ("always_scan", "never_scan") or scanned == (method == "always_scan"),
                 "Frozen baseline vote changed",
             )
-            pre, post = packet(before, i), packet(after, i)
             exchange = ScanExchange(pre, post)
             exchange.commit(
                 {"action": "scan" if scanned else "skip", "decision_ns": pre["decision_ns"]}
@@ -158,12 +174,15 @@ def held_scan(inputs, output):
                 (released is not None) == scanned, "Scan release did not follow the sealed vote"
             )
             fork = str(truth["anchor_group"][i])
-            heading = int(truth["heading_mode"][i])
             goal = pre["goal_side"]
-            # The v3 held receipt kept correctness for the binary heading rather
-            # than an independent reply tape. Reconstruct that label for scoring.
+            # Correctness plus binary truth identifies the actor heading in the archived path.
             inferred = heading if correct else 1 - heading
             reached, miss, executed = terminal(anchors[fork], heading, inferred, goal)
+            if reply is not None:
+                require(
+                    reply["turn"]["command"] == executed,
+                    "New command disagrees with checked branch",
+                )
             peer, axis = i ^ 1, int(scanned)
             require(
                 links[peer]["query_packet"] == links[i]["query_packet"]
@@ -200,6 +219,7 @@ def held_scan(inputs, output):
                 }
             )
     require(len(archived) == len(rows) == 1536, "Paid scan attempt count changed")
+    require(not replies, "The supplied actor tape contains extra cases")
     write_csv(output / "scan-attempts.csv", rows)
     write_csv(output / "scan-scorecard.csv", aggregate_scan(rows, len(anchors)))
     write_json(output / "scan-paired-controls.json", paired_scan(rows))
@@ -209,15 +229,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fresh-actor-tape", type=Path)
     args = parser.parse_args()
     inputs = restore(args.archive, args.output)
     regional(inputs / "regional", args.output)
-    held_scan(inputs / "scan", args.output)
+    replies = None
+    if args.fresh_actor_tape is not None:
+        tape = load(args.fresh_actor_tape)
+        replies = {(row["method"], row["case"]): row for row in tape}
+        require(len(tape) == len(replies) == 1536, "Expected 1,536 unique actor responses")
+    held_scan(inputs / "scan", args.output, replies)
     for filename, digest in PINS["outputs"].items():
         require(sha(args.output / filename) == digest, f"Different re-scored output: {filename}")
-    print(
-        "Exact score and attempt files for 216 scheduled scans and 1,536 held scan-policy assignments."
-    )
+    source = "fresh" if args.fresh_actor_tape is not None else "archived"
+    print(f"Exact regional score files and 1,536 {source} held scan-policy scores.")
 
 
 if __name__ == "__main__":

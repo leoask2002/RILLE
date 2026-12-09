@@ -2,6 +2,8 @@
 
 Reproduce the held branch-selection and scan-policy scorecards reported in Table 9 and Fig. 9. The [detached verifier](verify_held_controls.py) reads the sealed historic attempt records and separately restored geometry. It recomputes endpoint errors, success and timing under the original geometric scorer, then verifies the two attempt CSVs, two aggregate CSVs and paired-control JSON byte for byte.
 
+The [separate actor replay](HELD-SCAN-INFERENCE.md) regenerates the 1,536 scan-policy decisions from the captured observations before scoring. This page also preserves the archive-only scoring workflow.
+
 ## Inputs and run
 
 Use the [detached-score Windows environment](DETACHED-SCORE.md) with CPython 3.12.14 and NumPy 2.2.6. Ask the evaluator custodian for `SciTech-Paper3-v18-held-controls-evaluator-only.private.zip` through the approved submission channel. Its SHA-256 is `843c5351942586d16dcfce54434c67dc891c7062420fce0f00d7144163a69a7c`. The archive has 14 files, including separate geometry, original attempt records, saved regional turn replies and the frozen scan pairs. Its inputs and original output pins are listed in [the manifest](held-control-pins.json). Keep this archive and the restored outputs in the evaluator workspace.
