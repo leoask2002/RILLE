@@ -1,0 +1,459 @@
+{
+  "schema": "rille.scitech-paper3.figure10-fresh-rtx-replay-crosscheck/1",
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "archived_source_commit": "541f155db2b247d26babb2e263cf99e1774c3506",
+  "rerun_checkout_commit": "a9d3dd93d90d66ee026033a75ef946c6a03c16fd",
+  "renderer_and_helper_source_diff_files": 0,
+  "isaac_sim": "5.1.0.0",
+  "rtx_gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "driver_version": "610.74",
+  "matched_configuration": [
+    "state",
+    "source_trace_sha256",
+    "scene",
+    "isaac_version",
+    "smoke",
+    "render_resolution_px",
+    "rendered_frames",
+    "onboard_images",
+    "onboard_resolution_px",
+    "fixed_sun",
+    "renderer",
+    "front_facing_opening",
+    "clean_shutdown",
+    "experience_sha256"
+  ],
+  "source_trace_sha256": "be734ec23143ae9a432b1bf2ce941abd8235ce4421e0ca0082dee70cc860cbd4",
+  "scene_sha256": "e192f744fd6346110b152e005eba4cd40d8f4048fbb4796d0912af36ffd2e1dc",
+  "comparison_cases": {
+    "archived-vs-fresh-01": {
+      "local_evidence_sha256": "ed76a235984c2de81ae4d09d6991eaeb639e3cdf4aa1ccf8decb09765212d49b",
+      "archived_manifest_sha256": "16b15ec9f73b9c5ff6f3cd1b4cb9a5ee07783492138dee5cd96d8fdc81fce1af",
+      "fresh_manifest_sha256": "d102603811a0c418ad34869504d5d9ab9fc4e29b06ff10e5b9673d5e31bc111b",
+      "exterior_frames": 432,
+      "exact_exterior_pngs": 0,
+      "onboard_images": 12,
+      "exact_onboard_pngs": 0,
+      "timeline_exact_rows": {
+        "sequence": 432,
+        "source_index": 432,
+        "solver_tick": 432,
+        "delivery_ns": 432,
+        "imu_acquisition_ns": 432,
+        "eye_enu_m": 432,
+        "target_enu_m": 432,
+        "camera_matrix_max_error": 432
+      },
+      "figure10_exterior": {
+        "sequence": 14,
+        "solver_tick": 240,
+        "delivery_ns": 1200000000,
+        "source_png_sha256_archived": "57ad958131723523917de8663577dc9397de3ce456c866a87ddd9440eb4e1ac3",
+        "source_png_sha256_fresh": "a815d75a2cf3b41ea5ae7d101894d03378c859a67dbc7507a0be8f1187bdcc1b",
+        "same_png_bytes": false,
+        "full_frame": {
+          "size_px": [
+            1920,
+            1080
+          ],
+          "archived_rgb_sha256": "564a8bce61b9e80ff2f5e6358337f270e6703730e28878f1e701f2a759554e38",
+          "fresh_rgb_sha256": "1eab0a115e02ab468328e050e3fd9d21dfe76fbbd96a6455e27b0362fb641f5d",
+          "same_rgb": false,
+          "pixels_changed": 391755,
+          "mean_absolute_channel_error": 0.15774932484567902,
+          "p95_pixel_max_error": 1.0,
+          "max_channel_error": 97
+        },
+        "crop": {
+          "size_px": [
+            1676,
+            894
+          ],
+          "archived_rgb_sha256": "ad6f33a15072c8d789c17929657d3f4381e6bc92419be504f1863ed79489ff3d",
+          "fresh_rgb_sha256": "dad43eb8274a0933df2efe40c9d5cdbd33b07c76da2b962190a0d089ce2e7c60",
+          "same_rgb": false,
+          "pixels_changed": 338578,
+          "mean_absolute_channel_error": 0.19733341164200832,
+          "p95_pixel_max_error": 1.0,
+          "max_channel_error": 97
+        }
+      },
+      "guard": {
+        "exit_code": 0,
+        "elapsed_s": 139.00491590000456,
+        "admission_mode": "correctness",
+        "initial_gpu": {
+          "background_gpu_percent": 0,
+          "used_mib": 1662.90625,
+          "free_mib": 22800.09375
+        },
+        "peak_sampled_vram_mib": 5491.2734375,
+        "peak_sampled_temperature_c": 64
+      },
+      "sampled_exterior_rgb_checks": {
+        "1": {
+          "mean_absolute_channel_error": 0.12466435185185185,
+          "max_channel_error": 60
+        },
+        "25": {
+          "mean_absolute_channel_error": 0.14614197530864198,
+          "max_channel_error": 38
+        },
+        "49": {
+          "mean_absolute_channel_error": 0.13047228652263373,
+          "max_channel_error": 60
+        },
+        "73": {
+          "mean_absolute_channel_error": 0.159150591563786,
+          "max_channel_error": 76
+        },
+        "97": {
+          "mean_absolute_channel_error": 0.1040354938271605,
+          "max_channel_error": 86
+        },
+        "121": {
+          "mean_absolute_channel_error": 0.09725180041152263,
+          "max_channel_error": 57
+        },
+        "145": {
+          "mean_absolute_channel_error": 0.23878231095679012,
+          "max_channel_error": 70
+        },
+        "169": {
+          "mean_absolute_channel_error": 0.15600597993827162,
+          "max_channel_error": 70
+        },
+        "193": {
+          "mean_absolute_channel_error": 0.1383325295781893,
+          "max_channel_error": 64
+        },
+        "217": {
+          "mean_absolute_channel_error": 0.11049366640946502,
+          "max_channel_error": 32
+        },
+        "241": {
+          "mean_absolute_channel_error": 0.15345727237654322,
+          "max_channel_error": 36
+        },
+        "265": {
+          "mean_absolute_channel_error": 0.13650205761316872,
+          "max_channel_error": 71
+        },
+        "289": {
+          "mean_absolute_channel_error": 0.8650247556584362,
+          "max_channel_error": 104
+        },
+        "313": {
+          "mean_absolute_channel_error": 0.17264242541152264,
+          "max_channel_error": 37
+        },
+        "337": {
+          "mean_absolute_channel_error": 0.15005963863168725,
+          "max_channel_error": 91
+        },
+        "361": {
+          "mean_absolute_channel_error": 0.1896627443415638,
+          "max_channel_error": 37
+        },
+        "385": {
+          "mean_absolute_channel_error": 0.07616078317901234,
+          "max_channel_error": 38
+        },
+        "409": {
+          "mean_absolute_channel_error": 0.07734230324074073,
+          "max_channel_error": 42
+        },
+        "432": {
+          "mean_absolute_channel_error": 0.07577707047325102,
+          "max_channel_error": 37
+        }
+      }
+    },
+    "archived-vs-fresh-02": {
+      "local_evidence_sha256": "e6c503e5fc8af985d43a1a0801b9a150646e1496f6df989dd284261691d94530",
+      "archived_manifest_sha256": "16b15ec9f73b9c5ff6f3cd1b4cb9a5ee07783492138dee5cd96d8fdc81fce1af",
+      "fresh_manifest_sha256": "769ee2f24c2b91fc7c73c15ccd99c4860efdde1e217414084ecedf53fdda1ec1",
+      "exterior_frames": 432,
+      "exact_exterior_pngs": 0,
+      "onboard_images": 12,
+      "exact_onboard_pngs": 0,
+      "timeline_exact_rows": {
+        "sequence": 432,
+        "source_index": 432,
+        "solver_tick": 432,
+        "delivery_ns": 432,
+        "imu_acquisition_ns": 432,
+        "eye_enu_m": 432,
+        "target_enu_m": 432,
+        "camera_matrix_max_error": 432
+      },
+      "figure10_exterior": {
+        "sequence": 14,
+        "solver_tick": 240,
+        "delivery_ns": 1200000000,
+        "source_png_sha256_archived": "57ad958131723523917de8663577dc9397de3ce456c866a87ddd9440eb4e1ac3",
+        "source_png_sha256_fresh": "796fa3967120b24b671661260365e09aab88240d1ccc25f39b6c75eb392f8d8d",
+        "same_png_bytes": false,
+        "full_frame": {
+          "size_px": [
+            1920,
+            1080
+          ],
+          "archived_rgb_sha256": "564a8bce61b9e80ff2f5e6358337f270e6703730e28878f1e701f2a759554e38",
+          "fresh_rgb_sha256": "78f9392ae20f0d90ef0814a70bd027b376c43704c9d3088c70f45c4c0e0bfd61",
+          "same_rgb": false,
+          "pixels_changed": 368949,
+          "mean_absolute_channel_error": 0.13960615997942386,
+          "p95_pixel_max_error": 1.0,
+          "max_channel_error": 106
+        },
+        "crop": {
+          "size_px": [
+            1676,
+            894
+          ],
+          "archived_rgb_sha256": "ad6f33a15072c8d789c17929657d3f4381e6bc92419be504f1863ed79489ff3d",
+          "fresh_rgb_sha256": "7f40405e73dc8938c558831eb283d8bc4d1189667ae698aec3287f52afa426b6",
+          "same_rgb": false,
+          "pixels_changed": 317871,
+          "mean_absolute_channel_error": 0.17327218137712924,
+          "p95_pixel_max_error": 1.0,
+          "max_channel_error": 106
+        }
+      },
+      "guard": {
+        "exit_code": 0,
+        "elapsed_s": 78.47420870000497,
+        "admission_mode": "correctness",
+        "initial_gpu": {
+          "background_gpu_percent": 0,
+          "used_mib": 1642.71875,
+          "free_mib": 22820.28125
+        },
+        "peak_sampled_vram_mib": 5493.4609375,
+        "peak_sampled_temperature_c": 68
+      },
+      "sampled_exterior_rgb_checks": {
+        "1": {
+          "mean_absolute_channel_error": 0.10681102109053497,
+          "max_channel_error": 59
+        },
+        "25": {
+          "mean_absolute_channel_error": 0.13178610468106997,
+          "max_channel_error": 60
+        },
+        "49": {
+          "mean_absolute_channel_error": 0.12687789351851853,
+          "max_channel_error": 59
+        },
+        "73": {
+          "mean_absolute_channel_error": 0.4794172775205761,
+          "max_channel_error": 75
+        },
+        "97": {
+          "mean_absolute_channel_error": 0.10157616383744857,
+          "max_channel_error": 64
+        },
+        "121": {
+          "mean_absolute_channel_error": 0.08351353523662551,
+          "max_channel_error": 54
+        },
+        "145": {
+          "mean_absolute_channel_error": 0.16290605709876543,
+          "max_channel_error": 52
+        },
+        "169": {
+          "mean_absolute_channel_error": 0.25913114068930043,
+          "max_channel_error": 70
+        },
+        "193": {
+          "mean_absolute_channel_error": 0.19586098251028808,
+          "max_channel_error": 30
+        },
+        "217": {
+          "mean_absolute_channel_error": 0.10161538708847737,
+          "max_channel_error": 28
+        },
+        "241": {
+          "mean_absolute_channel_error": 0.10668418852880658,
+          "max_channel_error": 40
+        },
+        "265": {
+          "mean_absolute_channel_error": 0.13607269161522634,
+          "max_channel_error": 35
+        },
+        "289": {
+          "mean_absolute_channel_error": 0.12681825488683127,
+          "max_channel_error": 38
+        },
+        "313": {
+          "mean_absolute_channel_error": 0.11002250514403292,
+          "max_channel_error": 39
+        },
+        "337": {
+          "mean_absolute_channel_error": 0.1323945473251029,
+          "max_channel_error": 98
+        },
+        "361": {
+          "mean_absolute_channel_error": 0.08296778549382716,
+          "max_channel_error": 64
+        },
+        "385": {
+          "mean_absolute_channel_error": 0.07633005401234567,
+          "max_channel_error": 40
+        },
+        "409": {
+          "mean_absolute_channel_error": 0.0767382008744856,
+          "max_channel_error": 45
+        },
+        "432": {
+          "mean_absolute_channel_error": 0.09812805426954732,
+          "max_channel_error": 35
+        }
+      }
+    },
+    "fresh-01-vs-fresh-02": {
+      "local_evidence_sha256": "508df798e2873d62def53e421cf3187ae3f730601e3ac03ab7220b77650ba3e3",
+      "archived_manifest_sha256": "d102603811a0c418ad34869504d5d9ab9fc4e29b06ff10e5b9673d5e31bc111b",
+      "fresh_manifest_sha256": "769ee2f24c2b91fc7c73c15ccd99c4860efdde1e217414084ecedf53fdda1ec1",
+      "exterior_frames": 432,
+      "exact_exterior_pngs": 0,
+      "onboard_images": 12,
+      "exact_onboard_pngs": 0,
+      "timeline_exact_rows": {
+        "sequence": 432,
+        "source_index": 432,
+        "solver_tick": 432,
+        "delivery_ns": 432,
+        "imu_acquisition_ns": 432,
+        "eye_enu_m": 432,
+        "target_enu_m": 432,
+        "camera_matrix_max_error": 432
+      },
+      "figure10_exterior": {
+        "sequence": 14,
+        "solver_tick": 240,
+        "delivery_ns": 1200000000,
+        "source_png_sha256_archived": "a815d75a2cf3b41ea5ae7d101894d03378c859a67dbc7507a0be8f1187bdcc1b",
+        "source_png_sha256_fresh": "796fa3967120b24b671661260365e09aab88240d1ccc25f39b6c75eb392f8d8d",
+        "same_png_bytes": false,
+        "full_frame": {
+          "size_px": [
+            1920,
+            1080
+          ],
+          "archived_rgb_sha256": "1eab0a115e02ab468328e050e3fd9d21dfe76fbbd96a6455e27b0362fb641f5d",
+          "fresh_rgb_sha256": "78f9392ae20f0d90ef0814a70bd027b376c43704c9d3088c70f45c4c0e0bfd61",
+          "same_rgb": false,
+          "pixels_changed": 315654,
+          "mean_absolute_channel_error": 0.11352510931069959,
+          "p95_pixel_max_error": 1.0,
+          "max_channel_error": 63
+        },
+        "crop": {
+          "size_px": [
+            1676,
+            894
+          ],
+          "archived_rgb_sha256": "dad43eb8274a0933df2efe40c9d5cdbd33b07c76da2b962190a0d089ce2e7c60",
+          "fresh_rgb_sha256": "7f40405e73dc8938c558831eb283d8bc4d1189667ae698aec3287f52afa426b6",
+          "same_rgb": false,
+          "pixels_changed": 270223,
+          "mean_absolute_channel_error": 0.1398250335036547,
+          "p95_pixel_max_error": 1.0,
+          "max_channel_error": 63
+        }
+      },
+      "guard": {
+        "exit_code": 0,
+        "elapsed_s": 78.47420870000497,
+        "admission_mode": "correctness",
+        "initial_gpu": {
+          "background_gpu_percent": 0,
+          "used_mib": 1642.71875,
+          "free_mib": 22820.28125
+        },
+        "peak_sampled_vram_mib": 5493.4609375,
+        "peak_sampled_temperature_c": 68
+      },
+      "sampled_exterior_rgb_checks": {
+        "1": {
+          "mean_absolute_channel_error": 0.08401748971193415,
+          "max_channel_error": 57
+        },
+        "25": {
+          "mean_absolute_channel_error": 0.12188769933127572,
+          "max_channel_error": 59
+        },
+        "49": {
+          "mean_absolute_channel_error": 0.12052019032921811,
+          "max_channel_error": 46
+        },
+        "73": {
+          "mean_absolute_channel_error": 0.4779962384259259,
+          "max_channel_error": 75
+        },
+        "97": {
+          "mean_absolute_channel_error": 0.1076856674382716,
+          "max_channel_error": 85
+        },
+        "121": {
+          "mean_absolute_channel_error": 0.09725067515432098,
+          "max_channel_error": 56
+        },
+        "145": {
+          "mean_absolute_channel_error": 0.22134950488683128,
+          "max_channel_error": 53
+        },
+        "169": {
+          "mean_absolute_channel_error": 0.25095566486625515,
+          "max_channel_error": 65
+        },
+        "193": {
+          "mean_absolute_channel_error": 0.19934654706790123,
+          "max_channel_error": 64
+        },
+        "217": {
+          "mean_absolute_channel_error": 0.11089409722222222,
+          "max_channel_error": 31
+        },
+        "241": {
+          "mean_absolute_channel_error": 0.15418627829218107,
+          "max_channel_error": 40
+        },
+        "265": {
+          "mean_absolute_channel_error": 0.1370555234053498,
+          "max_channel_error": 77
+        },
+        "289": {
+          "mean_absolute_channel_error": 0.862278967335391,
+          "max_channel_error": 107
+        },
+        "313": {
+          "mean_absolute_channel_error": 0.16754211676954733,
+          "max_channel_error": 30
+        },
+        "337": {
+          "mean_absolute_channel_error": 0.14997154706790122,
+          "max_channel_error": 96
+        },
+        "361": {
+          "mean_absolute_channel_error": 0.18966692386831277,
+          "max_channel_error": 64
+        },
+        "385": {
+          "mean_absolute_channel_error": 0.07624276620370371,
+          "max_channel_error": 37
+        },
+        "409": {
+          "mean_absolute_channel_error": 0.07628086419753087,
+          "max_channel_error": 31
+        },
+        "432": {
+          "mean_absolute_channel_error": 0.09894209747942387,
+          "max_channel_error": 37
+        }
+      }
+    }
+  }
+}
