@@ -1,0 +1,316 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "scope": "Fresh CUDA rerender of the submitted RILLE 1 kinematic 200 m campaign on the same RTX 5090 Laptop GPU and frozen inputs, with detached CPU scoring.",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "renderer_warp_version": "1.8.1"
+  },
+  "fresh_rendered_and_scored_runs": 13,
+  "same_plan_runs": 13,
+  "byte_identical_sensor_packets": 3566,
+  "identical_proposal_rows_both_frontends": 494,
+  "motion_sensor_clock_and_score_match_runs": 13,
+  "charged_time": "All differences equal the differences in measured frontend processing charges. The simulated acquisition and delivery clocks match exactly.",
+  "diagnostics": {
+    "idle_admission_refusals": 2,
+    "admitted_reset_timeout": 1,
+    "separate_fresh_reset_probe": "passed and matched first sensor bytes; pinned source unchanged"
+  },
+  "demonstration": {
+    "fresh_packets": 211,
+    "matching_packets": {
+      "packet_id": 211,
+      "motion_and_guard": 211,
+      "simulation_clocks": 211,
+      "sensor_bytes": 211,
+      "calibration": 211
+    },
+    "total_travel_m": 200.01315151264137,
+    "goal_error_m": 1.3630183328873873,
+    "fresh_trace_sha256": "cb9c6c1c1da539d41b06731ff368ca9f87df0209effdc37f69ed4d9a524fd3b9",
+    "proposals": 20,
+    "charge_accounting": {
+      "archive": {
+        "sensor_delivery_ns": 2626364392613,
+        "inference_charge_ns": 11117992300,
+        "mission_charge_ns": 2637482384913
+      },
+      "fresh": {
+        "sensor_delivery_ns": 2626364392613,
+        "inference_charge_ns": 8887926200,
+        "mission_charge_ns": 2635252318813
+      },
+      "fresh_minus_archive_ns": -2230066100
+    }
+  },
+  "offset_and_centered": [
+    {
+      "attempt": "rover-01",
+      "group": "offset",
+      "plan_match": true,
+      "fresh_packets": 428,
+      "matching_packets": {
+        "id": 428,
+        "sensor": 428,
+        "motion": 428,
+        "calibration": 428,
+        "clock": 428
+      },
+      "archived_proposal_rows": 78,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 17151187800,
+      "measured_inference_delta_ns": 17151187800,
+      "fresh_goal_error_m": 106.30265941787242,
+      "fresh_arrival": false,
+      "fresh_false_declaration": false,
+      "fresh_trace_sha256": "f46b593ee53425638b6af10357009a399c228390cf2371d26331dc10b79bd139"
+    },
+    {
+      "attempt": "rover-02",
+      "group": "offset",
+      "plan_match": true,
+      "fresh_packets": 205,
+      "matching_packets": {
+        "id": 205,
+        "sensor": 205,
+        "motion": 205,
+        "calibration": 205,
+        "clock": 205
+      },
+      "archived_proposal_rows": 19,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 5097593300,
+      "measured_inference_delta_ns": 5097593300,
+      "fresh_goal_error_m": 9.320556866967642,
+      "fresh_arrival": false,
+      "fresh_false_declaration": true,
+      "fresh_trace_sha256": "b2268d8b7287535681367caa44f1f7ff55543aae41b5c09f942e63459f0c8166"
+    },
+    {
+      "attempt": "rover-03",
+      "group": "offset",
+      "plan_match": true,
+      "fresh_packets": 212,
+      "matching_packets": {
+        "id": 212,
+        "sensor": 212,
+        "motion": 212,
+        "calibration": 212,
+        "clock": 212
+      },
+      "archived_proposal_rows": 20,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 5376958600,
+      "measured_inference_delta_ns": 5376958600,
+      "fresh_goal_error_m": 2.636739907418131,
+      "fresh_arrival": true,
+      "fresh_false_declaration": false,
+      "fresh_trace_sha256": "7be1afbb39841ac7be0bc05a29b31ccd3911f57f779eb5df238363406f5453ca"
+    },
+    {
+      "attempt": "rover-04",
+      "group": "offset",
+      "plan_match": true,
+      "fresh_packets": 204,
+      "matching_packets": {
+        "id": 204,
+        "sensor": 204,
+        "motion": 204,
+        "calibration": 204,
+        "clock": 204
+      },
+      "archived_proposal_rows": 19,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 5367404300,
+      "measured_inference_delta_ns": 5367404300,
+      "fresh_goal_error_m": 8.060473886099716,
+      "fresh_arrival": false,
+      "fresh_false_declaration": true,
+      "fresh_trace_sha256": "a446b017f583b8f5f7c0241e195e98f299ce4486f6fb9674fb226d31ffff16a0"
+    },
+    {
+      "attempt": "rover-05",
+      "group": "offset",
+      "plan_match": true,
+      "fresh_packets": 213,
+      "matching_packets": {
+        "id": 213,
+        "sensor": 213,
+        "motion": 213,
+        "calibration": 213,
+        "clock": 213
+      },
+      "archived_proposal_rows": 20,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 5492300400,
+      "measured_inference_delta_ns": 5492300400,
+      "fresh_goal_error_m": 5.886718048071231,
+      "fresh_arrival": false,
+      "fresh_false_declaration": true,
+      "fresh_trace_sha256": "75f7784263758b2e21ff4f77b09d435c283b4c7e9adfb1b9173cbb970862e2cc"
+    },
+    {
+      "attempt": "rover-06",
+      "group": "offset",
+      "plan_match": true,
+      "fresh_packets": 205,
+      "matching_packets": {
+        "id": 205,
+        "sensor": 205,
+        "motion": 205,
+        "calibration": 205,
+        "clock": 205
+      },
+      "archived_proposal_rows": 19,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 5334864200,
+      "measured_inference_delta_ns": 5334864200,
+      "fresh_goal_error_m": 11.18786417293871,
+      "fresh_arrival": false,
+      "fresh_false_declaration": true,
+      "fresh_trace_sha256": "a9756da47808609f46d28cd3e78c146f79573ac4ef07109ec24f11f12dc487ec"
+    },
+    {
+      "attempt": "rover-07",
+      "group": "offset",
+      "plan_match": true,
+      "fresh_packets": 427,
+      "matching_packets": {
+        "id": 427,
+        "sensor": 427,
+        "motion": 427,
+        "calibration": 427,
+        "clock": 427
+      },
+      "archived_proposal_rows": 83,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 18879886400,
+      "measured_inference_delta_ns": 18879886400,
+      "fresh_goal_error_m": 33.76964403383748,
+      "fresh_arrival": false,
+      "fresh_false_declaration": false,
+      "fresh_trace_sha256": "118d21474fb46fb46aa1a0d08589d2794b5229859e3b004c7a888e5fdb6bc385"
+    },
+    {
+      "attempt": "rover-08",
+      "group": "offset",
+      "plan_match": true,
+      "fresh_packets": 419,
+      "matching_packets": {
+        "id": 419,
+        "sensor": 419,
+        "motion": 419,
+        "calibration": 419,
+        "clock": 419
+      },
+      "archived_proposal_rows": 78,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 16386710800,
+      "measured_inference_delta_ns": 16386710800,
+      "fresh_goal_error_m": 106.35315949568034,
+      "fresh_arrival": false,
+      "fresh_false_declaration": false,
+      "fresh_trace_sha256": "a6bc834f78c425fcef0a101ea0099235fcccca6af84ef7b25c297bd9714ff5c7"
+    },
+    {
+      "attempt": "center-01",
+      "group": "centered",
+      "plan_match": true,
+      "fresh_packets": 420,
+      "matching_packets": {
+        "id": 420,
+        "sensor": 420,
+        "motion": 420,
+        "calibration": 420,
+        "clock": 420
+      },
+      "archived_proposal_rows": 78,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 17523645300,
+      "measured_inference_delta_ns": 17523645300,
+      "fresh_goal_error_m": 106.30265941787242,
+      "fresh_arrival": false,
+      "fresh_false_declaration": false,
+      "fresh_trace_sha256": "ca634f0133188fda2cc3aff3705576a683510fe2c97e3fb1d0c07567ecf450a2"
+    },
+    {
+      "attempt": "center-02",
+      "group": "centered",
+      "plan_match": true,
+      "fresh_packets": 208,
+      "matching_packets": {
+        "id": 208,
+        "sensor": 208,
+        "motion": 208,
+        "calibration": 208,
+        "clock": 208
+      },
+      "archived_proposal_rows": 20,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 5288478600,
+      "measured_inference_delta_ns": 5288478600,
+      "fresh_goal_error_m": 6.9704701224384635,
+      "fresh_arrival": false,
+      "fresh_false_declaration": true,
+      "fresh_trace_sha256": "2ab2e074b0ca0d2a5f98ce40bad175d7915126e619a67b587ddd545a63c676f1"
+    },
+    {
+      "attempt": "center-03",
+      "group": "centered",
+      "plan_match": true,
+      "fresh_packets": 207,
+      "matching_packets": {
+        "id": 207,
+        "sensor": 207,
+        "motion": 207,
+        "calibration": 207,
+        "clock": 207
+      },
+      "archived_proposal_rows": 20,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 5303093900,
+      "measured_inference_delta_ns": 5303093900,
+      "fresh_goal_error_m": 5.697362277136312,
+      "fresh_arrival": false,
+      "fresh_false_declaration": true,
+      "fresh_trace_sha256": "30ff41a952f70c139f431daf2986a100fbf9acb33ec13685e4c69060d17d8660"
+    },
+    {
+      "attempt": "center-04",
+      "group": "centered",
+      "plan_match": true,
+      "fresh_packets": 207,
+      "matching_packets": {
+        "id": 207,
+        "sensor": 207,
+        "motion": 207,
+        "calibration": 207,
+        "clock": 207
+      },
+      "archived_proposal_rows": 20,
+      "proposal_rows_match": true,
+      "changed_score_fields": [],
+      "charged_time_delta_ns": 4176698600,
+      "measured_inference_delta_ns": 4176698600,
+      "fresh_goal_error_m": 5.172912798163352,
+      "fresh_arrival": false,
+      "fresh_false_declaration": true,
+      "fresh_trace_sha256": "8621eeffaed19cbaff51474ecfaa15e31ff6c62b455ac09ca91c7513731d1e41"
+    }
+  ],
+  "private_comparison_receipt_sha256": {
+    "demonstration": "0621a725a9f60daa76f04be749c34364d46d28236bf4650df28c99ce83d3f13a",
+    "offset_and_centered": "8170e9129b09f2b1bc45794484c0fdf3e7f2f923eed728fd443facee900e6e78"
+  }
+}
