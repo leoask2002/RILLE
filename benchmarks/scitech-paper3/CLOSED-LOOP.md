@@ -12,6 +12,8 @@ Use the [Windows Python 3.11.9 environment](WINDOWS-RECEIVER.md) for rendering a
 
 Use the [public orbital rebuild](REBUILD-ORBITAL.md) to generate the orbital-intensity ZIP and both February DEM volumes directly from LROC. The generated ZIPs match the pinned transfer files.
 
+The [route mesh rebuilder](REBUILD-ROUTE-MESH.md) can regenerate the exact plant ZIP using the first controlled Atlas volume and original route configuration.
+
 The included controller supplement provides the submitted cohort runner and the original action menu. The restorer retains the rig values used in the study. At startup the full actor code comes from the pinned receiver and the renderer comes from the public source archive. The restorer checks every external archive and separate raw map pins. It extracts the frozen source into a new stage and generates machine-local path bindings within that stage.
 
 ```powershell

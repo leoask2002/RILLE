@@ -46,6 +46,8 @@ The [orbital rebuild](REBUILD-ORBITAL.md) recreates both submitted orbital input
 
 The [full closed-loop recipe](CLOSED-LOOP.md) restores the frozen assets and launches the original controller, creates fresh stereo and LiDAR packets, then scores the results in a detached workspace. Use it for the demonstration and both assigned cohorts.
 
+The [route mesh rebuilder](REBUILD-ROUTE-MESH.md) recovers the exact 200 m heightfield from 80 members in the first controlled Atlas volume.
+
 The [standalone kinematic renderer](KINEMATIC-RENDERER.md) provides the frozen source and four-wheel Windows setup for a reset and a 0.5 m move with the controlled route and mesh. Its relocated CUDA reset matches the submission.
 
 Use the [detached score launcher](DETACHED-SCORE.md) to verify the 13 archived endpoint scorecards and figure inputs. The [isolated evaluator receipt](detached-score-validation.json) records a successful restore with all 3,566 archived packets.
