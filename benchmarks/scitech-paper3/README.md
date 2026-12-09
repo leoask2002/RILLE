@@ -1,5 +1,7 @@
 # Reproduce the SciTech long-horizon lunar navigation results
 
+[Figure reproduction](FIGURE-REPRODUCTION.md) includes the original source exporters and a verifier for the image payloads in the submitted PDF.
+
 This companion is keyed to *Autonomous Long-horizon Lunar Navigation Through Latent Space Reinforcement Learning Exploration*, submitted PDF SHA-256 0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57. Appendix F and Table 10 describe the reproduction paths. The [table and figure evidence index](EVIDENCE.md) links to each check and identifies its scope.
 
 ## Quick check

@@ -1,0 +1,38 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "embedded_pixels": {
+    "8": [
+      {"role": "figure-04-submitted", "width": 1843, "height": 800, "rgb_sha256": "fe12d51e28cfb8b05d09d8e5cdef6aae9b59b530b410a54c30f08d7492d266e2"}
+    ],
+    "9": [
+      {"role": "figure-05-submitted", "width": 1894, "height": 800, "rgb_sha256": "b504a3e09bbdfcc6da577b2dd79585822f15d25f9778fdd980bfd33c6bad6a3d"},
+      {"role": "figure-06-submitted", "width": 1848, "height": 700, "rgb_sha256": "4ce2a045012a506fe458b65e496e8450747821be9936cabaa31fe4c42f8c84c4"}
+    ],
+    "13": [
+      {"role": "figure-10-diagonal-left", "width": 320, "height": 180, "rgb_sha256": "728c56b66f6b129626ea2864dd3069debc8103080b1e27306c7006c7cb0bafdf"},
+      {"role": "figure-10-diagonal-right", "width": 320, "height": 180, "rgb_sha256": "848f686aa8235ee57b8afee3414ab0bd86c487471df94a99193ecb4130ab6f64"},
+      {"role": "figure-10-native-rtx", "width": 1676, "height": 894, "rgb_sha256": "ad6f33a15072c8d789c17929657d3f4381e6bc92419be504f1863ed79489ff3d"},
+      {"role": "figure-10-left-fork-left", "width": 320, "height": 180, "rgb_sha256": "e470aede162a51a1a27c2d1f4a5a9fff5fab6bc2445829ee46c177eb448f933b"},
+      {"role": "figure-10-left-fork-right", "width": 320, "height": 180, "rgb_sha256": "7263c8c48393c7ea9433e2afc0dab70219b2092f3fae9ac13fbd16d1c33459e9"}
+    ]
+  },
+  "archived_source_exports": {
+    "orbital-tracks.png": "4fcddf00e1bb7b46b598b304143ad607bad42cd415c4363553d8590764d4d86f",
+    "notion-registered-comparison.png": "34d1757a5d875212903b6a0f7d4961f658c5a3a790b74eebee022b919cd4df2d",
+    "notion-stereo-support.png": "c0f6adda35f6272cc7515e1c9419eb8bb3a1ac3d8a3b07cd8f0ee29d8ed8a935"
+  },
+  "source_exports_replayed_with_exact_png_hashes": 3,
+  "figure_06": {
+    "opening_delivered_views": 4,
+    "mosaic_shape": [65, 65],
+    "cell_size_m": 1.0,
+    "occupied_cells": 664,
+    "display_marker_cells": 5,
+    "center_sample_disagreements_after_matching_layout": 0
+  },
+  "figure_10_input_audit": {
+    "separate_native_rtx_pixels_exact": true,
+    "stereo_eyes_exact": 4,
+    "scored_stereo_acquisition_and_delivery_verified": true
+  }
+}

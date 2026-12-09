@@ -12,7 +12,7 @@ The submitted PDF is fixed at SHA-256 0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a
 | Table 7 | [Published Censible Mars flight results](https://doi.org/10.1109/ICRA57147.2024.10611697). The lunar-simulation experiments use the local implementation with matched common inputs. |
 | Table 9 and held-scan panel in Fig. 9 | [Supporting-control audit](audit_supporting.py) of frozen receipt outcomes for short routes, native-format camera windows, scan policies and branch controls. |
 | Figs. 2 and 11 | Exact plot inputs from detached scoring and matched motion, positions and sensor bytes in the [fresh CUDA rerun](fresh-render-validation.json). |
-| Figs. 4–6 and 10 | Orbital registration and recorded examples in the [controlled Paper 3 media handoff](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63), with the [proposal receiver source](paper3-v18-proposal-source.zip). |
+| Figs. 4–6 and 10 | [Figure source exports and submitted PDF image audit](FIGURE-REPRODUCTION.md), with original inputs in the [controlled Paper 3 media handoff](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63). |
 | Fig. 1 and Table 10 | Conceptual pipeline and public simulator, scalar, exact route and media entry points in the [reviewer README](README.md). |
 
 The public checks require no restricted media. The [full Atlas inventory](https://app.notion.com/p/42b26b72ec878057b1b7f6b9063da871#42c26b72ec8780f08d04d5b29365cef7) and exact project inputs are access-controlled. Detached evaluator journals stay separate from prediction inputs. Use the approved contact channel for this submission to request reviewer access.
