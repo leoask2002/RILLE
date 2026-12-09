@@ -45,6 +45,20 @@ Run the comparator in the pinned figure environment with the authorized replay d
 
 Omit `--expect-submitted-crop` when comparing two fresh runs. This audit covers the Isaac Sim RTX illustration. The separately qualified 13-drive kinematic campaign uses its own renderer and digest checks.
 
+### Archived physics and controller audit
+
+The original trajectory contains 25,225 delivery windows for two independent MuJoCo Warp rover worlds. The audit verifies its route and ground hashes, reconstructs along-track and cross-track motion from positions, and checks all 45 waypoint dwells per rover. Both rovers exceeded 200 m of net progress, and every verified dwell lasted eight seconds. The IMU samples preceded their integrated delivery timestamps by exactly 5 ms. This audit uses the archived trace. The fresh CUDA attempt exited before physics on this workstation after Windows Code Integrity rejected the unsigned pinned MuJoCo DLL. [Results and launch limitation](figure10-physics-validation.json).
+
+Run the audit in a Python 3.12 environment with NumPy 2.2.6 and the two original ZIPs from the authorized custodian. The plant ZIP is part of the existing actor intake.
+
+```powershell
+py -3.12 -I -B benchmarks/scitech-paper3/audit_figure10_physics.py `
+  --native-custody 'D:\review\evaluator\SciTech-Paper3-V18-Figure10-native-source-custody.private.zip' `
+  --plant-intake 'D:\review\actor-downloads\SciTech-Paper3-v18-plant-route-and-mesh.private.zip'
+```
+
+The command recomputes the position, braking, tilt and sampled force statistics. The contact counts and overflow flags in the output are from the original solver receipt. This portable run supplied illustration motion. The scored localization experiments use separate inputs and workflows.
+
 ## Preserve the compressed payload of each final raster plate
 
 Figures 2 and 4–6 can also be recovered as PNGs whose image-data streams preserve the exact compressed bytes in the submitted PDF. This is useful when verifying the image payload after inclusion in a new TeX document. The recovery creates new PNG containers and reports the original page number and exact placement matrix in PDF points. The original editable layers, source layout files and ancillary PNG metadata remain outside this recovery.
