@@ -6,9 +6,11 @@ This workflow regenerates the 200 m study from verified renderer and controller 
 
 Use the [Windows Python 3.11.9 environment](WINDOWS-RECEIVER.md) for rendering and controller inference. Use the [public proposal receiver source](paper3-v18-proposal-source.zip) and [detached scorer source](paper3-v18-score-source.zip) included in this checkout. Use the approved submission access route to obtain these [controlled project downloads](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63):
 
-- The frozen-model, orbital-intensity, and map-tie archives.
-- Both February DEM volumes and the exact plant route and mesh archive.
+- The frozen-model and map-tie archives.
+- The exact plant route and mesh archive.
 - The three checksum lists named in [the input lock](closed-loop-source-pins.json).
+
+Use the [public orbital rebuild](REBUILD-ORBITAL.md) to generate the orbital-intensity ZIP and both February DEM volumes directly from LROC. The generated ZIPs match the pinned transfer files.
 
 The included controller supplement provides the submitted cohort runner and the original action menu. The restorer retains the rig values used in the study. At startup the full actor code comes from the pinned receiver and the renderer comes from the public source archive. The restorer checks every external archive and separate raw map pins. It extracts the frozen source into a new stage and generates machine-local path bindings within that stage.
 

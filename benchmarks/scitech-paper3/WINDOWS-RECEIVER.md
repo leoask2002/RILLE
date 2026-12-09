@@ -16,6 +16,8 @@ $receiverPython = (Resolve-Path .paper3-receiver-venv/Scripts/python.exe).Path
 
 Extract the [public proposal receiver source](paper3-v18-proposal-source.zip). Keep the original filenames for the authorized [Paper 3 input packs](https://app.notion.com/43026b72ec87808c8d20e0a7e5a79b63). Those packs include the frozen model, processed map, and demonstration, offset and centered observation queries. Reviewers obtain them through the approved access route for the submission. The actor runs against the observation packs. The custodian runs detached scoring separately.
 
+The [orbital rebuild](REBUILD-ORBITAL.md) supplies the exact orbital-intensity ZIP and February DEM volumes directly from public LROC products.
+
 From the extracted receiver folder, run a demonstration first:
 
 ```powershell

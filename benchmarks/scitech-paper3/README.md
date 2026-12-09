@@ -42,6 +42,8 @@ The release currently verifies the scalar claims above from published derivative
 
 For the controlled scoring restore, the owners verified a fresh archive extraction against 13 original attempts and 3,566 sealed packets. Every score field matched except the scorer process ID, and all 13 figure-input files matched byte-for-byte. All 4,089 full Atlas-039 files were checked against the original freeze manifest. A subsequent guarded rerun regenerated and independently scored all 13 submitted 200 m drives on the same RTX 5090 Laptop GPU. The frozen plans, 3,566 sensor packets, calibration, acquisition and delivery clocks, and 494 paired proposal coordinates matched the archive exactly. The scored motion outcomes also matched. The measured frontend processing charge varied between executions, which accounts for every difference in total charged duration. The [fresh-render receipt](fresh-render-validation.json) records the matching units and the startup attempts.
 
+The [orbital rebuild](REBUILD-ORBITAL.md) recreates both submitted orbital inputs and their three transport ZIPs from public LROC archive rasters.
+
 The [full closed-loop recipe](CLOSED-LOOP.md) restores the frozen assets and launches the original controller, creates fresh stereo and LiDAR packets, then scores the results in a detached workspace. Use it for the demonstration and both assigned cohorts.
 
 The [standalone kinematic renderer](KINEMATIC-RENDERER.md) provides the frozen source and four-wheel Windows setup for a reset and a 0.5 m move with the controlled route and mesh. Its relocated CUDA reset matches the submission.

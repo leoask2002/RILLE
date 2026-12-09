@@ -1,0 +1,14 @@
+{
+  "pancam_destination_crs_wkt": "PROJCS[\"CE4_Local0105\",GEOGCS[\"GCS_Moon_2000\",DATUM[\"D_Moon_2000\",SPHEROID[\"Moon_2000_IAU_IAG\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Local Orthographic\"],PARAMETER[\"latitude_of_center\",-45.4565011111111],PARAMETER[\"longitude_of_center\",177.588297777778],PARAMETER[\"azimuth\",0],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+  "legacy_grid_west_m": -1989.99700857638,
+  "legacy_grid_north_m": 1940.015221678687,
+  "legacy_elevation_offset_m": 5931.002150024831,
+  "legacy_grid_width": 765,
+  "legacy_grid_spacing_m": 5,
+  "orbital_grid_bounds_en_m": [
+    -686.0,
+    -906.0,
+    826.0,
+    866.0
+  ]
+}
