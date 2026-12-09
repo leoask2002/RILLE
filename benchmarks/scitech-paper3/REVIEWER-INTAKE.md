@@ -16,7 +16,19 @@ The [controlled Paper 3 handoff](https://app.notion.com/43026b72ec87808c8d20e0a7
 
 ## Verify a clean intake
 
-For a custody bundle, check the outer archive SHA-256 above, then extract it into the receiver's role directory. For individual transfers, retain the exact filenames. The verifier checks the transport bytes without extracting the nested inputs. Run it in the workspace for the selected role. Python 3.11 or later is sufficient for this preflight.
+For a custody bundle, use its single-step verification and restore. Run the command from the public source checkout. The parent of the destination directory must exist, and the role directory itself must be new. The command checks the outer SHA-256 before opening the ZIP, verifies every file against the exact input manifest, and places only that role's still-packed inputs in the destination.
+
+```powershell
+py -3.12 -I -B benchmarks/scitech-paper3/verify_reviewer_intake.py `
+  --role actor --custody-zip 'D:\transfer\SciTech-Paper3-v18-actor-custody.private.zip' `
+  --restore-to 'D:\review\actor-downloads'
+```
+
+Use `--role recordings` and `--role evaluator` with their own archives and destination directories. The verifier refuses a wrong role, an altered archive or a pre-existing destination. It leaves nested inputs packed for the workflow-specific readers.
+
+The [Windows restore receipt](custody-restore-validation.json) verifies all 25 original files from the three pinned custody bundles. It also records rejection of a same-size altered archive, a wrong role, an existing destination and an invalid member.
+
+For individual transfers, retain the exact filenames and run the existing directory check. Python 3.11 or later is sufficient for either intake mode.
 
 ```powershell
 py -3.12 -I -B benchmarks/scitech-paper3/verify_reviewer_intake.py `
