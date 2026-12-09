@@ -14,6 +14,29 @@ $figpdf = (Resolve-Path '.paper3-figpdf/Scripts/python.exe').Path
 
 The audited Figure 10 plate contains five exact images. Its exterior view is an archived native RTX demonstration. The two stereo pairs are separately timed scored kinematic captures. The sealed left-fork packet is `349b6acc6803195ffbd125bf`, acquired at 79,919,915,950 ns and delivered at 80,219,915,950 ns. The sealed 200 m diagonal packet is `6d5dace75ac376c64a5967fc`, acquired at 16,273,585,616 ns and delivered at 16,573,585,616 ns. The [supporting replay receipt](supporting-replay-validation.json) describes the paired observation population. The controlled media handoff retains the separate RTX source.
 
+## Preserve the compressed payload of each final raster plate
+
+Figures 2 and 4–6 can also be recovered as PNGs whose image-data streams preserve the exact compressed bytes in the submitted PDF. This is useful when verifying the image payload after inclusion in a new TeX document. The recovery creates new PNG containers and reports the original page number and exact placement matrix in PDF points. The original editable layers, source layout files and ancillary PNG metadata remain outside this recovery.
+
+From the repository root, use Python 3.12 with pypdf 6.4.0 and Pillow 13.0.0. The test round trip uses pdfTeX 1.40.29 as shipped with TeX Live 2026.
+
+```powershell
+$tool = (Resolve-Path 'benchmarks/scitech-paper3/recover_raster_streams.py').Path
+$submitted = 'D:\review\submitted-v18.pdf'
+$figures = 'D:\review\recovered-raster-streams'
+py -3.12 -I -B $tool --pdf $submitted --output $figures
+Push-Location $figures
+try {
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode raster-roundtrip.tex
+    if ($LASTEXITCODE -ne 0) { throw 'Figure proof did not compile.' }
+} finally {
+    Pop-Location
+}
+py -3.12 -I -B $tool --pdf $submitted --verify-roundtrip "$figures/raster-roundtrip.pdf"
+```
+
+The original PDF hash, four RGB arrays and four re-embedded compressed streams all matched in the [round-trip receipt](raster-roundtrip-validation.json). A different manuscript or proof is rejected. Use the scientific source audits below to check the plotted observations, positions and support masks.
+
 ## Trace the Figure 2 traverse and camera panels
 
 After extracting the submitted pixels and running the [detached score restore](DETACHED-SCORE.md), run this check in the evaluator workspace. Set the three paths to the extracted pixels, detached `launch-002` attempt and sealed observation archive. The command uses its own environment with Pillow 11.3.0 and NumPy 2.2.6.
