@@ -1,0 +1,98 @@
+{
+  "receiver_sha256": "a0402d6489c49d88020f605bc7ec3b91da444ed6a9b1f392dbdcd3ce3a1c706f",
+  "renderer_source_sha256": "6789355d788447331b1024437a460e46d511ae049090bcfcdce96a2d431e2056",
+  "controller_supplement_sha256": "2b20e4e942c547a4204fc2155dad4e75d4beead6cac8114e946acfef3cf3b335",
+  "score_kit_sha256": "1fbdec6c1790804491aa5b80b50fcdac16bb83b1c2b7f9e13b1b94a4deb5b3c1",
+  "controlled_inputs": {
+    "SHA256SUMS.txt": "b6a4e79434113933e3f3e7d009938c6936aab8d4d8fd2193ae8c42d349183c70",
+    "PAPER3-V18-DEM-VOLUME-SHA256.txt": "51e7bde8aeb4b0aff52dc0ab04fbf2742c7773306c64c7af5b9ae7111f1d473e",
+    "PAPER3-V18-PROPOSAL-INPUTS-SHA256.txt": "9968ae709a17a6ff28f5a3c1517981a59f693f356dcce3fbe9011364c28f46be",
+    "SciTech-Paper3-v18-frozen-model.private.zip": "241b2c082821c268ac246d3a8f02140d74f006957f9483db17ceb8ed5de6fe84",
+    "SciTech-Paper3-v18-orbital-intensity.private.zip": "83926ca76ac8e663e68150b3943a822e7d42de6e0ad2ab33be66d7eabddaa83c",
+    "SciTech-Paper3-v18-map-tie.private.zip": "6313d14cb967ae67721505ba7dd831957f7f684fe0a9c6251a3db100a5b15ff6",
+    "SciTech-Paper3-v18-february-dem.01.zip": "061bf673ee4122a7f752636d3e2729e3203eeed63feb2d348ae4f7c6cd6c929a",
+    "SciTech-Paper3-v18-february-dem.02.zip": "bc4edaaa8e3d13e8d39723ed904a15a776f5ac81648d9f80c7f28cea01aab429",
+    "SciTech-Paper3-v18-plant-route-and-mesh.private.zip": "fbcf6b4497874f9e2aff399fbd68f945f3ba33a49c0b2caa2e3dbc4e55a4c1ba"
+  },
+  "files": {
+    "renderer": "1b14bd46829883a66f8cd33c165f6e69275d0c95da626eaffcd3678e413ae046",
+    "dem": "a8ece9386ac2dd5c77bd2bbe993ba59afcb50500e14fbc66e7a5c9974205fa8a",
+    "registration": "c0dd096360d6bf22f971b52cf308940b544217f95c6deb6de899e54f6035f0a7",
+    "terrain": "01aecc15d9bc4b89048c6d5361e573a1b70827180d38d94c2842793338c2d411",
+    "spawn": "0fd5a3469a8f320eea728a03900808d8f8dc221a7a13949d798e479be8a69d4e",
+    "menu": "bd7724a0427322ca6eda10436ee45566470d34d209706d72db32d4ad5ab13bc7",
+    "rig": "3daf89f7232e4bfc05d1044554e5f6701dbca1d1f83f4693782e6a3557e7d0d9"
+  },
+  "frozen_weights": {
+    "B": {
+      "w32-s42820-u00800.json": "faf885e26181286c8c007c488988cd1ce72f9b60cc809178e07577a265186143",
+      "w32-s42821-u00800.json": "931df94e25e70d14345a122932ba45c0d36ff4df655e998aedc276293ab043ad",
+      "w32-s42822-u00800.json": "2a96364a61a3848e22c887ae4e20aeb4d825f91cab8940f2f58ac9349db214ac"
+    },
+    "A48": "2fb39e486ada7236733e40486b015aef42b0a6be738383aeff910ede9b2e578d"
+  },
+  "offset_assignments": [
+    [
+      "rover-01",
+      42823,
+      5
+    ],
+    [
+      "rover-02",
+      42824,
+      -5
+    ],
+    [
+      "rover-03",
+      42825,
+      5
+    ],
+    [
+      "rover-04",
+      42826,
+      -5
+    ],
+    [
+      "rover-05",
+      42827,
+      5
+    ],
+    [
+      "rover-06",
+      42828,
+      -5
+    ],
+    [
+      "rover-07",
+      42829,
+      5
+    ],
+    [
+      "rover-08",
+      42830,
+      -5
+    ]
+  ],
+  "centered_assignments": [
+    [
+      "center-01",
+      42823,
+      0
+    ],
+    [
+      "center-02",
+      42824,
+      0
+    ],
+    [
+      "center-03",
+      42825,
+      0
+    ],
+    [
+      "center-04",
+      42826,
+      0
+    ]
+  ]
+}
