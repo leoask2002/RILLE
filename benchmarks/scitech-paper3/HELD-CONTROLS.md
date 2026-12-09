@@ -2,7 +2,7 @@
 
 Reproduce the held branch-selection and scan-policy scorecards reported in Table 9 and Fig. 9. The [detached verifier](verify_held_controls.py) reads the sealed historic attempt records and separately restored geometry. It recomputes endpoint errors, success and timing under the original geometric scorer, then verifies the two attempt CSVs, two aggregate CSVs and paired-control JSON byte for byte.
 
-The [separate actor replay](HELD-SCAN-INFERENCE.md) regenerates the 1,536 scan-policy decisions from the captured observations before scoring. This page also preserves the archive-only scoring workflow.
+The [separate actor replay](HELD-SCAN-INFERENCE.md) regenerates the 1,536 scan-policy decisions from the captured observations before scoring. The [regional actor replay](HELD-REGIONAL-INFERENCE.md) regenerates the other 216 responses. This page also preserves the archive-only scoring workflow.
 
 ## Inputs and run
 
