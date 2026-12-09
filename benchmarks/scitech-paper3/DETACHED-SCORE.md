@@ -34,3 +34,14 @@ Use appropriate paths to the three archives and a new output directory under an 
 The launcher checks each archive SHA-256 before extraction, then runs the original scorers. A successful `verification.json` records 13 attempts, 3,566 archived packets and 13 byte-identical route-figure input files. The canonical score comparison excludes only the scorer process ID. The [Linux receiver](LINUX-RECEIVER.md) verifies the same scores and restores the original figure-file line endings only when they reproduce the submitted file hash.
 
 Use the [Windows proposal receiver](WINDOWS-RECEIVER.md) to recompute positions from archived observations. Use the [fresh CUDA receipt](fresh-render-validation.json) for the independent check that starts from the native inputs and regenerates the observations.
+
+## Verify the command-only controller belief
+
+The original scorecard reports zero applied position updates as a configured study condition. Check the condition against the actual sealed belief and motion records with the audit below.
+
+```powershell
+& $scorer -I -B benchmarks/scitech-paper3/audit_command_belief.py `
+    --detached-workspace 'D:\review\evaluator\v18-score-restore'
+```
+
+The audit verifies the score, trace, plan and public command-menu hashes. It reconstructs belief from the pinned starting pose and accepted fractions of each logged nominal command. Windows reproduced all 3,099 recorded beliefs at reset and action boundaries across 13 drives, including 547 refused commands. This establishes the recorded position updates from motion alone. The replay holds the recorded actions and timing fixed, so it cannot estimate how changing frontend latency would affect a new drive. [Command-belief receipt](command-belief-validation.json).

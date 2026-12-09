@@ -1,0 +1,101 @@
+{
+  "scope": "Exact command-only belief at recorded boundaries with the logged action sequence",
+  "verified_attempts": 13,
+  "matched_beliefs": 3099,
+  "command_boundaries": 3086,
+  "renderer_packets": 3566,
+  "refused_commands": 547,
+  "per_attempt": [
+    {
+      "attempt": "rille1-200m-full-drive-20261208-001/launch-002",
+      "matched_beliefs": 206,
+      "command_boundaries": 205,
+      "refused_commands": 0,
+      "renderer_packets": 211
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/rover-01",
+      "matched_beliefs": 321,
+      "command_boundaries": 320,
+      "refused_commands": 155,
+      "renderer_packets": 428
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/rover-02",
+      "matched_beliefs": 198,
+      "command_boundaries": 197,
+      "refused_commands": 0,
+      "renderer_packets": 205
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/rover-03",
+      "matched_beliefs": 206,
+      "command_boundaries": 205,
+      "refused_commands": 0,
+      "renderer_packets": 212
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/rover-04",
+      "matched_beliefs": 198,
+      "command_boundaries": 197,
+      "refused_commands": 0,
+      "renderer_packets": 204
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/rover-05",
+      "matched_beliefs": 206,
+      "command_boundaries": 205,
+      "refused_commands": 0,
+      "renderer_packets": 213
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/rover-06",
+      "matched_beliefs": 198,
+      "command_boundaries": 197,
+      "refused_commands": 0,
+      "renderer_packets": 205
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/rover-07",
+      "matched_beliefs": 321,
+      "command_boundaries": 320,
+      "refused_commands": 82,
+      "renderer_packets": 427
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/rover-08",
+      "matched_beliefs": 321,
+      "command_boundaries": 320,
+      "refused_commands": 155,
+      "renderer_packets": 419
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/center-01",
+      "matched_beliefs": 321,
+      "command_boundaries": 320,
+      "refused_commands": 155,
+      "renderer_packets": 420
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/center-02",
+      "matched_beliefs": 201,
+      "command_boundaries": 200,
+      "refused_commands": 0,
+      "renderer_packets": 208
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/center-03",
+      "matched_beliefs": 201,
+      "command_boundaries": 200,
+      "refused_commands": 0,
+      "renderer_packets": 207
+    },
+    {
+      "attempt": "rille1-200m-scale-20261208-001/center-04",
+      "matched_beliefs": 201,
+      "command_boundaries": 200,
+      "refused_commands": 0,
+      "renderer_packets": 207
+    }
+  ]
+}
