@@ -1,0 +1,2 @@
+# Windows x86-64, CPython 3.12. Tested with 3.12.14.
+numpy==2.2.6 --hash=sha256:c1f9540be57940698ed329904db803cf7a402f3fc200bfe599334c9bd84a40b2
