@@ -1,0 +1,5 @@
+method,attempted,successes,scans
+fitted_count,384,320,384
+fixed_uncertainty,384,320,192
+always_scan,384,320,384
+never_scan,384,288,0

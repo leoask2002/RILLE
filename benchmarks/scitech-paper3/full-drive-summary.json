@@ -1,0 +1,23 @@
+{
+  "actual_travel_m": 200.01315151264137,
+  "true_goal_error_m": 1.3630183328873873,
+  "safe_declared_arrival": true,
+  "false_declaration": false,
+  "position_updates_applied": 0,
+  "interventions": 0,
+  "charged_s": 2637.482384913,
+  "wall_s": 48.14396910002688,
+  "executed_decisions": 205,
+  "fresh_image_and_lidar": 211,
+  "actor_refusals": 0,
+  "wheel_and_imu": 0,
+  "native_contact_steps": 0,
+  "paired_supported_queries": 20,
+  "opening_censible_panorama": {
+    "error_m": 32.01562118716424,
+    "views": 4,
+    "span_deg": 270.0,
+    "stock_agreement_gate": false
+  },
+  "scorecard_sha256": "b62674472a41781e6e561175e4eb17906e4f4b063f1e96a917ae3539af78b64e"
+}

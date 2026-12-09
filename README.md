@@ -8,6 +8,8 @@ Drive across a tile seam, replay what the rover saw, or change the Sun and watch
 
 [**Run your first drive**](#quickstart) · [**Explore the gallery**](docs/gallery.md) · [**Read the paper**](https://arxiv.org/abs/2612.01146v1) · [**Download the release**](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1)
 
+For the SciTech paper on long-horizon lunar navigation, see the [reviewer reproduction package](benchmarks/scitech-paper3/README.md) for the submitted result checks, scene requirements, and links to the controlled Atlas-039 evidence.
+
 ## Quickstart
 
 | Environment | Release and start guide |

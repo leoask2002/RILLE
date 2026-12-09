@@ -1,0 +1,5 @@
+route,distance_m,identical_actions,identical_raw_packets,cnn_b_arrived,comparison_arrived,cnn_b_applied_fixes,comparison_applied_fixes,common_endpoint_error_m
+fork-right,9.971780915946136,13,17,True,True,0,0,4.247933335340952
+fork-left,9.967223966318345,13,19,True,True,0,0,4.282795910403647
+fork-left-sensing,16.951772023404683,24,36,True,True,0,0,1.0608057328963032
+diagonal-200,200.01102838716952,203,207,True,True,0,0,1.0143377738565063
