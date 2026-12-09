@@ -1,0 +1,64 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "scope": "Authorized local reconstruction and separate receiver input checks",
+  "full_atlas": {
+    "mode": "Read-only verification of original split archives, using the public Windows receiver",
+    "part_count": 23,
+    "transfer_inventory_sha256": "8bb070489f4d3ffef969cb83533f61c8c279d4cdcc9430f6aa749e570cc0f4b2",
+    "freeze_manifest_sha256": "ea5ebf10d0eb274394450b0c1d3cdd2d11b03b1bb9665e3528753c7f8a2646f8",
+    "compressed_archive_bytes": 9124359052,
+    "previous_controlled_notion_downloads_matching": 10,
+    "exact_verifier_elapsed_s": 143.3546653,
+    "corrupt_part_exit_code": 2,
+    "archives": 8,
+    "files": 6838,
+    "frozen_bytes": 12892923065,
+    "frozen_files": 4089,
+    "uncompressed_bytes": 14197148934
+  },
+  "paper_custody": [
+    {
+      "role": "actor",
+      "file": "SciTech-Paper3-v18-actor-custody.private.zip",
+      "bytes": 316996706,
+      "member_count": 18,
+      "sha256": "875edd9545f8a054b6908700e36f8ed6d42e09385f55a0f5f0eddd4518b7d7e2",
+      "verified_member_count": 18,
+      "verified_member_bytes": 316993636
+    },
+    {
+      "role": "recordings",
+      "file": "SciTech-Paper3-v18-recordings-custody.private.zip",
+      "bytes": 205280109,
+      "member_count": 1,
+      "sha256": "36625c481c2ac7390476b97821b6017ac1c68e668686df74bb9f0831b162aac2",
+      "verified_member_count": 1,
+      "verified_member_bytes": 205279921
+    },
+    {
+      "role": "evaluator",
+      "file": "SciTech-Paper3-v18-evaluator-custody.private.zip",
+      "bytes": 3884646,
+      "member_count": 6,
+      "sha256": "9ef1c15e9e47290c2e9b52081bc0db11516f06bb07db59a149d6220d361db76b",
+      "verified_member_count": 6,
+      "verified_member_bytes": 3883568
+    }
+  ],
+  "negative_actor_manifest_exit_code": 1,
+  "wrong_role_reported_missing": 6,
+  "detached_archived_run": {
+    "verified_attempts": 13,
+    "archived_packets": 3566,
+    "score_values_match_except": [
+      "scorer_pid"
+    ],
+    "figure_input_files_byte_exact": 13
+  },
+  "actor_archived_run": {
+    "verified_attempts": 13,
+    "exact_paired_queries": 494,
+    "per_attempt_proposal_digests_exact": true,
+    "runtime_timing_scope": "Measured processing timings are outside the canonical proposal digest."
+  }
+}

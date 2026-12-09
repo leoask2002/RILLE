@@ -1,0 +1,296 @@
+{
+  "schema": "rille.scitech-paper3.intake/1",
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "workflows": {
+    "closed-loop": "CLOSED-LOOP.md",
+    "proposal-replay": "WINDOWS-RECEIVER.md",
+    "archived-200m-score": "DETACHED-SCORE.md",
+    "supporting-controls": "SUPPORTING-REPLAY.md",
+    "short-route": "SHORT-ROUTE-INFERENCE.md",
+    "native-shadow": "NATIVE-SHADOW-INFERENCE.md",
+    "archived-short-native": "SHORT-NATIVE-CONTROLS.md",
+    "apollo-held": "HELD-CONTROLS.md",
+    "figure-10": "FIGURE-REPRODUCTION.md"
+  },
+  "artifacts": [
+    {
+      "role": "actor",
+      "name": "PAPER3-V18-DEM-VOLUME-SHA256.txt",
+      "bytes": 212,
+      "sha256": "51e7bde8aeb4b0aff52dc0ab04fbf2742c7773306c64c7af5b9ae7111f1d473e",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "Hashes for the two February DEM transport volumes."
+    },
+    {
+      "role": "actor",
+      "name": "PAPER3-V18-PROPOSAL-INPUTS-SHA256.txt",
+      "bytes": 495,
+      "sha256": "9968ae709a17a6ff28f5a3c1517981a59f693f356dcce3fbe9011364c28f46be",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "Frozen proposal input hash ledger used by the receiver."
+    },
+    {
+      "role": "actor",
+      "name": "SHA256SUMS.txt",
+      "bytes": 664,
+      "sha256": "b6a4e79434113933e3f3e7d009938c6936aab8d4d8fd2193ae8c42d349183c70",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "Frozen model, map tie, orbital intensity and route transfer pins."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-demonstration-proposal-inputs.private.zip",
+      "bytes": 1091861,
+      "sha256": "229b474efbd4e8ba5f9ae432424fd3f18bc0a8619a883346551ab302d80f99a3",
+      "workflows": [
+        "proposal-replay"
+      ],
+      "description": "Original sensor-only queries for the named 200 m assignment group."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-eight-offset-proposal-inputs.private.zip",
+      "bytes": 19787297,
+      "sha256": "44ba3c93045bb3e344a7f9731df72510eb4db5fc98bbca84802841e184b1726b",
+      "workflows": [
+        "proposal-replay"
+      ],
+      "description": "Original sensor-only queries for the named 200 m assignment group."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-february-dem.01.zip",
+      "bytes": 10516132,
+      "sha256": "061bf673ee4122a7f752636d3e2729e3203eeed63feb2d348ae4f7c6cd6c929a",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "First legacy DEM transport volume. Rebuild option in REBUILD-ORBITAL.md."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-february-dem.02.zip",
+      "bytes": 10516132,
+      "sha256": "bc4edaaa8e3d13e8d39723ed904a15a776f5ac81648d9f80c7f28cea01aab429",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "Second legacy DEM transport volume. Rebuild option in REBUILD-ORBITAL.md."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-four-centered-proposal-inputs.private.zip",
+      "bytes": 7969205,
+      "sha256": "b4294c04d2425af3bdbc4b2aa456196af4bf47b08eb982f00b7a61d0f72f0f53",
+      "workflows": [
+        "proposal-replay"
+      ],
+      "description": "Original sensor-only queries for the named 200 m assignment group."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-four-route-observations.private.zip",
+      "bytes": 15414702,
+      "sha256": "9780c85d6a16a50f3d03a5761cb39cc666c4881a3d88de6691cacd798937c960",
+      "workflows": [
+        "supporting-controls"
+      ],
+      "description": "Four-route observations and eight-view station inputs."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-frozen-model.private.zip",
+      "bytes": 24774,
+      "sha256": "241b2c082821c268ac246d3a8f02140d74f006957f9483db17ceb8ed5de6fe84",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "Frozen A48 and three CNN-B model components and companion metadata."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-held-regional-actor-only.private.zip",
+      "bytes": 1927937,
+      "sha256": "f6970912dc5577eb5e15e05c7fd17d3e1cb20699d3def7edb95a26df43ae131f",
+      "workflows": [
+        "apollo-held"
+      ],
+      "description": "Original northern Apollo captures, encoder weights and frozen regional decoder."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-held-scan-actor-only.private.zip",
+      "bytes": 1946568,
+      "sha256": "03258be6ff3a6441dc507e82f0d962430a4c0eaf7e20cd469e31754982b67980",
+      "workflows": [
+        "apollo-held"
+      ],
+      "description": "Original west-block captures, encoder weights and timed scan-policy inputs."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-map-tie.private.zip",
+      "bytes": 1114,
+      "sha256": "6313d14cb967ae67721505ba7dd831957f7f684fe0a9c6251a3db100a5b15ff6",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "Frozen local map registration and relative scene transform."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-native-shadow-actor-only.private.zip",
+      "bytes": 219850805,
+      "sha256": "632c7fa6a10c652f2f6b55f444d43953649737f99fcc9c869ae7a58412988131",
+      "workflows": [
+        "native-shadow"
+      ],
+      "description": "Native sensor streams, calibration and required model and map inputs."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-orbital-intensity.private.zip",
+      "bytes": 19133985,
+      "sha256": "83926ca76ac8e663e68150b3943a822e7d42de6e0ad2ab33be66d7eabddaa83c",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "Exact 1 m registered orbital intensity and elevation cache. Rebuild option in REBUILD-ORBITAL.md."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-paid-sense-observations.private.zip",
+      "bytes": 6385445,
+      "sha256": "3fa7a7768f7d761325651f20248e7cf75087c8cacd2395096b2a51af8e0db24b",
+      "workflows": [
+        "supporting-controls"
+      ],
+      "description": "Twenty paid-sense actor assignments."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-plant-route-and-mesh.private.zip",
+      "bytes": 2169659,
+      "sha256": "fbcf6b4497874f9e2aff399fbd68f945f3ba33a49c0b2caa2e3dbc4e55a4c1ba",
+      "workflows": [
+        "closed-loop",
+        "proposal-replay",
+        "supporting-controls",
+        "short-route"
+      ],
+      "description": "Exact processed 200 m route and mesh. Rebuild option in REBUILD-ROUTE-MESH.md."
+    },
+    {
+      "role": "actor",
+      "name": "SciTech-Paper3-v18-short-route-actor-only.private.zip",
+      "bytes": 256649,
+      "sha256": "1ef97b67920842689af339d5aed18f1a8a46786d209b9b4f80bae9ebfb3169cc",
+      "workflows": [
+        "short-route"
+      ],
+      "description": "Three terminal checkpoints and short-route frozen setup."
+    },
+    {
+      "role": "evaluator",
+      "name": "SciTech-Paper3-v18-figure10-inputs.private.zip",
+      "bytes": 1222417,
+      "sha256": "540dad4ecb96efd0d561f7e46af114ed35bc2356beb6b7e09c19131876f01598",
+      "workflows": [
+        "figure-10"
+      ],
+      "description": "Original RTX image, timed stereo evidence and detached display scores."
+    },
+    {
+      "role": "evaluator",
+      "name": "SciTech-Paper3-v18-held-controls-evaluator-only.private.zip",
+      "bytes": 33787,
+      "sha256": "843c5351942586d16dcfce54434c67dc891c7062420fce0f00d7144163a69a7c",
+      "workflows": [
+        "apollo-held"
+      ],
+      "description": "Held branch geometry, counterbalanced targets and original paired control records."
+    },
+    {
+      "role": "evaluator",
+      "name": "SciTech-Paper3-v18-short-checkpoint-custody.private.zip",
+      "bytes": 731727,
+      "sha256": "dd69e2cbc1b54fa376e0583ab83c0d6278cf147798735fa5f682b02696d4eb71",
+      "workflows": [
+        "archived-short-native"
+      ],
+      "description": "Checkpoint history, paired training buffers and frozen training receipts."
+    },
+    {
+      "role": "evaluator",
+      "name": "SciTech-Paper3-v18-short-native-evaluator-only.private.zip",
+      "bytes": 792968,
+      "sha256": "51b13c62f2fdb09bc470bc248b22be0d17fee039b14dcad648cb5e973e060870",
+      "workflows": [
+        "short-route",
+        "native-shadow",
+        "archived-short-native"
+      ],
+      "description": "Archived short-route and native evaluator journals, forecasts and receipts."
+    },
+    {
+      "role": "evaluator",
+      "name": "SciTech-Paper3-v18-supporting-evaluator-only.private.zip",
+      "bytes": 32473,
+      "sha256": "cc9ee4c9e2af6627b5d00fff34f7da1302a9b23637abef3f130639f0beeb60eb",
+      "workflows": [
+        "supporting-controls"
+      ],
+      "description": "Owner journals and paid-stop reference for the supporting actor runs."
+    },
+    {
+      "role": "evaluator",
+      "name": "evaluator-only.private.zip",
+      "bytes": 1070196,
+      "sha256": "4cfd34ec66470a5ec640f6f8a1cb53e9fe5dabcbfedede4cd384dca33181f85c",
+      "workflows": [
+        "archived-200m-score"
+      ],
+      "description": "Detached 200 m route reference and 13 owner transition journals."
+    },
+    {
+      "role": "recordings",
+      "name": "sealed-observations-and-decisions.private.zip",
+      "bytes": 205279921,
+      "sha256": "272b8ca0d4db21332310a2fab78bc662a2e8df0859d34ccef07d1051c134001d",
+      "workflows": [
+        "archived-200m-score"
+      ],
+      "description": "Sealed sensor packets and controller decisions for the 13 archived attempts."
+    }
+  ]
+}

@@ -16,4 +16,4 @@ The submitted PDF is fixed at SHA-256 0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a
 | Figs. 1, 3 and 7–9 | [Byte-exact vector source rebuild](FIGURE-REPRODUCTION.md) from the public scalar files, plus exact PDF form and font-resource checks. |
 | Fig. 1 and Table 10 | Conceptual pipeline and public simulator, scalar, exact route and media entry points in the [reviewer README](README.md). |
 
-The public checks require no restricted media. The [full Atlas inventory](https://app.notion.com/p/42b26b72ec878057b1b7f6b9063da871#42c26b72ec8780f08d04d5b29365cef7) and exact project inputs are access-controlled. Detached evaluator journals stay separate from prediction inputs. Use the approved contact channel for this submission to request reviewer access.
+The public checks require no restricted media. The [reviewer intake guide](REVIEWER-INTAKE.md) identifies all exact input files by workflow and role, with separate actor, archived-recording and detached evaluator transfers. Use the approved contact channel for this submission to request reviewer access.
