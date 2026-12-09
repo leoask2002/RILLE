@@ -1,6 +1,6 @@
 # Reproduce the SciTech long-horizon lunar navigation results
 
-[Download the current RILLE source ZIP](https://github.com/leoask2002/RILLE/archive/refs/heads/main.zip), extract it, and run the commands below from the extracted `RILLE-…` directory. A [verified 12.8 MB snapshot](https://codeload.github.com/leoask2002/RILLE/zip/75d22aa2e54e8b51b87639c8b42c924d140de6d9) is pinned to a tested commit with [88 reviewer-kit file hashes](https://github.com/leoask2002/RILLE/blob/75d22aa2e54e8b51b87639c8b42c924d140de6d9/benchmarks/scitech-paper3/SHA256SUMS). Both carry the kit under `benchmarks/scitech-paper3`.
+[Download the current RILLE source ZIP](https://github.com/leoask2002/RILLE/archive/refs/heads/main.zip), extract it, and run the commands below from the extracted `RILLE-…` directory. The kit is under `benchmarks/scitech-paper3`, with [SHA-256 checksums](SHA256SUMS) for the included files. The [verified 12.8 MB replay snapshot](https://codeload.github.com/leoask2002/RILLE/zip/e309fbe6b743700e688f78b35b08fba99caa9a0d) is also available.
 
 Use the [reviewer intake guide](REVIEWER-INTAKE.md) to identify and verify the exact archives for each workload. It lists separate actor, archived-recording and evaluator inputs and links to the full Atlas transfer.
 
@@ -28,7 +28,7 @@ The first check uses the published scalar derivatives. The second checks the ear
 | Table 1 and Table 6, 20-query demonstration | full-drive-proposals.csv and audit_submitted.py. The mean, interpolated P95 and count within 5 m come from the same paired observations. |
 | Table 1 and Table 6, earlier common stereo and paid sensing | figure-data/ and audit_aggregates.py. audit_submitted.py computes the earlier 26-query P95 and 5 m counts. |
 | Tables 2–3 and Fig. 3 | full-drive-summary.json, repeatability-per-drive.csv, centered-summary.csv and audit_submitted.py. The 5 m gate gives 1/1, 1/8 and 0/4 valid arrivals, respectively. The 200.013 m demonstration ended 1.363 m from the goal. |
-| Table 7 | Original Mars measurements from the published [Censible study](https://doi.org/10.1109/ICRA57147.2024.10611697), Tables I and III. |
+| Table 7 | [Check both Mars reference rows against the original JPL paper](CENSIBLE-REFERENCE.md). |
 | Table 8 and Fig. 7 | proposal-errors-m.csv and audit_submitted.py. Each offset drive contributes equal weight. audit_bootstrap.py also reconstructs the 24.54–28.59 m interval for the conditional paired mean difference. |
 | Table 9 | Run audit_supporting.py against supporting-controls.json. It covers 6/6 short arrivals, 78 frozen feature deliveries, 492 ready native camera windows, the held branch arms, and the paired scan outcomes. It pins the underlying project receipts by SHA-256. |
 
