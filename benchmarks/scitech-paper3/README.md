@@ -34,6 +34,8 @@ The first check uses the published scalar derivatives. The second checks the ear
 
 The proposal comparison uses one simulated Chang’e-4 development geography. Neither localization frontend applied a map-position update on the 200 m course. Endpoint outcomes belong to the shared D* Lite controller. This run uses time-delivered stereo and LiDAR, a kinematic executor, and detached scoring. The 200 m course has zero native wheel, IMU or contact-qualified steps.
 
+The scalar audit also checks the propagated prior directly. Across all 336 offset queries, CNN-B was closer on 87 and the prior on 249. With each drive weighted equally, CNN-B’s mean error was 0.23 m higher overall, 1.09 m lower in the −5 m east-offset group and 1.54 m higher in the +5 m group. The prior was closer than the local Censible reproduction on 326 of the same queries, with 3 ties. [Matched scalar checks](audit_submitted.py) · [Command-belief verification](DETACHED-SCORE.md#verify-the-command-only-controller-belief).
+
 ## Run the public simulator
 
 Start from [RILLE v0.1.0rc1](https://github.com/leoask2002/RILLE/releases/tag/v0.1.0rc1) and its [installation guide](../../docs/start-here.md). That release contains an authored portable dynamics fixture, the S1 Chang’e-4 sample, and the separate native receiver. The submitted navigation comparison uses the exact Atlas-039 route, observation packs and model pins described below.

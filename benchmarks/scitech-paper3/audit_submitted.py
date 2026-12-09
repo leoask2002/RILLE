@@ -45,6 +45,50 @@ def cohort_summary(drives):
     }
 
 
+def matched_prior_summary(drives, arm_index=0):
+    differences = [
+        [proposal - prior for proposal, prior in zip(drive[arm_index], drive[2], strict=True)]
+        for drive in drives
+    ]
+    drive_means = [mean(drive) for drive in differences]
+    paired_errors = [error for drive in differences for error in drive]
+    return {
+        "paired_queries": len(paired_errors),
+        "drives": len(drives),
+        "arm_closer_queries": sum(error < 0 for error in paired_errors),
+        "prior_closer_queries": sum(error > 0 for error in paired_errors),
+        "tied_queries": sum(error == 0 for error in paired_errors),
+        "lower_arm_drive_means": sum(value < 0 for value in drive_means),
+        "equal_drive_mean_arm_minus_prior_m": round(mean(drive_means), 2),
+    }
+
+
+def check_matched_prior(offset, centered, demonstration, repeats):
+    check([row["run"] for row in repeats], [f"rover-{index:02}" for index in range(1, 9)])
+    check([int(row["paired_queries"]) for row in repeats], [len(drive[0]) for drive in offset])
+    offsets = [int(row["east_offset_m"]) for row in repeats]
+    check(offsets, [5, -5, 5, -5, 5, -5, 5, -5])
+    groups = {
+        "offset": offset,
+        "minus_5m_east_offset": [drive for drive, sign in zip(offset, offsets, strict=True) if sign < 0],
+        "plus_5m_east_offset": [drive for drive, sign in zip(offset, offsets, strict=True) if sign > 0],
+        "centered": centered,
+        "demonstration": [demonstration],
+    }
+    outcomes = {name: matched_prior_summary(group) for name, group in groups.items()}
+    for name, expected in {
+        "offset": (336, 8, 87, 249, 0, 4, 0.23),
+        "minus_5m_east_offset": (135, 4, 84, 51, 0, 4, -1.09),
+        "plus_5m_east_offset": (201, 4, 3, 198, 0, 0, 1.54),
+        "centered": (138, 4, 14, 124, 0, 0, 1.06),
+        "demonstration": (20, 1, 1, 19, 0, 0, 1.54),
+    }.items():
+        check(tuple(outcomes[name].values()), expected)
+    local = matched_prior_summary(offset, arm_index=1)
+    check(tuple(local.values()), (336, 8, 7, 326, 3, 0, 26.86))
+    return {"cnn_b_versus_prior": outcomes, "local_censible_versus_prior_offset": local}
+
+
 def balanced_distribution(drives):
     arms = []
     for arm in zip(*drives):
@@ -113,6 +157,7 @@ def main():
     check(result["earlier_replay_tail"], {"p95_m": [7.28, 52.15, 5.0], "within_5m": [8, 0, 26]})
 
     repeats = rows("repeatability-per-drive.csv")
+    result["matched_prior"] = check_matched_prior(offset, centered, single_proposals, repeats)
     repeat_outcomes = arrivals(
         [{**row, "true_endpoint_m": row["true_goal_error_m"]} for row in repeats],
         lambda row: row["safe_arrival"] == "True",
