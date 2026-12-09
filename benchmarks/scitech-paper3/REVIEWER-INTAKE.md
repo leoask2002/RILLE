@@ -29,7 +29,7 @@ Use `--role recordings` or `--role evaluator` in the respective workspace, repla
 | --- | --- | --- |
 | Fresh 200 m closed-loop render and detached scoring | `closed-loop` | [Fresh campaign](CLOSED-LOOP.md) |
 | Inference on the original 200 m archived queries | `proposal-replay` | [Windows actor receiver](WINDOWS-RECEIVER.md) |
-| Detached re-score of the 13 archived 200 m drives | `archived-200m-score` | [Detached scorer](DETACHED-SCORE.md) |
+| Detached re-score of the 13 archived 200 m drives | `archived-200m-score` | [Windows detached scorer](DETACHED-SCORE.md) or [Linux detached scorer](LINUX-RECEIVER.md) |
 | Four-route matching and paid sensing | `supporting-controls` | [Supporting replay](SUPPORTING-REPLAY.md) |
 | Fresh short-route checkpoint rollouts | `short-route` | [Short-route actor and score](SHORT-ROUTE-INFERENCE.md) |
 | Native shadow forecasts | `native-shadow` | [Native inference replay](NATIVE-SHADOW-INFERENCE.md) |

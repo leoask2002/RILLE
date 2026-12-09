@@ -1,0 +1,146 @@
+{
+  "submitted_pdf_sha256": "0d91cb5d9a9306f7a898aea9fa66c1399cdb63ed7a550a5fac9031fcbda55f57",
+  "runtime": {
+    "guest": "Ubuntu 24.04.5 LTS (x86-64)",
+    "hypervisor": "QEMU software emulation",
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "guest_network_adapters": 0,
+    "host_filesystem_shares": 0
+  },
+  "detached": {
+    "controlled_inputs": {
+      "score_kit": "373c0ba66c0b305b3ea9ba13e8502834019997ef503f585f21a3c7690e256d71",
+      "sealed_observations_and_decisions": "272b8ca0d4db21332310a2fab78bc662a2e8df0859d34ccef07d1051c134001d",
+      "evaluator_only": "4cfd34ec66470a5ec640f6f8a1cb53e9fe5dabcbfedede4cd384dca33181f85c"
+    },
+    "verified_attempts": 13,
+    "archived_packets": 3566,
+    "matched_figure_input_files": 13,
+    "score_values_match_except": [
+      "scorer_pid"
+    ],
+    "exact_lf_generated_hashes": [
+      {
+        "attempt": "rille1-200m-full-drive-20261208-001/launch-002",
+        "generated_sha256": "a4baa0a14ae206cbfc6dc746e0f145726664a09411f2d6c5510280f5766dc271",
+        "archived_sha256": "18fbf305512bd3a05c53452d3e8b1cce15d658d3e7f453f73fa0c437c5028cba"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/rover-01",
+        "generated_sha256": "397a89c46355e8db8a2f1f8b55277c3a869e4fb47afc231d3383001792e89f21",
+        "archived_sha256": "53c44a8247140362e055ce4e380f7baf72f6511b14631d1e0217e9e815b08222"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/rover-02",
+        "generated_sha256": "87a0bd0c73c3531b20dc073fb817d348cf1e3b397ed09dc1a0599858b211966a",
+        "archived_sha256": "f6d3d22207868397bbc6a7fd4ac9e6a9da36b0339e4a0dc74ccdc66ebed7065c"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/rover-03",
+        "generated_sha256": "289004370a84fb0a436e367c22ea4d720a453f456f485bc6592c96f5b70a3425",
+        "archived_sha256": "6fad6d0b3de4debb8d3433ee1bce62da5a56549fb5c546f7b8851dc2a0d663d6"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/rover-04",
+        "generated_sha256": "15d22d1ae18bb2befb605a6d5f2db6f81f88e48abf9b93a6ea2cc0ee17a722fb",
+        "archived_sha256": "c3ba4f03793b9d886b9010c1318404d19bd4cad706febdf2150001a1808ad54c"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/rover-05",
+        "generated_sha256": "14f46582897449144511bd7d9d451f85fdf8a92489d351e5f5939a792c22a178",
+        "archived_sha256": "4640506d2435787df26625da6b136cb7c15f687460cde17b0eacb4c3d07b6eb2"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/rover-06",
+        "generated_sha256": "e8a46bbe1936ce413f13ced16694309cd32c72b1f1067a80f706c77454ada6b6",
+        "archived_sha256": "6f78cb958344a0de0b4fde5aad37fe418eb7378c26f58e563b848e4374d24dc6"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/rover-07",
+        "generated_sha256": "6a7894bad2197fd9861c580b360bd892fa6f3c0ba584e2e1499db216ce172194",
+        "archived_sha256": "7d3d9d54ec4d960766c8b3602e790f02900d198f47c495ad3f8f1eb9ab26a592"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/rover-08",
+        "generated_sha256": "46a70ba691ea71218c737722d9986ff11fe4e731bcd44f12474bfb8d30e89a53",
+        "archived_sha256": "b08ebfe263765e9aade75f0933d9b0d57d60a0541aaae4fa8e6d80ed0d2baf05"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/center-01",
+        "generated_sha256": "0f41993bab760f541c87f220d1e4eb713d778f5b537b32aaf981c04d55342759",
+        "archived_sha256": "458001bc09723b2cab22148ae63394d6bc84b9cba8997b848038b1d311150d02"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/center-02",
+        "generated_sha256": "d5af2d3bd7d8ec0774a643d1e893b15986dd1a8030458e982dc7483d3d8fdb97",
+        "archived_sha256": "abe677001bc2d089bba7873f0755812b608ebe80b2ad731792dab41b58a50312"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/center-03",
+        "generated_sha256": "4b78efa5bbbf05da63977a769e921db81fbb8c0c29cd6d20917df58f03e0e2ca",
+        "archived_sha256": "d76bb9c55a70f81f5083a91a5bbaa4856c7fe7a8dfc31b5b7c8d1f72790c7d62"
+      },
+      {
+        "attempt": "rille1-200m-scale-20261208-001/center-04",
+        "generated_sha256": "d56477885d1e551aafcb2e10a27d08944a5174cbda2c049933acd98cb91f3a9e",
+        "archived_sha256": "f0212f4236f73ec6c2aa931aa47931cc32f698580c3123679de99a2705a546e4"
+      }
+    ],
+    "offline_guest_receipt_sha256": "06169a093d57d9c18d18aa36dde672c7eea325da2b8a184c316979cb4de0a9c0",
+    "linux_unmodified_verifier_failure": "The score values matched for the first drive, then the Windows exact figure-file hash rejected the Linux LF serialization.",
+    "windows_regression": {
+      "verified_attempts": 13,
+      "archived_packets": 3566,
+      "line_ending_restores_required": 0,
+      "receipt_sha256": "80d451d2244353fc705e80a97b30f4f3898344124f21343ddaa6a81a5cb68479"
+    },
+    "negative_checks": [
+      "Changed JSON values and mixed line endings refused without writing replacement bytes."
+    ]
+  },
+  "proposal_diagnostic": {
+    "attempt": "launch-002",
+    "query_count": 20,
+    "identical_packet_rows": 20,
+    "identical_canonical_rows": 0,
+    "expected_canonical_sha256": "902a020655d5df01ca593fc6511b5525560ae791333204ea65dcf73391f91894",
+    "guest_canonical_sha256": "da70191e3661936ae84774035e8e932b2648b5c1a21f723383839cf22988769b",
+    "guest_runtime_output_sha256": "624a6d39deadbab77f82bf55b558b51d6c4d6ca19dd671454810245b7bb9fd1c",
+    "guest_transport_sha256": "7a46111a92b71e2e1f14a724d29d6f1b03d969e8164ac732916c9dd212681bf4",
+    "field_comparison": {
+      "a48_support": {
+        "exact_rows": 20,
+        "different_rows": 0
+      },
+      "depth_pixels": {
+        "exact_rows": 20,
+        "different_rows": 0,
+        "max_absolute_delta": 0
+      },
+      "ab_position_en_m": {
+        "exact_rows": 0,
+        "different_rows": 20,
+        "max_euclidean_delta_m": 1.572839983519943e-06,
+        "availability_disagreements": 0
+      },
+      "censible_position_en_m": {
+        "exact_rows": 20,
+        "different_rows": 0,
+        "max_euclidean_delta_m": 0.0,
+        "availability_disagreements": 0
+      }
+    },
+    "status": "exact_digest_rejected",
+    "guest_exit_code": 1,
+    "actor_only": true,
+    "compute": "CPU",
+    "python": "3.12.3",
+    "torch": "2.7.0+cpu",
+    "numpy": "1.26.0",
+    "scipy": "1.15.3",
+    "opencv": "4.11.0",
+    "matplotlib": "3.10.3",
+    "qualification_scope": "Only the 20-query demonstration was run on Ubuntu. The verifier retains the original archived digest."
+  }
+}
